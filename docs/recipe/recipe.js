@@ -4,7 +4,7 @@
   var METHOD_ORDER=["혼합","저미기","삶기","끓이기","볶기","튀기기","굽기","반죽","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
-  var data=null, byName={}, icons={}, method="", current=null;
+  var data=null, byName={}, icons={}, method="", current=null, stack=[];
   var acHits=[], acIdx=-1, acOpen=false;
 
   function chosung(s){
@@ -125,15 +125,8 @@
     }).join("");
   }
 
-  function renderWindow(){
-    var stage=document.getElementById("stage");
-    var r=current;
-    if(!r){
-      stage.innerHTML='<p class="emptyPick">요리를 고르면 재료와 비율이 여기에 나와요.</p>';
-      return;
-    }
+  function cookHtml(r){
     var ings=r.ingredients||[];
-    var sum=ings.reduce(function(a,i){return a+i.ratio},0);
     var slots="";
     var btns="";
     var i, ing, color, ids, href, link;
@@ -171,8 +164,6 @@
         ticks+='<span class="tick" style="left:'+(seg.visStart+seg.vis)+'%"></span>';
       }
     });
-    var hidden=bar.segs.filter(function(seg){return seg.vis<=0});
-    var note="";
     var legend=ings.map(function(ing,idx){
       return '<span><i class="sw" style="--seg:'+SEGS[idx]+'"></i>'+escapeHtml(ing.name)+" "+fmtRatio(ing.ratio)+"</span>";
     }).join("");
@@ -193,41 +184,116 @@
 
     var aria="비율 바. "+ings.map(function(ing){return ing.name+" "+fmtRatio(ing.ratio)}).join(", ");
 
-    stage.innerHTML=
-      '<section class="cook" aria-label="요리창">'+
-        '<div class="cookHd"><b>요리</b><span class="mark">'+escapeHtml(r.method)+"</span></div>"+
+    return (
+      '<section class="cook" data-id="'+escapeAttr(r.id)+'" aria-label="'+escapeAttr(r.name)+' 요리창">'+
+        '<div class="cookHd"><b>요리</b><button type="button" class="cookClose" data-close-id="'+escapeAttr(r.id)+'" aria-label="닫기">×</button></div>'+
         '<div class="field"><span class="lb">요리 방법</span><div class="val">'+escapeHtml(r.method)+"</div></div>"+
         '<div class="field"><span class="lb">요리 종류</span><div class="val">'+escapeHtml(r.name)+" "+masterBadge+"</div></div>"+
         toolRow+
         '<div class="desc"><span class="lb sr">설명</span><div class="box">'+desc.map(function(t){return "<p>"+escapeHtml(t)+"</p>"}).join("")+"</div></div>"+
-        '<div class="winBox" id="slotRow"><div class="slotRow">'+slots+'</div><div class="btnRow">'+btns+"</div>"+
+        '<div class="winBox"><div class="slotRow">'+slots+'</div><div class="btnRow">'+btns+"</div>"+
         '<div class="gaugeWrap">'+
           '<div class="gauge" role="img" aria-label="'+escapeAttr(aria)+'"><div class="gaugeTrack">'+segs+"</div>"+ticks+"</div>"+
           '<div class="gaugeLab"><b>비율</b><span>재료 넣기 버튼 위치 기준</span></div>'+
-          '<div class="legend">'+legend+"</div>"+note+
+          '<div class="legend">'+legend+"</div>"+
         "</div></div>"+
-      "</section>";
+      "</section>"
+    );
+  }
+
+  function stackClass(n){
+    if(n<=0) return "";
+    if(n===1) return "cookStack stack-1";
+    if(n===2) return "cookStack stack-2";
+    return "cookStack stack-n";
+  }
+
+  function setHash(rec){
+    if(!rec){
+      if(location.hash) history.replaceState(null,"",location.pathname+location.search);
+      return;
+    }
+    var href="#"+rec.id;
+    if((location.hash||"")!==href) history.replaceState(null,"",href);
+  }
+
+  function cardEl(id){
+    var stage=document.getElementById("stage");
+    return stage.querySelector('.cook[data-id="'+cssEscape(id)+'"]');
+  }
+
+  function flashCard(id){
+    var el=cardEl(id);
+    if(!el) return;
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+    el.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});
+  }
+
+  function renderWindow(){
+    var stage=document.getElementById("stage");
+    stage.className=stackClass(stack.length);
+    if(!stack.length){
+      stage.innerHTML='<p class="emptyPick">요리를 고르면 재료와 비율이 여기에 나와요.</p>';
+      return;
+    }
+    stage.innerHTML=stack.map(cookHtml).join("");
   }
 
   function selectRecipe(rec, opts){
     if(!rec) return;
+    opts=opts||{};
+    var already=-1, i;
+    for(i=0;i<stack.length;i++){ if(stack[i].id===rec.id){ already=i; break; } }
+    if(opts.append){
+      if(already>=0){
+        current=stack[already];
+        setHash(current);
+        renderTiles();
+        flashCard(current.id);
+        return;
+      }
+      stack.push(rec);
+    }else if(already>=0 && !opts.replace){
+      current=stack[already];
+      setHash(current);
+      renderTiles();
+      renderWindow();
+      flashCard(current.id);
+      if(opts.mobileDetail && window.matchMedia("(max-width:760px)").matches){
+        document.body.classList.add("mob-detail");
+      }
+      return;
+    }else{
+      stack=[rec];
+    }
     current=rec;
-    var href="#"+rec.id;
-    if((location.hash||"")!==href) history.replaceState(null,"",href);
+    setHash(rec);
     renderTiles();
     renderWindow();
     if(opts&&opts.mobileDetail && window.matchMedia("(max-width:760px)").matches){
       document.body.classList.add("mob-detail");
-      var cook=document.querySelector(".cook");
+    }
+    if(opts.append || (opts.mobileDetail && window.matchMedia("(max-width:760px)").matches)){
+      var cook=cardEl(rec.id);
       if(cook) cook.scrollIntoView({block:"start",behavior:"smooth"});
     }
   }
 
+  function closeCard(id){
+    stack=stack.filter(function(r){return r.id!==id});
+    current=stack.length?stack[stack.length-1]:null;
+    if(!current) document.body.classList.remove("mob-detail");
+    setHash(current);
+    renderTiles();
+    renderWindow();
+  }
+
   function goHref(href){
     if(!href||href.charAt(0)!=="#") return;
-    history.replaceState(null,"",href);
     var rec=findByHash(decodeURIComponent(href.slice(1)));
-    if(rec) selectRecipe(rec, {mobileDetail:true});
+    if(rec) selectRecipe(rec, {append:true, mobileDetail:true});
   }
 
   function closeAc(){
@@ -302,7 +368,7 @@
         renderTiles(); renderWindow();
       }else{
         selectRecipe(list[0]||null, {mobileDetail:false});
-        if(!list[0]){ current=null; renderTiles(); renderWindow(); }
+        if(!list[0]){ current=null; stack=[]; renderTiles(); renderWindow(); setHash(null); }
       }
     });
     document.getElementById("tiles").addEventListener("click",function(e){
@@ -311,6 +377,12 @@
       selectRecipe(rec, {mobileDetail:true});
     });
     document.getElementById("stage").addEventListener("click",function(e){
+      var close=e.target.closest("[data-close-id]");
+      if(close){
+        e.preventDefault();
+        closeCard(close.getAttribute("data-close-id"));
+        return;
+      }
       var el=e.target.closest("[data-href]"); if(!el) return;
       e.preventDefault();
       goHref(el.getAttribute("data-href"));
