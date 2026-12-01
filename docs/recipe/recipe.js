@@ -200,12 +200,12 @@
         '<div class="field"><span class="lb">요리 종류</span><div class="val">'+escapeHtml(r.name)+" "+masterBadge+"</div></div>"+
         toolRow+
         '<div class="desc"><span class="lb sr">설명</span><div class="box">'+desc.map(function(t){return "<p>"+escapeHtml(t)+"</p>"}).join("")+"</div></div>"+
-        '<div class="slotBlock" id="slotRow">'+slots+btns+"</div>"+
+        '<div class="winBox" id="slotRow"><div class="slotRow">'+slots+'</div><div class="btnRow">'+btns+"</div>"+
         '<div class="gaugeWrap">'+
-          '<div class="gaugeLab"><b>비율</b><span>재료 넣기 칸과 같은 너비</span></div>'+
           '<div class="gauge" role="img" aria-label="'+escapeAttr(aria)+'"><div class="gaugeTrack">'+segs+"</div>"+ticks+"</div>"+
+          '<div class="gaugeLab"><b>비율</b><span>재료 넣기 버튼 위치 기준</span></div>'+
           '<div class="legend">'+legend+"</div>"+note+
-        "</div>"+
+        "</div></div>"+
       "</section>";
   }
 
