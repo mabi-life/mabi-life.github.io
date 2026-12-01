@@ -332,7 +332,7 @@
   }
 
   Promise.all([
-    fetch("recipes.json?v=3").then(function(r){return r.json()}),
+    fetch("recipes.json?v=4").then(function(r){return r.json()}),
     fetch("/assets/icons/icons.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
   ]).then(function(res){
     data=res[0];
