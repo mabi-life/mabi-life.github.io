@@ -168,19 +168,12 @@
       return '<span><i class="sw" style="--seg:'+SEGS[idx]+'"></i>'+escapeHtml(ing.name)+" "+fmtRatio(ing.ratio)+"</span>";
     }).join("");
 
-    var desc=[];
-    if(r.master) desc.push(r.master_note||"명장 전용. 명장 요건은 아직 확인하지 못했어요.");
-    if(r.vol_24h!=null) desc.push("최근 24시간 거래 "+r.vol_24h+"개.");
-    if(!desc.length) desc.push("재료를 칸 순서대로 넣고, 아래 비율 바를 재료 넣기 칸에 맞춰 눈대중하면 돼요.");
     var masterBadge=r.master?'<span class="master">명장 전용</span>':"";
-
-    var toolRow="";
-    if((r.tools&&r.tools.length) || (r.facilities&&r.facilities.length)){
-      var toolTxt=(r.tools||[]).join(", ");
-      var facTxt=(r.facilities||[]).join(", ");
-      var shown=toolTxt && facTxt ? (toolTxt+" · "+facTxt) : (toolTxt||facTxt);
-      toolRow='<div class="field"><span class="lb">필요 도구</span><div class="val">'+escapeHtml(shown)+"</div></div>";
-    }
+    var toolTxt=(r.tools||[]).join(", ");
+    var facTxt=(r.facilities||[]).join(", ");
+    var shown=toolTxt && facTxt ? (toolTxt+" · "+facTxt) : (toolTxt||facTxt);
+    var toolVal=shown?escapeHtml(shown):"—";
+    var volVal=(r.vol_24h!=null)?(r.vol_24h+"개"):"—";
 
     var aria="비율 바. "+ings.map(function(ing){return ing.name+" "+fmtRatio(ing.ratio)}).join(", ");
 
@@ -189,8 +182,8 @@
         '<div class="cookHd"><b>요리</b><button type="button" class="cookClose" data-close-id="'+escapeAttr(r.id)+'" aria-label="닫기">×</button></div>'+
         '<div class="field"><span class="lb">요리 방법</span><div class="val">'+escapeHtml(r.method)+"</div></div>"+
         '<div class="field"><span class="lb">요리 종류</span><div class="val">'+escapeHtml(r.name)+" "+masterBadge+"</div></div>"+
-        toolRow+
-        '<div class="desc"><span class="lb sr">설명</span><div class="box">'+desc.map(function(t){return "<p>"+escapeHtml(t)+"</p>"}).join("")+"</div></div>"+
+        '<div class="field"><span class="lb">필요 도구</span><div class="val tools">'+toolVal+"</div></div>"+
+        '<div class="field"><span class="lb">24시간 거래</span><div class="val">'+escapeHtml(volVal)+"</div></div>"+
         '<div class="winBox"><div class="slotRow">'+slots+'</div><div class="btnRow">'+btns+"</div>"+
         '<div class="gaugeWrap">'+
           '<div class="gauge" role="img" aria-label="'+escapeAttr(aria)+'"><div class="gaugeTrack">'+segs+"</div>"+ticks+"</div>"+
