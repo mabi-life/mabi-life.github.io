@@ -1259,6 +1259,532 @@
       "facilities": [
         "불"
       ]
+    },
+    {
+      "id": "r656",
+      "name": "고추장",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "물이 든 병",
+          "ratio": 69
+        },
+        {
+          "name": "엿기름",
+          "ratio": 12
+        },
+        {
+          "name": "고춧가루",
+          "ratio": 19
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r305",
+      "name": "초장",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "식초",
+          "ratio": 45
+        },
+        {
+          "name": "고추장",
+          "ratio": 44
+        },
+        {
+          "name": "마늘",
+          "ratio": 11
+        }
+      ],
+      "vol_24h": 2,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r592",
+      "name": "매실청",
+      "method": "잼 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "매실",
+          "ratio": 59
+        },
+        {
+          "name": "설탕",
+          "ratio": 41
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r669",
+      "name": "와인 식초",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "물이 든 병",
+          "ratio": 70
+        },
+        {
+          "name": "이멘 마하산 와인",
+          "ratio": 20
+        },
+        {
+          "name": "포도",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r667",
+      "name": "앤초비",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "청어",
+          "ratio": 85
+        },
+        {
+          "name": "소금",
+          "ratio": 9
+        },
+        {
+          "name": "올리브유",
+          "ratio": 6
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r700",
+      "name": "연어회",
+      "method": "저미기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "라노산 연어",
+          "ratio": 90
+        },
+        {
+          "name": "초장",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r487",
+      "name": "스팀밀크",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "우유",
+          "ratio": 90
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r516",
+      "name": "홍차",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "찻잎",
+          "ratio": 25
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 75
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r330",
+      "name": "하이볼",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "레몬",
+          "ratio": 25
+        },
+        {
+          "name": "브리흐네 위스키",
+          "ratio": 75
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r311",
+      "name": "카레 페이스트",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "감자",
+          "ratio": 15
+        },
+        {
+          "name": "고기 조각",
+          "ratio": 15
+        },
+        {
+          "name": "카레가루",
+          "ratio": 70
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r444",
+      "name": "찐 옥수수",
+      "method": "삶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "옥수수",
+          "ratio": 80
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 2,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r535",
+      "name": "옥수수 빵 반죽",
+      "method": "반죽",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "옥수수 가루",
+          "ratio": 35
+        },
+        {
+          "name": "밀가루",
+          "ratio": 35
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r586",
+      "name": "파스타 반죽",
+      "method": "파스타 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "ratio": 67
+        },
+        {
+          "name": "달걀",
+          "ratio": 33
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r651",
+      "name": "토마토 소스 피자 도우",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 88
+        },
+        {
+          "name": "토마토 소스",
+          "ratio": 12
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r531",
+      "name": "프라이드 치킨",
+      "method": "튀기기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "ratio": 71
+        },
+        {
+          "name": "튀김가루",
+          "ratio": 16
+        },
+        {
+          "name": "올리브유",
+          "ratio": 13
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r365",
+      "name": "마카롱",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "달걀",
+          "ratio": 35
+        },
+        {
+          "name": "생크림",
+          "ratio": 35
+        },
+        {
+          "name": "버터",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r386",
+      "name": "스모어",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "마시멜로",
+          "ratio": 48
+        },
+        {
+          "name": "초코칩 쿠키",
+          "ratio": 52
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r255",
+      "name": "딸기 생크림 크레이프",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크레이프",
+          "ratio": 45
+        },
+        {
+          "name": "딸기",
+          "ratio": 31
+        },
+        {
+          "name": "생크림",
+          "ratio": 24
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r688",
+      "name": "탱글탱글 커스터드 푸딩",
+      "method": "수비드",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "달걀",
+          "ratio": 68
+        },
+        {
+          "name": "우유",
+          "ratio": 20
+        },
+        {
+          "name": "생크림",
+          "ratio": 12
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
     }
   ]
 }
