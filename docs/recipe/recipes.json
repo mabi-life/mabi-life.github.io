@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-01",
   "volume_as_of": "2026-12-01 12:33",
-  "ratio_note": "비율은 출처 표기값입니다. 바는 재료를 앞에서부터 차례로 누적해 채우고, 100을 넘으면 잘라 냅니다. 합이 100보다 작으면 남은 칸은 비웁니다. 이 바 그리는 방식은 쉼플레이스 삶은감자 게이지 한 건을 보고 해석한 것입니다.",
-  "volume_note": "마비쿠마 공개 페이지 기준 수량, 하프 구분 없음",
+  "ratio_note": "비율은 게이지에 실제로 칠해지는 구간을 기준으로 적었습니다.",
+  "volume_note": "최근 24시간 경매장 거래 수량 기준, 서버 구분 없음",
   "recipes": [
     {
       "id": "r327",
@@ -152,11 +152,11 @@
       "ingredients": [
         {
           "name": "감자",
-          "ratio": 50
+          "ratio": 42
         },
         {
           "name": "물이 든 병",
-          "ratio": 70
+          "ratio": 58
         }
       ],
       "vol_24h": 31,
@@ -178,15 +178,15 @@
       "ingredients": [
         {
           "name": "닭고기",
-          "ratio": 60
+          "ratio": 55
         },
         {
           "name": "파프리카",
-          "ratio": 28
+          "ratio": 25
         },
         {
           "name": "토르티야",
-          "ratio": 22
+          "ratio": 20
         }
       ],
       "vol_24h": 20,
@@ -208,15 +208,15 @@
       "ingredients": [
         {
           "name": "딸기 생크림 크레이프",
-          "ratio": 44
-        },
-        {
-          "name": "스모어",
           "ratio": 38
         },
         {
-          "name": "탱글탱글 커스터드 푸딩",
+          "name": "스모어",
           "ratio": 33
+        },
+        {
+          "name": "탱글탱글 커스터드 푸딩",
+          "ratio": 29
         }
       ],
       "vol_24h": 18,
@@ -236,15 +236,15 @@
       "ingredients": [
         {
           "name": "홍차 벌꿀 스콘",
-          "ratio": 35
+          "ratio": 33
         },
         {
           "name": "마카롱",
-          "ratio": 35
+          "ratio": 33
         },
         {
           "name": "판나코타",
-          "ratio": 35
+          "ratio": 33
         }
       ],
       "vol_24h": 16,
@@ -318,15 +318,15 @@
       "ingredients": [
         {
           "name": "밀가루",
-          "ratio": 75
+          "ratio": 65
         },
         {
           "name": "이스트",
-          "ratio": 14
+          "ratio": 12
         },
         {
           "name": "물이 든 병",
-          "ratio": 26
+          "ratio": 23
         }
       ],
       "vol_24h": 9,
@@ -378,11 +378,11 @@
       "ingredients": [
         {
           "name": "딸기",
-          "ratio": 30
+          "ratio": 32
         },
         {
           "name": "우유",
-          "ratio": 65
+          "ratio": 68
         }
       ],
       "vol_24h": 8,
@@ -402,7 +402,7 @@
       "ingredients": [
         {
           "name": "프라이드 치킨",
-          "ratio": 75
+          "ratio": 71
         },
         {
           "name": "물엿",
@@ -410,7 +410,7 @@
         },
         {
           "name": "고추장",
-          "ratio": 20
+          "ratio": 19
         }
       ],
       "vol_24h": 8,
@@ -458,15 +458,15 @@
       "ingredients": [
         {
           "name": "프라이드 치킨",
-          "ratio": 40
+          "ratio": 36
         },
         {
           "name": "양념 치킨",
-          "ratio": 40
+          "ratio": 36
         },
         {
           "name": "하이볼",
-          "ratio": 30
+          "ratio": 27
         }
       ],
       "vol_24h": 8,
@@ -568,11 +568,11 @@
       "ingredients": [
         {
           "name": "민물 거대 육식 어류",
-          "ratio": 104
+          "ratio": 95
         },
         {
           "name": "후추",
-          "ratio": 6
+          "ratio": 5
         }
       ],
       "vol_24h": 7,
@@ -750,11 +750,11 @@
       "ingredients": [
         {
           "name": "양송이",
-          "ratio": 75
+          "ratio": 71
         },
         {
           "name": "마늘",
-          "ratio": 30
+          "ratio": 29
         }
       ],
       "vol_24h": 5,
@@ -836,11 +836,11 @@
       "ingredients": [
         {
           "name": "달걀",
-          "ratio": 75
+          "ratio": 79
         },
         {
           "name": "올리브유",
-          "ratio": 20
+          "ratio": 21
         }
       ],
       "vol_24h": 4,
@@ -890,15 +890,15 @@
       "ingredients": [
         {
           "name": "초콜릿",
-          "ratio": 50
+          "ratio": 42
         },
         {
           "name": "우유",
-          "ratio": 50
+          "ratio": 42
         },
         {
           "name": "설탕",
-          "ratio": 20
+          "ratio": 17
         }
       ],
       "vol_24h": 4,
@@ -918,15 +918,15 @@
       "ingredients": [
         {
           "name": "재료 초콜릿",
-          "ratio": 50
+          "ratio": 42
         },
         {
           "name": "생크림",
-          "ratio": 50
+          "ratio": 42
         },
         {
           "name": "설탕",
-          "ratio": 20
+          "ratio": 17
         }
       ],
       "vol_24h": 4,
@@ -948,15 +948,15 @@
       "ingredients": [
         {
           "name": "야채 모둠",
-          "ratio": 55
+          "ratio": 46
         },
         {
           "name": "물이 든 병",
-          "ratio": 45
+          "ratio": 38
         },
         {
           "name": "앤초비",
-          "ratio": 20
+          "ratio": 17
         }
       ],
       "vol_24h": 4,
@@ -1094,15 +1094,15 @@
       "ingredients": [
         {
           "name": "은붕어",
-          "ratio": 50
+          "ratio": 56
         },
         {
           "name": "마늘",
-          "ratio": 10
+          "ratio": 11
         },
         {
           "name": "감자",
-          "ratio": 30
+          "ratio": 33
         }
       ],
       "vol_24h": 4,
@@ -1124,15 +1124,15 @@
       "ingredients": [
         {
           "name": "카레 페이스트",
-          "ratio": 40
+          "ratio": 35
         },
         {
           "name": "밥",
-          "ratio": 60
+          "ratio": 52
         },
         {
           "name": "버터",
-          "ratio": 15
+          "ratio": 13
         }
       ],
       "vol_24h": 4,
@@ -1184,11 +1184,11 @@
       "ingredients": [
         {
           "name": "새우",
-          "ratio": 60
+          "ratio": 75
         },
         {
           "name": "마늘",
-          "ratio": 20
+          "ratio": 25
         }
       ],
       "vol_24h": 1,
@@ -1210,15 +1210,15 @@
       "ingredients": [
         {
           "name": "밀가루 빵 반죽",
-          "ratio": 55
+          "ratio": 52
         },
         {
           "name": "홍차",
-          "ratio": 35
+          "ratio": 33
         },
         {
           "name": "신선한 벌꿀",
-          "ratio": 15
+          "ratio": 14
         }
       ],
       "vol_24h": 1,
@@ -1240,15 +1240,15 @@
       "ingredients": [
         {
           "name": "밀가루",
-          "ratio": 50
+          "ratio": 45
         },
         {
           "name": "버터",
-          "ratio": 30
+          "ratio": 27
         },
         {
           "name": "설탕",
-          "ratio": 30
+          "ratio": 27
         }
       ],
       "vol_24h": 1,

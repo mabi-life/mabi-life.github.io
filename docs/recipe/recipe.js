@@ -173,17 +173,8 @@
     });
     var hidden=bar.segs.filter(function(seg){return seg.vis<=0});
     var note="";
-    if(hidden.length){
-      note='<p class="gaugeNote">'+hidden.map(function(seg){return escapeHtml(seg.ing.name)+" ("+fmtRatio(seg.ing.ratio)+")"}).join(", ")+"는 100을 넘어 바에는 구간이 없어요. 숫자는 출처 표기값이에요.</p>";
-    }else if(bar.sum>100){
-      note='<p class="gaugeNote">바는 재료를 앞에서부터 채워 100에서 잘라 냈어요. 숫자는 출처 표기값이에요.</p>';
-    }else if(bar.sum<100){
-      note='<p class="gaugeNote">비율 합 '+fmtRatio(bar.sum)+" · 남은 칸은 비워 두었어요. 숫자는 출처 표기값이에요.</p>";
-    }else{
-      note='<p class="gaugeNote">비율은 출처 표기값이에요.</p>';
-    }
     var legend=ings.map(function(ing,idx){
-      return '<span><i class="sw" style="--seg:'+SEGS[idx]+'"></i>'+escapeHtml(ing.name)+" "+fmtRatio(ing.ratio)+" <span class=\"mu\">출처 표기값</span></span>";
+      return '<span><i class="sw" style="--seg:'+SEGS[idx]+'"></i>'+escapeHtml(ing.name)+" "+fmtRatio(ing.ratio)+"</span>";
     }).join("");
 
     var desc=[];
@@ -200,10 +191,7 @@
       toolRow='<div class="field"><span class="lb">필요 도구</span><div class="val">'+escapeHtml(shown)+"</div></div>";
     }
 
-    var aria="비율 바. "+ings.map(function(ing){return ing.name+" "+fmtRatio(ing.ratio)}).join(", ")+". 출처 표기값";
-    if(hidden.length) aria+=". 일부 재료는 100을 넘어 바에서 잘림";
-    else if(bar.sum>100) aria+=". 100에서 잘라 냄";
-    else if(bar.sum<100) aria+=". 합 "+fmtRatio(bar.sum)+", 남은 칸은 비움";
+    var aria="비율 바. "+ings.map(function(ing){return ing.name+" "+fmtRatio(ing.ratio)}).join(", ");
 
     stage.innerHTML=
       '<section class="cook" aria-label="요리창">'+
