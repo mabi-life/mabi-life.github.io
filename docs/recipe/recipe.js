@@ -1,7 +1,7 @@
 (function(){
   var CHO=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
   var CHOSET={}; CHO.forEach(function(c){CHOSET[c]=1});
-  var METHOD_ORDER=["혼합","저미기","삶기","끓이기","볶기","굽기","반죽","발효","잼 만들기","파스타 만들기","피자 만들기"];
+  var METHOD_ORDER=["혼합","저미기","삶기","끓이기","볶기","튀기기","굽기","반죽","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
   var data=null, byName={}, icons={}, method="", current=null;
