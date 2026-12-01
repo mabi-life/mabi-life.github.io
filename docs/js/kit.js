@@ -1,6 +1,6 @@
-(function(){var C={"홈":"#f7d98b","알바":"#d98bb8","물교":"#c8b46a","던전":"#e0a458","스케줄":"#5fc9b9","분배":"#6fb7ff","제작":"#7cc49a","경매장":"#9a8cf0","뿔피리":"#e8b86a","가이드":"#e6a3c8"},
-I={"홈":"<img src=\"/img/logo.svg?v=5\" alt=\"\" style=\"width:1.2em;height:1.2em;vertical-align:-.25em\">","알바":"⏱","물교":"⚖","던전":"🗡","스케줄":"📅","분배":"🧮","제작":"🔨","경매장":"🔍","뿔피리":"📯","가이드":"📘"},
-P={"/":["홈","00",""],"/alba/":["알바","01"],"/barter/":["물교","02"],"/dungeon/":["던전","03","캐릭터별 던전 보상·전재산 기록"],"/schedule/":["스케줄","03b","파티 약속·고정 일정 체크"],"/bunbae/":["분배","04"],"/craft/":["제작","05"],"/auction/":["경매장","06"],"/horn/":["뿔피리","07"],"/guide/":["가이드","08"],"/guide/craft/":["가이드","08"],"/guide/alba/":["가이드","08"],"/guide/barter/":["가이드","08"],"/guide/dungeon/":["가이드","08"],"/guide/schedule/":["가이드","08"],"/guide/bunbae/":["가이드","08"],"/guide/auction/":["가이드","08"],"/guide/horn/":["가이드","08"]};
+(function(){var C={"홈":"#f7d98b","알바":"#d98bb8","물교":"#c8b46a","던전":"#e0a458","스케줄":"#5fc9b9","분배":"#6fb7ff","제작":"#7cc49a","레시피":"#e07a5f","경매장":"#9a8cf0","뿔피리":"#e8b86a","가이드":"#e6a3c8"},
+I={"홈":"<img src=\"/img/logo.svg?v=5\" alt=\"\" style=\"width:1.2em;height:1.2em;vertical-align:-.25em\">","알바":"⏱","물교":"⚖","던전":"🗡","스케줄":"📅","분배":"🧮","제작":"🔨","레시피":"<svg viewBox=\"0 0 24 24\" width=\"1.05em\" height=\"1.05em\" style=\"vertical-align:-.2em\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11h16v2.2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6V11z\"/><path d=\"M8 11V8.2A4 4 0 0 1 16 8.2V11\"/></svg>","경매장":"🔍","뿔피리":"📯","가이드":"📘"},
+P={"/":["홈","00",""],"/alba/":["알바","01"],"/barter/":["물교","02"],"/dungeon/":["던전","03","캐릭터별 던전 보상·전재산 기록"],"/schedule/":["스케줄","03b","파티 약속·고정 일정 체크"],"/bunbae/":["분배","04"],"/craft/":["제작","05"],"/recipe/":["레시피","05b","요리 이름과 재료 비율을 찾아 봐요"],"/auction/":["경매장","06"],"/horn/":["뿔피리","07"],"/guide/":["가이드","08"],"/guide/craft/":["가이드","08"],"/guide/alba/":["가이드","08"],"/guide/barter/":["가이드","08"],"/guide/dungeon/":["가이드","08"],"/guide/schedule/":["가이드","08"],"/guide/bunbae/":["가이드","08"],"/guide/auction/":["가이드","08"],"/guide/horn/":["가이드","08"]};
 
 /* 도구별 블로그 사용기 주소. 값을 채우면 사용법 안내 끝에 링크가 보여요. 비우면 숨깁니다. */
 var TOOL_BLOG={
@@ -10,6 +10,7 @@ var TOOL_BLOG={
   schedule:"",
   bunbae:"",
   craft:"",
+  recipe:"",
   auction:"",
   horn:""
 };
