@@ -872,7 +872,7 @@
     },
     {
       "id": "r307",
-      "name": "초콜릿",
+      "name": "초콜릿 우유",
       "method": "혼합",
       "verified": false,
       "master": false,
@@ -1134,7 +1134,7 @@
     },
     {
       "id": "r453",
-      "name": "명장: 기억의 버섯 스튜",
+      "name": "기억의 버섯 스튜",
       "method": "끓이기",
       "verified": false,
       "master": true,
