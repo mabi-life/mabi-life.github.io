@@ -5,3 +5,5 @@ Sitemap: https://mabi-life.com/sitemap.xml
 
 User-agent: Googlebot-Image
 Disallow: /events/
+
+#DaumWebMasterTool:a35ea7b10f085fd3eb314abcbbfeab40d7e5c9789a93c13cdb0fe9398051d8fb:oW+yrwCS+9DULdsqgYwCxw==
