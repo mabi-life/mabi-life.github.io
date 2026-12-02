@@ -163,6 +163,54 @@
   border-radius:999px;padding:0 6px;
 }
 
+/* 고고한 모모 — 금색·청록과 확실히 구분되는 초록 핀 + 작은 라벨 */
+.events .evPins a.evPinGogo{
+  width:25px;height:25px;line-height:21px;font-size:12.5px;
+  background:#2fd06b;color:#06230f;
+  border-color:#0b3a1d;
+  box-shadow:inset 0 0 0 1.5px #fff,0 0 0 3px rgba(47,208,107,.38),0 1px 4px rgba(0,0,0,.6);
+  z-index:4;
+}
+.events .evPins a.evPinGogo:hover{background:#6df29b}
+.events .evPins li.evPinG{z-index:4}
+.events .evGLb{
+  position:absolute;left:15px;top:-24px;z-index:5;
+  font-size:10px;font-weight:800;line-height:1;letter-spacing:-.2px;white-space:nowrap;
+  color:#eafff1;background:rgba(7,48,24,.92);border:1px solid #2fd06b;border-radius:999px;padding:3px 7px 3px;
+  pointer-events:none;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-style:normal;
+  box-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+.events .evPinGL .evGLb{left:auto;right:15px}
+.events .evPinGB .evGLb{left:0;top:6px;transform:translateX(-50%)}
+.events .evPinGBR .evGLb{left:auto;right:-9px;top:6px}
+
+.events .evGogo{margin-top:10px;padding:9px 12px 10px;border:1px solid #1f5a36;border-left:3px solid #2fd06b;border-radius:8px;background:rgba(47,208,107,.06)}
+.events .evGogoHd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+.events .evGogoHd b{font-size:13.5px;font-weight:800;color:#6df29b}
+.events .evGogoHd small{font-size:11.5px;color:#8fb09d}
+.events .evGogoDot{width:9px;height:9px;border-radius:50%;background:#2fd06b;box-shadow:0 0 0 3px rgba(47,208,107,.3)}
+.events .evGogoBody{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.events .evGogoList{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;flex:1 1 220px;min-width:0}
+.events .evGogoList li{display:flex;align-items:flex-start;gap:8px;scroll-margin-top:80px}
+.events .evGN{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+  background:#2fd06b;color:#06230f;font-weight:800;font-size:12px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid #0b3a1d;box-shadow:inset 0 0 0 1.5px #fff;
+}
+.events .evGTx{display:flex;flex-direction:column;gap:1px;min-width:0;padding-top:1px}
+.events .evGTx strong{font-size:13px;font-weight:700;color:#e6e8ee;line-height:1.35;word-break:keep-all}
+.events .evGTx em{font-style:normal;font-size:11.5px;color:#9aa1b0;line-height:1.4;word-break:keep-all}
+.events .evInsets{display:flex;gap:10px;flex-wrap:wrap;flex:0 1 auto;align-items:flex-start}
+.events .evInset{margin:0;width:170px;border-radius:8px;overflow:hidden;border:1px solid #1f5a36;background:#1a1c20}
+.events .evInsetBox{position:relative;line-height:0}
+.events .evInsetBox img{display:block;width:100%;height:auto}
+.events .evInset figcaption{margin:0;padding:4px 7px 5px;font-size:10.5px;line-height:1.35;color:#9aa1b0;background:#1a1c22;word-break:keep-all}
+@media (max-width:640px){
+  .events .evInsets{width:100%}
+  .events .evInset{flex:1 1 150px;width:auto;max-width:260px}
+}
+
 /* 8장을 넘는 사진은 지도 빈자리에 겹침. 좁은 화면에선 지도 아래로 */
 .events .evOver{position:absolute;z-index:2;display:flex;gap:8px;pointer-events:none;box-sizing:border-box}
 .events .evOver .evSpot{
@@ -188,6 +236,12 @@
 .events .evGallery[data-town="dunbarton"] .evOver .evSpot{width:100%;flex-basis:100%}
 
 @media (max-width:1099px){
+  /* 좁은 화면: 겹침 카드가 지도 아래로 내려가도 핀은 지도 그림 크기 기준으로 */
+  .events .evMapBox>.evPins{bottom:auto;height:auto;width:100%}
+  .events .evGallery[data-town] .evOver{
+    position:static;display:grid;grid-template-columns:1fr 1fr;width:auto;
+    left:auto;right:auto;top:auto;bottom:auto;line-height:1.35;
+  }
   .events .evOver{
     position:static;display:grid;grid-template-columns:1fr 1fr;
     gap:8px;margin-top:8px;width:auto;left:auto;right:auto;top:auto;bottom:auto;
