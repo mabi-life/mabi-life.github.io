@@ -163,7 +163,7 @@
   border-radius:999px;padding:0 6px;
 }
 
-/* 고고한 모모 — 사진 없이 위치만. 금색·청록과 확실히 구분되는 초록 핀 + 작은 라벨 */
+/* 고고한 모모 — 금색·청록과 확실히 구분되는 초록 핀 + 작은 라벨 */
 .events .evPins a.evPinGogo{
   width:25px;height:25px;line-height:21px;font-size:12.5px;
   background:#2fd06b;color:#06230f;

@@ -119,7 +119,7 @@ function galleryBlock(town, ti){
  return '<div class="'+gcls+'"'+tid+">"+L+mapHtml+R+"</div>";
 }
 
-/* 고고한 모모 — 사진 없이 위치만. 지도 위 초록 핀 + 「고고한 모모」 라벨. 번호는 마을별 기존 번호 뒤로 이어짐 */
+/* 고고한 모모 — 지도 위 초록 핀 + 「고고한 모모」 라벨. 번호는 마을별 기존 번호 뒤로 이어짐 */
 function gogoId(town, ti, g){return "ev-gogo-"+(town.id||("t"+ti))+"-"+esc(String(g.n))}
 function gogoPin(g, town, ti, flip){
  /* 라벨 방향: g.lab = "l"(왼쪽) · "r"(오른쪽) · "b"(아래). 없으면 오른쪽 끝에 가까울 때만 왼쪽 */
@@ -141,7 +141,7 @@ function gogoBlock(town, ti){
    '<ol class="evPins" style="aspect-ratio:'+(Number(m.w)||392)+'/'+(Number(m.h)||396)+'">'+gogoPin({n:g.n,name:g.name,x:m.x,y:m.y},town,ti,false)+"</ol></div>"+
    (m.caption?"<figcaption>"+esc(m.caption)+"</figcaption>":"")+"</figure>";
  }).join("");
- return '<div class="evGogo"><div class="evGogoHd"><span class="evGogoDot" aria-hidden="true"></span><b>고고한 모모</b><small>'+list.length+'곳 · 사진 없이 위치만</small></div>'+
+ return '<div class="evGogo"><div class="evGogoHd"><span class="evGogoDot" aria-hidden="true"></span><b>고고한 모모</b><small>'+list.length+'곳</small></div>'+
   '<div class="evGogoBody"><ul class="evGogoList">'+items+"</ul>"+(ins?'<div class="evInsets">'+ins+"</div>":"")+"</div></div>";
 }
 
