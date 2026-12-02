@@ -118,6 +118,7 @@
               "id": "g10",
               "n": 10,
               "name": "아이던 옆",
+              "photo": "/events/emain/g10.jpg",
               "x": 31.15,
               "y": 27.9
             }
@@ -202,6 +203,7 @@
               "id": "g8",
               "n": 8,
               "name": "알비던전 문게이트옆 유적뒤",
+              "photo": "/events/tir/g8.jpg",
               "desc": "마을 북쪽 밖 필드",
               "inset": {
                 "src": "/events/gogo-tir-gate.png",
@@ -313,6 +315,7 @@
               "id": "g10",
               "n": 10,
               "name": "학교안",
+              "photo": "/events/spots/g10.jpg",
               "desc": "도서관에서 계단 사이 동상 옆",
               "x": 95,
               "y": 52,
@@ -322,6 +325,7 @@
               "id": "g11",
               "n": 11,
               "name": "유니콘동상 앞",
+              "photo": "/events/spots/g11.jpg",
               "x": 31.5,
               "y": 77.5
             },
@@ -329,6 +333,7 @@
               "id": "g12",
               "n": 12,
               "name": "서쪽 문게이트 앞",
+              "photo": "/events/spots/g12.jpg",
               "desc": "마을 서쪽 밖 필드",
               "inset": {
                 "src": "/events/gogo-dunbarton-gate.png",

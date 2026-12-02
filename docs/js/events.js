@@ -131,7 +131,15 @@ function gogoPin(g, town, ti, flip){
 function gogoBlock(town, ti){
  var list=Array.isArray(town.gogo)?town.gogo:[];
  if(!list.length)return "";
- var items=list.map(function(g){
+ /* 사진이 있는 곳은 번호 붙은 사진 카드, 없는 곳은 글 목록 */
+ var shots=list.filter(function(g){return g.photo}).map(function(g){
+  var d=g.desc?"<span>"+esc(g.desc)+"</span>":"";
+  var alt=esc("마비노기 "+(town.name||"")+" "+(g.name||"")+" — 고고한 모모");
+  return '<figure class="evSpot evGSpot" id="'+gogoId(town,ti,g)+'"><span class="evN" aria-hidden="true">'+esc(String(g.n))+"</span>"+
+   '<img src="'+esc(g.photo)+'" alt="'+alt+'" width="460" height="460" loading="lazy" onerror="this.hidden=true">'+
+   "<figcaption><strong>"+esc(g.name||"")+"</strong>"+d+"</figcaption></figure>";
+ }).join("");
+ var items=list.filter(function(g){return !g.photo}).map(function(g){
   var d=g.desc?"<em>"+esc(g.desc)+"</em>":"";
   return '<li id="'+gogoId(town,ti,g)+'"><span class="evGN" aria-hidden="true">'+esc(String(g.n))+"</span><span class=\"evGTx\"><strong>"+esc(g.name||"")+"</strong>"+d+"</span></li>";
  }).join("");
@@ -142,7 +150,8 @@ function gogoBlock(town, ti){
    (m.caption?"<figcaption>"+esc(m.caption)+"</figcaption>":"")+"</figure>";
  }).join("");
  return '<div class="evGogo"><div class="evGogoHd"><span class="evGogoDot" aria-hidden="true"></span><b>고고한 모모</b><small>'+list.length+'곳</small></div>'+
-  '<div class="evGogoBody"><ul class="evGogoList">'+items+"</ul>"+(ins?'<div class="evInsets">'+ins+"</div>":"")+"</div></div>";
+  '<div class="evGogoBody">'+(items?'<ul class="evGogoList">'+items+"</ul>":"")+
+  ((shots||ins)?'<div class="evGogoGrid">'+shots+ins+"</div>":"")+"</div></div>";
 }
 
 /* 마을 하나 = 제목 줄 + 지도·사진. 주차가 늘면 같은 카드 안에서 아래로 쌓임 */
