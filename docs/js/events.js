@@ -75,16 +75,18 @@ function galleryBlock(town, ti){
  var spots=Array.isArray(town.spots)?town.spots:[];
  var map=town.map||{};
  if(!map.src&&!spots.length)return "";
- /* 좌우 각 4장(2×2). 8장 미만은 반으로 나눔. 넘는 장은 지도 빈자리에 겹침 */
+ /* 좌우 각 4장(2×2). 8장 미만은 반으로 나눔. 넘는 장은 지도 빈자리에 겹침.
+    tag=new 인 추가는 고고한 모모 줄로 빼고, 핀은 전 목록을 그대로 쓴다 */
+ var main=spots.filter(function(s){return s.tag!=="new"});
  var left,right,extra;
- if(spots.length>8){
-  left=spots.slice(0,4);
-  right=spots.slice(4,8);
-  extra=spots.slice(8);
+ if(main.length>8){
+  left=main.slice(0,4);
+  right=main.slice(4,8);
+  extra=main.slice(8);
  }else{
-  var mid=Math.ceil(spots.length/2);
-  left=spots.slice(0,mid);
-  right=spots.slice(mid);
+  var mid=Math.ceil(main.length/2);
+  left=main.slice(0,mid);
+  right=main.slice(mid);
   extra=[];
  }
  var pins="";
@@ -159,13 +161,23 @@ function gogoBlock(town, ti){
   (shots?'<div class="evGogoGrid">'+shots+"</div>":"")+"</div></div>";
 }
 
+/* tag=new 인 추가는 고고한 모모 초록 박스 옆에 모아 보여 준다 */
+function addedBlock(town, ti, list){
+ if(!list||!list.length)return "";
+ var shots=list.map(function(s,i){return spotFig(s,i,town,ti)}).join("");
+ return '<div class="evAdded"><div class="evAddedHd"><b>추가된 위치</b><small>'+list.length+"곳</small></div>"+
+  '<div class="evAddedGrid">'+shots+"</div></div>";
+}
+
 /* 마을 하나 = 제목 줄 + 지도·사진. 주차가 늘면 같은 카드 안에서 아래로 쌓임 */
 function townsBlock(ev){
  var towns=townsOf(ev);
  return towns.map(function(t,ti){
   var g=galleryBlock(t,ti);
   if(!g)return "";
-  g+=gogoBlock(t,ti);
+  var added=(Array.isArray(t.spots)?t.spots:[]).filter(function(s){return s.tag==="new"});
+  var below=gogoBlock(t,ti)+addedBlock(t,ti,added);
+  if(below)g+='<div class="evBelow">'+below+"</div>";
   var tid=esc(t.id?"ev-town-"+t.id:"ev-town-"+ti);
   var since=t.since?'<span class="evTownWk">'+esc(t.since)+"</span>":"";
   var cnt=Array.isArray(t.spots)&&t.spots.length?'<span class="evTownCnt">'+t.spots.length+"곳 · 지도 번호 = 사진 번호</span>":"";
