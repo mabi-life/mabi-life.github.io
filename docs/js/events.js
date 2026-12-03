@@ -112,12 +112,13 @@ function galleryBlock(town, ti){
  var mapHtml="";
  if(map.src){
   var cap=map.caption?'<figcaption>'+esc(map.caption)+"</figcaption>":"";
-  mapHtml='<figure class="evMap"><div class="evMapBox"><img src="'+esc(map.src)+'" alt="'+esc(map.alt||map.caption||"지도")+'" width="'+(Number(map.w)||462)+'" height="'+(Number(map.h)||410)+'">'+pins+over+pops+"</div>"+popsM+cap+"</figure>";
+  /* 여분 사진이 2장 이상이면 지도 박스 밖에 두어 팝업·핀 좌표가 안 어긋나게 */
+  mapHtml='<figure class="evMap"><div class="evMapBox"><img src="'+esc(map.src)+'" alt="'+esc(map.alt||map.caption||"지도")+'" width="'+(Number(map.w)||462)+'" height="'+(Number(map.h)||410)+'">'+pins+(extra.length>1?"":over)+pops+"</div>"+(extra.length>1?over:"")+popsM+cap+"</figure>";
  }
  if(!spots.length)return mapHtml?'<div class="evGallery evGallerySolo">'+mapHtml+"</div>":"";
  var L='<div class="evSpots evSpotsL">'+left.map(function(s,i){return spotFig(s,i,town,ti)}).join("")+"</div>";
  var R='<div class="evSpots evSpotsR">'+right.map(function(s,i){return spotFig(s,left.length+i,town,ti)}).join("")+"</div>";
- var gcls="evGallery"+(extra.length?" evGalleryOver":"");
+ var gcls="evGallery"+(extra.length?" evGalleryOver":"")+(extra.length>1?" evGalleryOver2":"");
  var tid=town.id?' data-town="'+esc(town.id)+'"':"";
  return '<div class="'+gcls+'"'+tid+">"+L+mapHtml+R+"</div>";
 }

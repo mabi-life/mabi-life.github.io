@@ -245,6 +245,14 @@
 }
 .events .evGallery[data-town="dunbarton"] .evOver .evSpot{width:100%;flex-basis:100%}
 
+/* 던바튼 여분 사진이 2장 이상이면 서점(10번) 핀을 가리지 않게 지도 아래로 */
+.events .evGallery[data-town="dunbarton"].evGalleryOver2 .evOver{
+  position:static;display:grid;grid-template-columns:1fr 1fr;width:auto;
+  left:auto;right:auto;top:auto;bottom:auto;margin:8px 8px 0;padding:0;
+  justify-content:stretch;align-items:stretch;
+}
+.events .evGallery[data-town="dunbarton"].evGalleryOver2 .evOver .evSpot{width:auto;flex-basis:auto}
+
 @media (max-width:1099px){
   .events .evMapBox>.evPop{display:none}
   .events .evPopM{display:block;width:min(70%,260px);margin:8px 0 0}
