@@ -212,6 +212,43 @@
 .events .evInset figcaption{margin:0;padding:4px 7px 5px;font-size:10.5px;line-height:1.35;color:#9aa1b0;background:#1a1c22;word-break:keep-all}
 @media (max-width:640px){
   .events .evGogoGrid{grid-template-columns:1fr 1fr}
+  .events .evAddedGrid{grid-template-columns:1fr 1fr}
+}
+
+/* 고고한 모모 줄 오른쪽: 주차별 추가 위치. 초록 박스 안에 넣지 않음 */
+.events .evBelow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:10px}
+.events .evBelow>.evGogo{margin-top:0;flex:0 1 auto;max-width:100%;min-width:0}
+.events .evBelow>.evGogo:only-child{flex:1 1 100%}
+.events .evBelow>.evGogo:not(:only-child){width:max-content;max-width:100%}
+/* auto-fill은 너비가 정해져야 해서, 옆 배치일 때는 flex-wrap으로 카드 수를 따라 늘어나게 */
+.events .evBelow>.evGogo:not(:only-child) .evGogoGrid,
+.events .evAddedGrid{
+  display:flex;flex-wrap:wrap;gap:8px;width:max-content;max-width:100%;
+}
+.events .evBelow>.evGogo:not(:only-child) .evGogoGrid .evSpot,
+.events .evAddedGrid .evSpot{width:152px;max-width:100%;flex:0 1 152px;scroll-margin-top:80px}
+.events .evAdded{
+  margin:0;padding:9px 12px 10px;box-sizing:border-box;
+  border:1px solid #2a4a55;border-left:3px solid #7eb8c9;border-radius:8px;
+  background:rgba(126,184,201,.08);
+  flex:0 1 auto;max-width:100%;min-width:0;
+}
+.events .evAddedHd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+.events .evAddedHd b{font-size:13.5px;font-weight:800;color:#9ed3e0}
+.events .evAddedHd small{font-size:11.5px;color:#8aa8b0}
+@media (max-width:1099px){
+  .events .evBelow{flex-direction:column}
+  .events .evBelow>.evGogo,
+  .events .evBelow>.evAdded{flex:1 1 auto;width:100%;max-width:none}
+  .events .evBelow>.evGogo:not(:only-child),
+  .events .evBelow>.evGogo:not(:only-child) .evGogoGrid,
+  .events .evAddedGrid{width:auto;max-width:none}
+}
+@media (max-width:640px){
+  .events .evBelow>.evGogo:not(:only-child) .evGogoGrid,
+  .events .evAddedGrid{display:grid;grid-template-columns:1fr 1fr;width:auto}
+  .events .evBelow>.evGogo:not(:only-child) .evGogoGrid .evSpot,
+  .events .evAddedGrid .evSpot{width:auto;flex:none;max-width:none}
 }
 
 /* 마을 밖 고고한 모모 위치 지도: 마을 지도 위에 겹침. 좁은 화면에선 지도 아래로 */
@@ -244,14 +281,6 @@
   justify-content:flex-end;align-items:flex-start;
 }
 .events .evGallery[data-town="dunbarton"] .evOver .evSpot{width:100%;flex-basis:100%}
-
-/* 던바튼 여분 사진이 2장 이상이면 서점(10번) 핀을 가리지 않게 지도 아래로 */
-.events .evGallery[data-town="dunbarton"].evGalleryOver2 .evOver{
-  position:static;display:grid;grid-template-columns:1fr 1fr;width:auto;
-  left:auto;right:auto;top:auto;bottom:auto;margin:8px 8px 0;padding:0;
-  justify-content:stretch;align-items:stretch;
-}
-.events .evGallery[data-town="dunbarton"].evGalleryOver2 .evOver .evSpot{width:auto;flex-basis:auto}
 
 @media (max-width:1099px){
   .events .evMapBox>.evPop{display:none}

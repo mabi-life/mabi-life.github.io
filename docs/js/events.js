@@ -75,16 +75,18 @@ function galleryBlock(town, ti){
  var spots=Array.isArray(town.spots)?town.spots:[];
  var map=town.map||{};
  if(!map.src&&!spots.length)return "";
- /* 좌우 각 4장(2×2). 8장 미만은 반으로 나눔. 넘는 장은 지도 빈자리에 겹침 */
+ /* 좌우 각 4장(2×2). 8장 미만은 반으로 나눔. 넘는 장은 지도 빈자리에 겹침.
+    tag=new 인 추가는 고고한 모모 줄로 빼고, 핀은 전 목록을 그대로 쓴다 */
+ var main=spots.filter(function(s){return s.tag!=="new"});
  var left,right,extra;
- if(spots.length>8){
-  left=spots.slice(0,4);
-  right=spots.slice(4,8);
-  extra=spots.slice(8);
+ if(main.length>8){
+  left=main.slice(0,4);
+  right=main.slice(4,8);
+  extra=main.slice(8);
  }else{
-  var mid=Math.ceil(spots.length/2);
-  left=spots.slice(0,mid);
-  right=spots.slice(mid);
+  var mid=Math.ceil(main.length/2);
+  left=main.slice(0,mid);
+  right=main.slice(mid);
   extra=[];
  }
  var pins="";
@@ -112,13 +114,12 @@ function galleryBlock(town, ti){
  var mapHtml="";
  if(map.src){
   var cap=map.caption?'<figcaption>'+esc(map.caption)+"</figcaption>":"";
-  /* 여분 사진이 2장 이상이면 지도 박스 밖에 두어 팝업·핀 좌표가 안 어긋나게 */
-  mapHtml='<figure class="evMap"><div class="evMapBox"><img src="'+esc(map.src)+'" alt="'+esc(map.alt||map.caption||"지도")+'" width="'+(Number(map.w)||462)+'" height="'+(Number(map.h)||410)+'">'+pins+(extra.length>1?"":over)+pops+"</div>"+(extra.length>1?over:"")+popsM+cap+"</figure>";
+  mapHtml='<figure class="evMap"><div class="evMapBox"><img src="'+esc(map.src)+'" alt="'+esc(map.alt||map.caption||"지도")+'" width="'+(Number(map.w)||462)+'" height="'+(Number(map.h)||410)+'">'+pins+over+pops+"</div>"+popsM+cap+"</figure>";
  }
  if(!spots.length)return mapHtml?'<div class="evGallery evGallerySolo">'+mapHtml+"</div>":"";
  var L='<div class="evSpots evSpotsL">'+left.map(function(s,i){return spotFig(s,i,town,ti)}).join("")+"</div>";
  var R='<div class="evSpots evSpotsR">'+right.map(function(s,i){return spotFig(s,left.length+i,town,ti)}).join("")+"</div>";
- var gcls="evGallery"+(extra.length?" evGalleryOver":"")+(extra.length>1?" evGalleryOver2":"");
+ var gcls="evGallery"+(extra.length?" evGalleryOver":"");
  var tid=town.id?' data-town="'+esc(town.id)+'"':"";
  return '<div class="'+gcls+'"'+tid+">"+L+mapHtml+R+"</div>";
 }
@@ -160,13 +161,23 @@ function gogoBlock(town, ti){
   (shots?'<div class="evGogoGrid">'+shots+"</div>":"")+"</div></div>";
 }
 
+/* tag=new 인 추가는 고고한 모모 초록 박스 옆에 모아 보여 준다 */
+function addedBlock(town, ti, list){
+ if(!list||!list.length)return "";
+ var shots=list.map(function(s,i){return spotFig(s,i,town,ti)}).join("");
+ return '<div class="evAdded"><div class="evAddedHd"><b>추가된 위치</b><small>'+list.length+"곳</small></div>"+
+  '<div class="evAddedGrid">'+shots+"</div></div>";
+}
+
 /* 마을 하나 = 제목 줄 + 지도·사진. 주차가 늘면 같은 카드 안에서 아래로 쌓임 */
 function townsBlock(ev){
  var towns=townsOf(ev);
  return towns.map(function(t,ti){
   var g=galleryBlock(t,ti);
   if(!g)return "";
-  g+=gogoBlock(t,ti);
+  var added=(Array.isArray(t.spots)?t.spots:[]).filter(function(s){return s.tag==="new"});
+  var below=gogoBlock(t,ti)+addedBlock(t,ti,added);
+  if(below)g+='<div class="evBelow">'+below+"</div>";
   var tid=esc(t.id?"ev-town-"+t.id:"ev-town-"+ti);
   var since=t.since?'<span class="evTownWk">'+esc(t.since)+"</span>":"";
   var cnt=Array.isArray(t.spots)&&t.spots.length?'<span class="evTownCnt">'+t.spots.length+"곳 · 지도 번호 = 사진 번호</span>":"";
