@@ -4,8 +4,13 @@
   var METHOD_ORDER=["혼합","저미기","삶기","찌기","끓이기","볶기","튀기기","굽기","반죽","면 만들기","파이 만들기","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
-  var STAT_ORDER=["생명력","마나","스태미나","체력","솜씨","지력","의지","행운","방어","보호","마법 방어","마법 보호","대미지","최소대미지","마법 공격력"];
-  var data=null, byName={}, icons={}, method="", fxStat=null, current=null, stack=[], expanded=false;
+  var FX_GROUPS=[
+    {id:"vital", label:"생명력·마나·스태미나", stats:["생명력","마나","스태미나"]},
+    {id:"stat", label:"스탯", stats:["체력","솜씨","지력","의지","행운"]},
+    {id:"atk", label:"공격", stats:["대미지","최소대미지","마법 공격력"]},
+    {id:"def", label:"방어·보호", stats:["방어","보호","마법 방어","마법 보호"]}
+  ];
+  var data=null, byName={}, icons={}, method="", fxGroup=null, fxStat=null, current=null, stack=[], expanded=false, incSetCache=null;
   var acHits=[], acIdx=-1, acOpen=false;
   var WORKER="https://mabi-data.mabilife.workers.dev/";
   var PR=null, PRT="", SH={}, FX={}, FEE=4, calcCache={}, hasPrices=false;
@@ -138,6 +143,13 @@
       if(n!=null) return '<small class="pt up">+'+n+"</small>";
       return "";
     }
+    if(fxGroup){
+      var hits=groupInc(r.name, fxGroup).slice().sort(function(a,b){ return b.n-a.n; });
+      if(!hits.length) return "";
+      var shown=hits.slice(0,2).map(function(h){ return escapeHtml(h.stat)+" +"+h.n; });
+      if(hits.length>2) shown.push("외 "+(hits.length-2));
+      return '<small class="pt up">'+shown.join(" · ")+"</small>";
+    }
     if(!hasPrices) return "";
     var c=calcRecipe(r);
     if(c.profit!=null) return '<small class="pt '+(c.profit>=0?"up":"dn")+'">'+fmtSign(c.profit)+"</small>";
@@ -168,7 +180,8 @@
     }
     return best;
   }
-  function statList(){
+  function incStatSet(){
+    if(incSetCache) return incSetCache;
     var set={}, rows=(data&&data.recipes)||[], i, j, lines, p;
     for(i=0;i<rows.length;i++){
       lines=effectLines(rows[i].name);
@@ -178,23 +191,72 @@
         if(p&&p.up) set[p.stat]=1;
       }
     }
-    var out=STAT_ORDER.filter(function(s){return set[s]});
-    Object.keys(set).forEach(function(s){ if(out.indexOf(s)<0) out.push(s); });
+    incSetCache=set;
+    return set;
+  }
+  function closestGroup(stat){
+    var i, g;
+    for(i=0;i<FX_GROUPS.length;i++){
+      if(FX_GROUPS[i].stats.indexOf(stat)>=0) return FX_GROUPS[i];
+    }
+    if(/대미지|공격/.test(stat)) return FX_GROUPS.filter(function(x){return x.id==="atk"})[0];
+    if(/방어|보호/.test(stat)) return FX_GROUPS.filter(function(x){return x.id==="def"})[0];
+    if(/생명력|마나|스태미나/.test(stat)) return FX_GROUPS.filter(function(x){return x.id==="vital"})[0];
+    return FX_GROUPS.filter(function(x){return x.id==="stat"})[0];
+  }
+  function fxGroupById(id){
+    var i;
+    for(i=0;i<FX_GROUPS.length;i++) if(FX_GROUPS[i].id===id) return FX_GROUPS[i];
+    return null;
+  }
+  function groupStats(g, present){
+    var extra=[], s;
+    if(!present) present=incStatSet();
+    for(s in present){
+      if(present[s] && closestGroup(s)===g && g.stats.indexOf(s)<0) extra.push(s);
+    }
+    return g.stats.filter(function(st){return present[st]}).concat(extra);
+  }
+  function groupInc(name, group){
+    var g=typeof group==="string"?fxGroupById(group):group;
+    if(!g) return [];
+    var out=[], stats=groupStats(g, incStatSet()), i, n;
+    for(i=0;i<stats.length;i++){
+      n=incAmount(name, stats[i]);
+      if(n!=null) out.push({stat:stats[i], n:n});
+    }
     return out;
   }
+  function availableGroups(){
+    var present=incStatSet();
+    return FX_GROUPS.filter(function(g){ return groupStats(g, present).length; });
+  }
+  function fxOn(){ return !!(fxGroup||fxStat); }
   function renderFxFilter(){
     var box=document.getElementById("fxFilter");
-    var chips=document.getElementById("fxStats");
-    if(!box||!chips) return;
-    var stats=statList();
-    if(!stats.length){ box.hidden=true; chips.innerHTML=""; return; }
+    var groupsEl=document.getElementById("fxGroups");
+    var statsEl=document.getElementById("fxStats");
+    if(!box||!groupsEl||!statsEl) return;
+    var groups=availableGroups();
+    if(!groups.length){ box.hidden=true; groupsEl.innerHTML=""; statsEl.innerHTML=""; statsEl.hidden=true; return; }
     box.hidden=false;
-    var html=stats.map(function(s){
-      var on=fxStat===s;
-      return '<button type="button" role="radio" data-stat="'+escapeAttr(s)+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+(on?' title="다시 누르면 해제돼요"':'')+'>'+escapeHtml(s)+"</button>";
+    var html=groups.map(function(g){
+      var on=fxGroup===g.id;
+      return '<button type="button" role="radio" data-group="'+escapeAttr(g.id)+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+(on?' title="다시 누르면 해제돼요"':'')+'>'+escapeHtml(g.label)+"</button>";
     }).join("");
-    if(fxStat) html+='<button type="button" class="fxClear" data-stat="" title="효과 필터 해제">해제</button>';
-    chips.innerHTML=html;
+    if(fxOn()) html+='<button type="button" class="fxClear" data-clear="1" title="효과 필터 해제">해제</button>';
+    groupsEl.innerHTML=html;
+    if(fxGroup){
+      var g=fxGroupById(fxGroup), subs=groupStats(g, incStatSet());
+      statsEl.hidden=false;
+      statsEl.innerHTML=subs.map(function(s){
+        var on=fxStat===s;
+        return '<button type="button" role="radio" data-stat="'+escapeAttr(s)+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+(on?' title="다시 누르면 이 분류로 돌아가요"':'')+'>'+escapeHtml(s)+"</button>";
+      }).join("");
+    }else{
+      statsEl.hidden=true;
+      statsEl.innerHTML="";
+    }
   }
   function applyList(){
     expanded=false;
@@ -269,6 +331,7 @@
       if(res[0]&&res[0].prices){ PR=res[0].prices; PRT=res[0].updated||""; }
       hasPrices=!!(PR&&Object.keys(PR).length);
       calcCache={};
+      incSetCache=null;
       renderFxFilter(); renderTiles(); renderWindow();
     });
   }
@@ -295,7 +358,7 @@
   }
   function tileList(){
     var list;
-    if(fxStat) list=method ? methodList(method) : ((data.recipes||[]).slice());
+    if(fxOn()) list=method ? methodList(method) : ((data.recipes||[]).slice());
     else list=method ? methodList(method) : top10();
     if(fxStat){
       list=list.filter(function(r){ return incAmount(r.name, fxStat)!=null; });
@@ -304,12 +367,15 @@
         if(db) return db;
         return methodSort(a,b);
       });
+    }else if(fxGroup){
+      list=list.filter(function(r){ return groupInc(r.name, fxGroup).length; });
+      list=list.slice().sort(methodSort);
     }
     return list;
   }
   function visibleTiles(){
     var rows=tileList();
-    if((!method&&!fxStat) || expanded || rows.length<=TOP_N) return rows;
+    if((!method&&!fxOn()) || expanded || rows.length<=TOP_N) return rows;
     var head=rows.slice(0, TOP_N);
     if(current && !head.some(function(r){return r.id===current.id}) && rows.some(function(r){return r.id===current.id})){
       head=head.concat([current]);
@@ -357,6 +423,9 @@
     var meta=document.getElementById("listMeta");
     if(fxStat){
       meta.textContent=(method?method+" · ":"")+fxStat+" 증가 "+all.length+"개 · 수치 높은 순";
+    }else if(fxGroup){
+      var gl=fxGroupById(fxGroup);
+      meta.textContent=(method?method+" · ":"")+(gl?gl.label:fxGroup)+" "+all.length+"개";
     }else if(!method) meta.textContent="최근 24시간 거래 상위 "+all.length+"개";
     else meta.textContent=method+" "+all.length+"개";
     var box=document.getElementById("tiles");
@@ -365,7 +434,7 @@
       var label=escapeHtml(r.name)+tagHtml(r);
       return '<button type="button" role="listitem" data-id="'+escapeAttr(r.id)+'"'+(on?' class="on" aria-current="true"':'')+">"+label+"</button>";
     }).join("");
-    if((method||fxStat) && all.length>TOP_N){
+    if((method||fxOn()) && all.length>TOP_N){
       if(expanded){
         html+='<button type="button" class="more" data-more="collapse" aria-expanded="true">접기</button>';
       }else{
@@ -607,6 +676,14 @@
       var b=e.target.closest("button"); if(!b) return;
       method=b.getAttribute("data-method")||"";
       renderMethods();
+      applyList();
+    });
+    document.getElementById("fxGroups").addEventListener("click",function(e){
+      if(e.target.closest("[data-clear]")){ fxGroup=null; fxStat=null; applyList(); return; }
+      var b=e.target.closest("button[data-group]"); if(!b) return;
+      var id=b.getAttribute("data-group")||"";
+      if(fxGroup===id){ fxGroup=null; fxStat=null; }
+      else { fxGroup=id; fxStat=null; }
       applyList();
     });
     document.getElementById("fxStats").addEventListener("click",function(e){
