@@ -64,21 +64,27 @@
   }
 
   /* ---- 시세·원가·차익 ----
-     최저가 = 24시간 중앙값(이력이 쌓였으면) 아니면 현재 최저가. 현재가가 중앙값의 50% 미만이면 헐값 매물로 표시.
-     재료 상점가는 NPC 상점 조회(API) 값을 우선, 없으면 shop_prices.json. 원가는 상점·경매 중 싼 쪽, 하위 요리는 제작 원가와도 비교. */
+     최저가 = 24시간 중앙값(이력이 쌓였으면) 아니면 현재 최저가.
+     헐값 = 현재 최저 매물이 중앙값의 50% 미만일 때만. 표시는 '헐값 매물 N G'(현재 매물가). 제작 원가는 판별에 쓰지 않음.
+     상점가의 10배를 넘는 경매가는 이상치로 무시. 재료 상점가는 API 값을 우선, 없으면 shop_prices.json.
+     원가는 상점·경매 중 싼 쪽, 하위 요리는 제작 원가와도 비교. */
   function fmtG(v){ return Math.round(v).toLocaleString("ko-KR")+" G"; }
   function fmtSign(v){ return (v>0?"+":v<0?"-":"")+Math.abs(Math.round(v)).toLocaleString("ko-KR"); }
-  function aucInfo(name){
-    var e=PR&&PR[name];
-    if(!e||!e.min) return null;
-    var med=e.med24||null;
-    return {cur:e.min, med:med, use:med||e.min, low:!!(med && e.min<med*0.5)};
-  }
   function shopPrice(name){
     var e=PR&&PR[name];
     if(e&&e.shop&&e.shop.price) return e.shop.price;
     var it=SH[name];
     return (it&&it.price)?it.price:null;
+  }
+  function aucInfo(name){
+    var e=PR&&PR[name];
+    if(!e) return null;
+    var shop=shopPrice(name);
+    function drop(v){ return !v || (shop && v>shop*10); }
+    var cur=drop(e.min)?null:e.min, med=drop(e.med24)?null:(e.med24||null);
+    if(!cur && !med) return null;
+    var use=med||cur;
+    return {cur:cur||use, med:med, use:use, low:!!(cur && med && cur<med*0.5)};
   }
   function recipeOf(name){
     var ids=byName[name];
@@ -167,7 +173,7 @@
     var rows=c.rows.map(function(x){
       var u=x.u, parts=[];
       if(u.shop!=null) parts.push("상점 "+fmtG(u.shop));
-      if(u.auc) parts.push("경매 "+fmtG(u.auc.use)+(u.auc.low?' <b class="warn">헐값</b>':""));
+      if(u.auc) parts.push("경매 "+fmtG(u.auc.use)+(u.auc.low?' · <b class="warn">헐값 매물 '+fmtG(u.auc.cur)+"</b>":""));
       if(u.sub && u.craft!=null) parts.push("제작 "+fmtG(u.craft));
       var val=parts.length?parts.join(" · "):'<span class="na">시세 없음</span>';
       var best=(u.cost!=null&&parts.length>1)?'<span class="bst">'+fmtG(u.cost)+"</span>":"";

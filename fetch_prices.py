@@ -183,6 +183,7 @@ def _shop_rows(node, npc, tab=None):
 def fetch_npcshop():
     """요리 재료로 쓰이는 이름만 추려 {이름: {price, npc}} (여러 NPC면 최저가). 실패는 조용히 비움."""
     out = {}
+    shop_ok = [0]
     for npc in NPCSHOP_NPCS:
         try:
             q = 'npcshop/list?npc_name=%s&server_name=%s&channel=%d' % (urllib.parse.quote(npc), urllib.parse.quote(NPCSHOP_SERVER), NPCSHOP_CH)
@@ -192,11 +193,15 @@ def fetch_npcshop():
                     out[name] = {'price': price, 'npc': npc}
         except Exception as ex:
             print(f'npcshop {npc}: {type(ex).__name__}', file=sys.stderr)
+        else:
+            shop_ok[0] += 1
         time.sleep(GAP)
+    print(f'npcshop: ok {shop_ok[0]}/{len(NPCSHOP_NPCS)}, items {len(out)}')
     return out
 
 prices, ok, fail, empty, streak = {}, 0, 0, 0, 0
 fresh = set()  # 이번 실행에서 list 조회가 성공해 최저가가 확인된 이름
+cook_listings = {}  # 요리명·재료의 이번 조회 매물 단가(이상치 필터용). prices.json 최저가는 그대로 둠.
 hist_ok, hist_fail = 0, 0
 now_utc = datetime.datetime.now(UTC)
 
@@ -216,6 +221,8 @@ for i, n in enumerate(names):
             entry['count'] = sum(x.get('item_count', 1) for x in its)
             entry['t'] = now()
             ok += 1; streak = 0; list_ok = True; fresh.add(n)
+            if n in cook_names:
+                cook_listings[n] = [int(x['auction_price_per_unit']) for x in its]
         else:
             empty += 1; streak = 0
             # 완성품은 없고 미완성만 있으면, 예전에 미완성 가격이 들어간 min을 남기지 않음
@@ -312,9 +319,12 @@ except Exception as ex:
 # ── 요리 레시피 최저가: 이력(recipe_history.json) → 24h 중앙값(med24) → recipe_prices.json ──
 # 이력은 값이 바뀔 때(또는 6시간마다 하트비트) [분 단위 epoch, 최저가]를 추가하고 7일 보관한다.
 # med24 = 최근 24시간을 '값이 유지된 시간'으로 가중한 중앙값. 이력이 MED_MIN_HOURS 미만이면 넣지 않아 화면은 현재 최저가를 쓴다.
+# 이상치: 상점가의 10배, 또는 (상점가로 걸러 낸) 최근 24h 체결 중앙값의 10배를 넘는 매물·체결은 버린다.
+# 남는 값이 없으면 그 이름은 경매가 없음으로 둔다. 이 필터는 recipe_prices에만 적용하고 prices.json은 그대로 둔다.
 MED_MIN_HOURS = 3
 HIST_DAYS = 7
 HEARTBEAT_MIN = 360
+OUTLIER_MULT = 10
 def weighted_median(segs):
     segs = sorted(segs)
     half = sum(w for _, w in segs) / 2
@@ -322,7 +332,55 @@ def weighted_median(segs):
     for v, w in segs:
         acc += w
         if acc >= half: return v
-def build_recipe_prices():
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    if not n: return None
+    if n % 2: return xs[n // 2]
+    return (xs[n // 2 - 1] + xs[n // 2]) / 2
+def load_shop_ref(api_shop):
+    """조사값 상점가를 읽고, API 값이 있으면 그쪽으로 덮어쓴다."""
+    ref = {}
+    try:
+        d = json.load(open(f'{H}/docs/recipe/shop_prices.json', encoding='utf-8'))
+        for name, it in (d.get('items') or {}).items():
+            if isinstance((it or {}).get('price'), (int, float)) and it['price'] > 0:
+                ref[name] = int(it['price'])
+    except Exception:
+        pass
+    for name, sv in (api_shop or {}).items():
+        if sv and sv.get('price'):
+            ref[name] = int(sv['price'])
+    return ref
+def trade_prices(name, shop_ref):
+    bucket = (roll.get('items') or {}).get(name) or {}
+    out = []
+    cap = OUTLIER_MULT * shop_ref[name] if shop_ref.get(name) else None
+    for v in bucket.values():
+        p = (v or {}).get('p')
+        try: p = int(p)
+        except (TypeError, ValueError): continue
+        if p > 0 and (cap is None or p <= cap):
+            out.append(p)
+    return out
+def is_sane(name, price, shop_ref):
+    if not price or price <= 0: return False
+    caps = []
+    sp = shop_ref.get(name)
+    if sp: caps.append(OUTLIER_MULT * sp)
+    med = _median(trade_prices(name, shop_ref))
+    if med: caps.append(OUTLIER_MULT * med)
+    lists = list(cook_listings.get(name) or [])
+    if sp: lists = [p for p in lists if p <= OUTLIER_MULT * sp]
+    if len(lists) >= 3:
+        m = _median(lists)
+        if m: caps.append(OUTLIER_MULT * m)
+    return True if not caps else price <= min(caps)
+def sane_min(name, fallback, shop_ref):
+    listings = cook_listings.get(name) or ([fallback] if fallback else [])
+    kept = [int(p) for p in listings if is_sane(name, p, shop_ref)]
+    return min(kept) if kept else None
+def build_recipe_prices(shop_ref):
     rh_p = f'{H}/docs/recipe_history.json'
     try: rh = json.load(open(rh_p, encoding='utf-8'))
     except Exception: rh = {}
@@ -331,16 +389,19 @@ def build_recipe_prices():
     cut = nowm - HIST_DAYS * 24 * 60
     win = nowm - 24 * 60
     out = {}
+    dropped = 0
     for n in sorted(cook_names):
         e = prices.get(n) or {}
-        pts = [p for p in hist.get(n, []) if p[0] >= cut]
-        if n in fresh and e.get('min'):
-            if not pts or pts[-1][1] != e['min'] or nowm - pts[-1][0] >= HEARTBEAT_MIN:
-                pts.append([nowm, int(e['min'])])
+        new_min = sane_min(n, e.get('min'), shop_ref)
+        if e.get('min') and not new_min: dropped += 1
+        pts = [p for p in hist.get(n, []) if p[0] >= cut and is_sane(n, p[1], shop_ref)]
+        if n in fresh and new_min:
+            if not pts or pts[-1][1] != new_min or nowm - pts[-1][0] >= HEARTBEAT_MIN:
+                pts.append([nowm, int(new_min)])
         if pts: hist[n] = pts
         else: hist.pop(n, None)
-        row = {k: e[k] for k in ('min', 'count', 't', 'volume24', 'trades24') if e.get(k) is not None}
-        # 24h 구간 안의 값 유지 시간 가중
+        row = {k: e[k] for k in ('count', 't', 'volume24', 'trades24') if e.get(k) is not None}
+        if new_min: row['min'] = new_min
         segs, covered = [], 0
         for i, (t0, v) in enumerate(pts):
             t1 = pts[i + 1][0] if i + 1 < len(pts) else nowm
@@ -351,15 +412,17 @@ def build_recipe_prices():
             row['histH'] = round(covered / 60, 1)
         if row: out[n] = row
     json.dump({'items': hist}, open(rh_p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    if dropped: print(f'recipe_prices: dropped {dropped} names with no sane auction price')
     return out
 try:
-    rp = build_recipe_prices()
     shop = fetch_npcshop()
+    shop_ref = load_shop_ref(shop)
+    rp = build_recipe_prices(shop_ref)
     for n, sv in shop.items():
         rp.setdefault(n, {})['shop'] = sv
     json.dump({'updated': now(), 'source': 'Nexon Open API auction/list(최저가) · npcshop/list(상점가)', 'prices': rp},
               open(f'{H}/docs/recipe_prices.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
-    print(f'recipe_prices: {len(rp)} names, med24 {sum(1 for v in rp.values() if "med24" in v)}, shop {len(shop)}')
+    print(f'recipe_prices: {len(rp)} names, med24 {sum(1 for v in rp.values() if "med24" in v)}, shop_api {len(shop)}, shop_ref {len(shop_ref)}')
 except Exception as ex:
     print('recipe_prices error', ex)
 print(f'ok {ok} empty {empty} fail {fail} hist_ok {hist_ok} hist_fail {hist_fail} '
