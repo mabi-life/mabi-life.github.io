@@ -4,6 +4,8 @@ __pycache__/
 # NEXON Open API 수집 데이터는 docs/에 두지 않음 (비공개 저장소 mabi-life/mabi-data → Worker mabi-data)
 /docs/prices.json
 /docs/history_roll.json
+/docs/recipe_prices.json
+/docs/recipe_history.json
 /docs/pyeollin_history.json
 /docs/horn_beads.json
 /docs/horn_history.json

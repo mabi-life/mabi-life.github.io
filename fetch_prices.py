@@ -51,8 +51,21 @@ base_names = {n for k, v in items.items() if not k.startswith('_') for n in v}
 craft_names = recipe_names(f'{H}/docs/craft/recipes.json')
 if '희미한 에너지 조각' not in craft_names:
     sys.exit('recipe_names()가 마감재(fin) 희미한 에너지 조각을 빠뜨렸습니다')
-names = sorted(base_names | craft_names)
-print(f'names: items.json {len(base_names)} + craft {len(craft_names - base_names)} new = {len(names)}')
+def cooking_names(path):
+    """요리 레시피 페이지(docs/recipe/recipes.json) 요리 + 재료 이름 — 최저가·차익 표시용"""
+    try: d = json.load(open(path, encoding='utf-8'))
+    except Exception: return set()
+    out = set()
+    for r in d.get('recipes') or []:
+        if r.get('name'): out.add(r['name'])
+        for i in r.get('ingredients') or []:
+            if i.get('name'): out.add(i['name'])
+    return out
+cook_names = cooking_names(f'{H}/docs/recipe/recipes.json')
+# 요리 전용 이름은 prices.json(다른 도구가 통째로 읽음)을 키우지 않도록 recipe_prices.json 으로 따로 낸다
+recipe_only = cook_names - (base_names | craft_names)
+names = sorted(base_names | craft_names | cook_names)
+print(f'names: items.json {len(base_names)} + craft {len(craft_names - base_names)} new + cooking {len(recipe_only)} new = {len(names)}')
 out_p = f'{H}/docs/prices.json'
 roll_p = f'{H}/docs/history_roll.json'
 try: old = json.load(open(out_p, encoding='utf-8')).get('prices', {})
@@ -153,7 +166,37 @@ def pct(xs, p):
     i = int(round((len(xs) - 1) * p / 100))
     return xs[max(0, min(len(xs) - 1, i))]
 
+# NPC 상점가: Open API npcshop/list 가 조회해 주는 NPC만(식료품점 글리니스 등은 목록에 없음). 서버 하프·1채널 기준.
+NPCSHOP_NPCS = ['델', '델렌', '상인 라누', '상인 피루', '모락', '상인 아루', '리나', '상인 누누', '상인 메루', '켄', '귀넥',
+                '얼리', '데위', '테일로', '상인 세누', '상인 베루', '상인 에루', '상인 네루', '카디', '인장 상인', '피오나트']
+NPCSHOP_SERVER, NPCSHOP_CH = '하프', 1
+def _shop_rows(node, npc, tab=None):
+    """응답 구조가 문서화돼 있지 않아 item_name + price 를 가진 dict 를 재귀로 찾는다."""
+    if isinstance(node, dict):
+        tab = node.get('shop_tab') or node.get('tab_name') or tab
+        if isinstance(node.get('item_name'), str) and isinstance(node.get('price'), (int, float)):
+            yield node['item_name'], int(node['price']), tab
+        for v in node.values():
+            if isinstance(v, (dict, list)): yield from _shop_rows(v, npc, tab)
+    elif isinstance(node, list):
+        for v in node: yield from _shop_rows(v, npc, tab)
+def fetch_npcshop():
+    """요리 재료로 쓰이는 이름만 추려 {이름: {price, npc}} (여러 NPC면 최저가). 실패는 조용히 비움."""
+    out = {}
+    for npc in NPCSHOP_NPCS:
+        try:
+            q = 'npcshop/list?npc_name=%s&server_name=%s&channel=%d' % (urllib.parse.quote(npc), urllib.parse.quote(NPCSHOP_SERVER), NPCSHOP_CH)
+            data = api_get(q)
+            for name, price, tab in _shop_rows(data, npc):
+                if name in cook_names and price > 0 and (name not in out or price < out[name]['price']):
+                    out[name] = {'price': price, 'npc': npc}
+        except Exception as ex:
+            print(f'npcshop {npc}: {type(ex).__name__}', file=sys.stderr)
+        time.sleep(GAP)
+    return out
+
 prices, ok, fail, empty, streak = {}, 0, 0, 0, 0
+fresh = set()  # 이번 실행에서 list 조회가 성공해 최저가가 확인된 이름
 hist_ok, hist_fail = 0, 0
 now_utc = datetime.datetime.now(UTC)
 
@@ -172,7 +215,7 @@ for i, n in enumerate(names):
             entry['min'] = min(x['auction_price_per_unit'] for x in its)
             entry['count'] = sum(x.get('item_count', 1) for x in its)
             entry['t'] = now()
-            ok += 1; streak = 0; list_ok = True
+            ok += 1; streak = 0; list_ok = True; fresh.add(n)
         else:
             empty += 1; streak = 0
             # 완성품은 없고 미완성만 있으면, 예전에 미완성 가격이 들어간 min을 남기지 않음
@@ -244,7 +287,7 @@ payload = {
     'source': 'Nexon Open API auction/list + auction/history (최저가·체결)',
     'hotMinVolume': hot_min,
     'hotNote': '🔥 = volume24(없으면 volume) ≥ hotMinVolume (이번 피드 p80 근사). count는 매물 수(참고용).',
-    'prices': prices,
+    'prices': {k: v for k, v in prices.items() if k not in recipe_only},
 }
 json.dump(payload, open(out_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
 # 균열의 편린 최저가 이력: 이상치도 절대 버리지 않고 추가 (연속 동일값만 생략, 14일 보관)
@@ -266,5 +309,58 @@ try:
         json.dump(ph, open(ph_p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 except Exception as ex:
     print('pyeollin history error', ex)
+# ── 요리 레시피 최저가: 이력(recipe_history.json) → 24h 중앙값(med24) → recipe_prices.json ──
+# 이력은 값이 바뀔 때(또는 6시간마다 하트비트) [분 단위 epoch, 최저가]를 추가하고 7일 보관한다.
+# med24 = 최근 24시간을 '값이 유지된 시간'으로 가중한 중앙값. 이력이 MED_MIN_HOURS 미만이면 넣지 않아 화면은 현재 최저가를 쓴다.
+MED_MIN_HOURS = 3
+HIST_DAYS = 7
+HEARTBEAT_MIN = 360
+def weighted_median(segs):
+    segs = sorted(segs)
+    half = sum(w for _, w in segs) / 2
+    acc = 0
+    for v, w in segs:
+        acc += w
+        if acc >= half: return v
+def build_recipe_prices():
+    rh_p = f'{H}/docs/recipe_history.json'
+    try: rh = json.load(open(rh_p, encoding='utf-8'))
+    except Exception: rh = {}
+    hist = rh.get('items') if isinstance(rh.get('items'), dict) else {}
+    nowm = int(time.time() // 60)
+    cut = nowm - HIST_DAYS * 24 * 60
+    win = nowm - 24 * 60
+    out = {}
+    for n in sorted(cook_names):
+        e = prices.get(n) or {}
+        pts = [p for p in hist.get(n, []) if p[0] >= cut]
+        if n in fresh and e.get('min'):
+            if not pts or pts[-1][1] != e['min'] or nowm - pts[-1][0] >= HEARTBEAT_MIN:
+                pts.append([nowm, int(e['min'])])
+        if pts: hist[n] = pts
+        else: hist.pop(n, None)
+        row = {k: e[k] for k in ('min', 'count', 't', 'volume24', 'trades24') if e.get(k) is not None}
+        # 24h 구간 안의 값 유지 시간 가중
+        segs, covered = [], 0
+        for i, (t0, v) in enumerate(pts):
+            t1 = pts[i + 1][0] if i + 1 < len(pts) else nowm
+            a, b = max(t0, win), t1
+            if b > a: segs.append((v, b - a)); covered += b - a
+        if segs and covered >= MED_MIN_HOURS * 60:
+            row['med24'] = weighted_median(segs)
+            row['histH'] = round(covered / 60, 1)
+        if row: out[n] = row
+    json.dump({'items': hist}, open(rh_p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    return out
+try:
+    rp = build_recipe_prices()
+    shop = fetch_npcshop()
+    for n, sv in shop.items():
+        rp.setdefault(n, {})['shop'] = sv
+    json.dump({'updated': now(), 'source': 'Nexon Open API auction/list(최저가) · npcshop/list(상점가)', 'prices': rp},
+              open(f'{H}/docs/recipe_prices.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    print(f'recipe_prices: {len(rp)} names, med24 {sum(1 for v in rp.values() if "med24" in v)}, shop {len(shop)}')
+except Exception as ex:
+    print('recipe_prices error', ex)
 print(f'ok {ok} empty {empty} fail {fail} hist_ok {hist_ok} hist_fail {hist_fail} '
       f'total {len(names)} stored {len(prices)} hotMinVolume {hot_min}')
