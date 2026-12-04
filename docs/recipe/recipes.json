@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "volume_as_of": "2026-12-01 12:33",
   "ratio_note": "비율은 게이지에 실제로 칠해지는 구간을 기준으로 적었습니다.",
   "volume_note": "최근 24시간 경매장 거래 수량 기준, 서버 구분 없음",
@@ -232,7 +232,7 @@
       "ingredients": [
         {
           "name": "홍차 벌꿀 스콘",
-          "ratio": 33
+          "ratio": 34
         },
         {
           "name": "마카롱",
@@ -452,7 +452,7 @@
       "ingredients": [
         {
           "name": "프라이드 치킨",
-          "ratio": 36
+          "ratio": 37
         },
         {
           "name": "양념 치킨",
@@ -884,7 +884,7 @@
         },
         {
           "name": "우유",
-          "ratio": 42
+          "ratio": 41
         },
         {
           "name": "설탕",
@@ -912,7 +912,7 @@
         },
         {
           "name": "생크림",
-          "ratio": 42
+          "ratio": 41
         },
         {
           "name": "설탕",
@@ -942,7 +942,7 @@
         },
         {
           "name": "물이 든 병",
-          "ratio": 38
+          "ratio": 37
         },
         {
           "name": "앤초비",
@@ -1198,7 +1198,7 @@
       "ingredients": [
         {
           "name": "밀가루 빵 반죽",
-          "ratio": 52
+          "ratio": 53
         },
         {
           "name": "홍차",
@@ -1228,7 +1228,7 @@
       "ingredients": [
         {
           "name": "밀가루",
-          "ratio": 45
+          "ratio": 46
         },
         {
           "name": "버터",
@@ -1752,6 +1752,3550 @@
         }
       ],
       "vol_24h": null,
+      "tools": [
+        "수비드용 진공 용기",
+        "간이 테이블"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "i5250374",
+      "name": "도토리 묵",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "도토리",
+          "ratio": 15
+        },
+        {
+          "name": "소금",
+          "ratio": 5
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 80
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5250370",
+      "name": "꾸덕한 초코 잼",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "재료 초콜릿",
+          "ratio": 70
+        },
+        {
+          "name": "버터",
+          "ratio": 20
+        },
+        {
+          "name": "우유",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5250366",
+      "name": "재료용 반죽",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "ratio": 95
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5200125",
+      "name": "슈퍼 시원한 물",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "물이 든 병",
+          "ratio": 50
+        },
+        {
+          "name": "얼음",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010126",
+      "name": "처갓집 와락치킨",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "ratio": 40
+        },
+        {
+          "name": "밀가루",
+          "ratio": 30
+        },
+        {
+          "name": "처갓집 와락 양념소스",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010125",
+      "name": "처갓집 꼬꼬뱅 슈프림양념치킨",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "ratio": 40
+        },
+        {
+          "name": "밀가루",
+          "ratio": 30
+        },
+        {
+          "name": "처갓집 꼬꼬뱅 양념소스",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010124",
+      "name": "처갓집 슈프림양념치킨",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "ratio": 40
+        },
+        {
+          "name": "밀가루",
+          "ratio": 30
+        },
+        {
+          "name": "처갓집 슈프림 양념소스",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010123",
+      "name": "처갓집양념치킨",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "ratio": 40
+        },
+        {
+          "name": "밀가루",
+          "ratio": 30
+        },
+        {
+          "name": "처갓집 양념소스",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i86022",
+      "name": "산뜻한 탄산수",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "별사탕",
+          "ratio": 30
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 60
+        },
+        {
+          "name": "레몬",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i53997",
+      "name": "꿈보다 달콤한 솜사탕",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "꿈보다 달콤한 설탕",
+          "ratio": 80
+        },
+        {
+          "name": "버터",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51450",
+      "name": "도토리 전",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "도토리",
+          "ratio": 85
+        },
+        {
+          "name": "달걀",
+          "ratio": 10
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51448",
+      "name": "도토리 떡국",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "도토리",
+          "ratio": 50
+        },
+        {
+          "name": "쇠고기",
+          "ratio": 35
+        },
+        {
+          "name": "달걀",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51424",
+      "name": "세계수 잎 새우볶음밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "세계수 잎",
+          "ratio": 10
+        },
+        {
+          "name": "밥",
+          "ratio": 60
+        },
+        {
+          "name": "새우",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51423",
+      "name": "세계수 잎 야채스프",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "세계수 잎",
+          "ratio": 10
+        },
+        {
+          "name": "양배추",
+          "ratio": 45
+        },
+        {
+          "name": "양파",
+          "ratio": 45
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51415",
+      "name": "특별한 떡국",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "특별한 떡",
+          "ratio": 50
+        },
+        {
+          "name": "은붕어",
+          "ratio": 30
+        },
+        {
+          "name": "감자",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010093",
+      "name": "꽃 비빔밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "꽃잎 바구니",
+          "ratio": 30
+        },
+        {
+          "name": "간장",
+          "ratio": 20
+        },
+        {
+          "name": "밥",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r479",
+      "name": "방울토마토 스파게티",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "방울토마토",
+          "ratio": 30
+        },
+        {
+          "name": "롱 파스타",
+          "ratio": 70
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r275",
+      "name": "방울토마토 치즈 치아바타",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "방울토마토",
+          "ratio": 30
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 20
+        },
+        {
+          "name": "식빵",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r274",
+      "name": "방울토마토 주스",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "방울토마토",
+          "ratio": 80
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 2,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r513",
+      "name": "표고버섯볶음",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "표고버섯",
+          "ratio": 80
+        },
+        {
+          "name": "양파",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r661",
+      "name": "딸기 찹쌀떡",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "하얀 떡",
+          "ratio": 65
+        },
+        {
+          "name": "딸기",
+          "ratio": 25
+        },
+        {
+          "name": "팥소",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "발효 용기",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010070",
+      "name": "4가지치즈불닭볶음면",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "튀긴 면",
+          "ratio": 50
+        },
+        {
+          "name": "닭고기",
+          "ratio": 30
+        },
+        {
+          "name": "매운 4가지 치즈 소스",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "i5010069",
+      "name": "까르보불닭볶음면",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "튀긴 면",
+          "ratio": 50
+        },
+        {
+          "name": "닭고기",
+          "ratio": 30
+        },
+        {
+          "name": "매운 크림 소스",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "i5010068",
+      "name": "불닭볶음면",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "튀긴 면",
+          "ratio": 50
+        },
+        {
+          "name": "닭고기",
+          "ratio": 30
+        },
+        {
+          "name": "매운 고추",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r338",
+      "name": "가리비 치즈구이",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "가리비",
+          "ratio": 70
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 20
+        },
+        {
+          "name": "파프리카",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r691",
+      "name": "모둠조개회",
+      "method": "저미기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "가리비",
+          "ratio": 45
+        },
+        {
+          "name": "키조개",
+          "ratio": 45
+        },
+        {
+          "name": "초장",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "긴 식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r447",
+      "name": "가리비 토마토 스튜",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "가리비",
+          "ratio": 52
+        },
+        {
+          "name": "양파",
+          "ratio": 24
+        },
+        {
+          "name": "토마토",
+          "ratio": 24
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r455",
+      "name": "꿀밤 라떼",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "삶은 밤",
+          "ratio": 25
+        },
+        {
+          "name": "신선한 벌꿀",
+          "ratio": 10
+        },
+        {
+          "name": "우유",
+          "ratio": 65
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r389",
+      "name": "영양만점 호두과자",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "호두",
+          "ratio": 30
+        },
+        {
+          "name": "팥소",
+          "ratio": 30
+        },
+        {
+          "name": "밀가루",
+          "ratio": 40
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r410",
+      "name": "칠면조 테트라치니",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "칠면조 고기",
+          "ratio": 40
+        },
+        {
+          "name": "송로버섯",
+          "ratio": 20
+        },
+        {
+          "name": "크림 파르팔레",
+          "ratio": 40
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "i5010049",
+      "name": "오렌지 향 시럽",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "오렌지",
+          "ratio": 25
+        },
+        {
+          "name": "설탕",
+          "ratio": 65
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010048",
+      "name": "포도 향 시럽",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "포도",
+          "ratio": 25
+        },
+        {
+          "name": "설탕",
+          "ratio": 65
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i5010047",
+      "name": "딸기 향 시럽",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "딸기",
+          "ratio": 25
+        },
+        {
+          "name": "설탕",
+          "ratio": 65
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r593",
+      "name": "민트 시럽",
+      "method": "잼 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "박하",
+          "ratio": 65
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 20
+        },
+        {
+          "name": "설탕",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r467",
+      "name": "리파이 차",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "리파이 뿌리",
+          "ratio": 30
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 55
+        },
+        {
+          "name": "신선한 벌꿀",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "i51453",
+      "name": "매운 전골",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "커다란 고기덩어리",
+          "ratio": 40
+        },
+        {
+          "name": "양배추",
+          "ratio": 40
+        },
+        {
+          "name": "고춧가루",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51452",
+      "name": "라브의 밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "베이컨",
+          "ratio": 50
+        },
+        {
+          "name": "밥",
+          "ratio": 25
+        },
+        {
+          "name": "고기 조각",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "i51451",
+      "name": "자파리 빵을 흉내낸 빵",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "재료 초콜릿",
+          "ratio": 15
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 15
+        },
+        {
+          "name": "빵",
+          "ratio": 70
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r387",
+      "name": "스쿠압틴산 빨판 꼬치",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 빨판",
+          "ratio": 70
+        },
+        {
+          "name": "소금",
+          "ratio": 15
+        },
+        {
+          "name": "후추",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r367",
+      "name": "멧돼지 버섯 꼬치",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "개암버섯",
+          "ratio": 45
+        },
+        {
+          "name": "커다란 고기덩어리",
+          "ratio": 45
+        },
+        {
+          "name": "소금",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "i51413",
+      "name": "버섯 조개 찜",
+      "method": "찌기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "개암버섯",
+          "ratio": 45
+        },
+        {
+          "name": "조개",
+          "ratio": 45
+        },
+        {
+          "name": "소금",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": null,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r641",
+      "name": "담백한 피자 도우",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 100
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r657",
+      "name": "김치",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "배추",
+          "ratio": 70
+        },
+        {
+          "name": "소금",
+          "ratio": 9
+        },
+        {
+          "name": "고춧가루",
+          "ratio": 21
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "발효 용기",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r570",
+      "name": "토마토 달걀 볶음",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "토마토",
+          "ratio": 56
+        },
+        {
+          "name": "달걀",
+          "ratio": 35
+        },
+        {
+          "name": "후추",
+          "ratio": 9
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r457",
+      "name": "닭볶음탕",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "닭고기",
+          "ratio": 60
+        },
+        {
+          "name": "감자",
+          "ratio": 22
+        },
+        {
+          "name": "고추장",
+          "ratio": 18
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r466",
+      "name": "로쿰",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "물이 든 병",
+          "ratio": 32
+        },
+        {
+          "name": "설탕",
+          "ratio": 57
+        },
+        {
+          "name": "레몬즙",
+          "ratio": 11
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r476",
+      "name": "밀푀유 전골",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "배추",
+          "ratio": 25
+        },
+        {
+          "name": "쇠고기",
+          "ratio": 25
+        },
+        {
+          "name": "육수",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r475",
+      "name": "밀크티",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "홍차",
+          "ratio": 77
+        },
+        {
+          "name": "우유",
+          "ratio": 18
+        },
+        {
+          "name": "설탕",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r342",
+      "name": "계란 마요 토스트",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "토스트",
+          "ratio": 66
+        },
+        {
+          "name": "달걀",
+          "ratio": 24
+        },
+        {
+          "name": "마요네즈",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r352",
+      "name": "까눌레",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "달걀",
+          "ratio": 55
+        },
+        {
+          "name": "우유",
+          "ratio": 40
+        },
+        {
+          "name": "밀랍",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r369",
+      "name": "배추전",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "배추",
+          "ratio": 70
+        },
+        {
+          "name": "밀가루",
+          "ratio": 25
+        },
+        {
+          "name": "간장",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r612",
+      "name": "크루아상",
+      "method": "파이 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 66
+        },
+        {
+          "name": "우유",
+          "ratio": 22
+        },
+        {
+          "name": "버터",
+          "ratio": 12
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r568",
+      "name": "치즈 떡볶이",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "하얀 떡",
+          "ratio": 54
+        },
+        {
+          "name": "고추장",
+          "ratio": 28
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 18
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r571",
+      "name": "트뤼프 크림 뇨키",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "삶은감자",
+          "ratio": 40
+        },
+        {
+          "name": "크림 소스",
+          "ratio": 40
+        },
+        {
+          "name": "송로버섯",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r555",
+      "name": "김치볶음밥",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "김치",
+          "ratio": 35
+        },
+        {
+          "name": "모둠 볶음밥",
+          "ratio": 45
+        },
+        {
+          "name": "계란프라이",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r470",
+      "name": "매운 라면",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "소면",
+          "ratio": 43
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 40
+        },
+        {
+          "name": "매운 고추",
+          "ratio": 17
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r454",
+      "name": "김치 찌개",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "김치",
+          "ratio": 30
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 60
+        },
+        {
+          "name": "고기 조각",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r419",
+      "name": "크로플",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크루아상",
+          "ratio": 67
+        },
+        {
+          "name": "생크림",
+          "ratio": 24
+        },
+        {
+          "name": "블루베리",
+          "ratio": 9
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r382",
+      "name": "사과 수플레",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 60
+        },
+        {
+          "name": "달걀",
+          "ratio": 30
+        },
+        {
+          "name": "사과",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r368",
+      "name": "민트초코칩 쿠키",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "ratio": 65
+        },
+        {
+          "name": "민트 시럽",
+          "ratio": 20
+        },
+        {
+          "name": "재료 초콜릿",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r272",
+      "name": "민트초코 프라페",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "우유",
+          "ratio": 65
+        },
+        {
+          "name": "민트 시럽",
+          "ratio": 15
+        },
+        {
+          "name": "재료 초콜릿",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r360",
+      "name": "딸기 쇼트케익",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 35
+        },
+        {
+          "name": "딸기",
+          "ratio": 35
+        },
+        {
+          "name": "생크림",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r321",
+      "name": "크라켄 한상 차림",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 매운탕",
+          "ratio": 50
+        },
+        {
+          "name": "크라켄 볶음 모둠",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r582",
+      "name": "크라켄 먹물 파스타",
+      "method": "파스타 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 먹물",
+          "ratio": 75
+        },
+        {
+          "name": "마늘",
+          "ratio": 15
+        },
+        {
+          "name": "올리브유",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r530",
+      "name": "타바스코 프라이드 크라켄",
+      "method": "튀기기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 다리살",
+          "ratio": 75
+        },
+        {
+          "name": "튀김옷",
+          "ratio": 15
+        },
+        {
+          "name": "레몬",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r445",
+      "name": "크라켄 뽈뽀",
+      "method": "삶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 다리살",
+          "ratio": 80
+        },
+        {
+          "name": "후추",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r506",
+      "name": "크라켄 매운탕",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 탕탕이",
+          "ratio": 35
+        },
+        {
+          "name": "자숙 크라켄",
+          "ratio": 35
+        },
+        {
+          "name": "크라켄 호롱구이",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r637",
+      "name": "자숙 크라켄",
+      "method": "찌기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 다리살",
+          "ratio": 80
+        },
+        {
+          "name": "레몬즙",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r415",
+      "name": "크라켄 호롱구이",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 다리살",
+          "ratio": 80
+        },
+        {
+          "name": "고춧가루",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r569",
+      "name": "크라켄 볶음 모둠",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 뽈뽀",
+          "ratio": 35
+        },
+        {
+          "name": "타바스코 프라이드 크라켄",
+          "ratio": 35
+        },
+        {
+          "name": "크라켄 먹물 파스타",
+          "ratio": 30
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r320",
+      "name": "크라켄 탕탕이",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 다리살",
+          "ratio": 80
+        },
+        {
+          "name": "마늘",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r328",
+      "name": "팥빙수",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "팥",
+          "ratio": 15
+        },
+        {
+          "name": "얼음",
+          "ratio": 60
+        },
+        {
+          "name": "과일 모둠",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r243",
+      "name": "계란 샌드위치",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "계란프라이",
+          "ratio": 15
+        },
+        {
+          "name": "식빵",
+          "ratio": 85
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r450",
+      "name": "계란죽",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "달걀",
+          "ratio": 10
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 50
+        },
+        {
+          "name": "밥",
+          "ratio": 40
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r566",
+      "name": "오므라이스",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "모둠 볶음밥",
+          "ratio": 90
+        },
+        {
+          "name": "달걀",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r297",
+      "name": "애플사이다",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "사과",
+          "ratio": 75
+        },
+        {
+          "name": "브리흐네 위스키",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r319",
+      "name": "쿠키 케이크",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "초코칩 쿠키",
+          "ratio": 5
+        },
+        {
+          "name": "생크림",
+          "ratio": 20
+        },
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 75
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r291",
+      "name": "생일 케이크",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "딸기",
+          "ratio": 5
+        },
+        {
+          "name": "생크림",
+          "ratio": 20
+        },
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 75
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r310",
+      "name": "치킨 버거",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "빵",
+          "ratio": 50
+        },
+        {
+          "name": "닭고기",
+          "ratio": 25
+        },
+        {
+          "name": "양배추",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r277",
+      "name": "베이컨 버거",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "빵",
+          "ratio": 50
+        },
+        {
+          "name": "베이컨",
+          "ratio": 25
+        },
+        {
+          "name": "양배추",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r287",
+      "name": "새우 버거",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "빵",
+          "ratio": 50
+        },
+        {
+          "name": "새우",
+          "ratio": 25
+        },
+        {
+          "name": "양배추",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r309",
+      "name": "치즈 버거",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "빵",
+          "ratio": 50
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 25
+        },
+        {
+          "name": "양배추",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r683",
+      "name": "스쿠압틴산 빨판 다이어트 수비드",
+      "method": "수비드",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크라켄 빨판",
+          "ratio": 70
+        },
+        {
+          "name": "레몬즙",
+          "ratio": 15
+        },
+        {
+          "name": "후추",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "수비드용 진공 용기",
+        "간이 테이블"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r306",
+      "name": "초코 크레이프 케이크",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크레이프",
+          "ratio": 47
+        },
+        {
+          "name": "재료 초콜릿",
+          "ratio": 27
+        },
+        {
+          "name": "생크림",
+          "ratio": 26
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r282",
+      "name": "블루베리 생크림 크레이프",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크레이프",
+          "ratio": 45
+        },
+        {
+          "name": "블루베리",
+          "ratio": 30
+        },
+        {
+          "name": "생크림",
+          "ratio": 25
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r322",
+      "name": "크레이프 케이크",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "크레이프",
+          "ratio": 74
+        },
+        {
+          "name": "생크림",
+          "ratio": 18
+        },
+        {
+          "name": "신선한 벌꿀",
+          "ratio": 8
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r265",
+      "name": "마시멜로",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "설탕",
+          "ratio": 56
+        },
+        {
+          "name": "젤라틴",
+          "ratio": 33
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 11
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r318",
+      "name": "코울슬로",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "양배추",
+          "ratio": 70
+        },
+        {
+          "name": "마요네즈",
+          "ratio": 12
+        },
+        {
+          "name": "식초",
+          "ratio": 18
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r257",
+      "name": "라씨",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "플레인 요거트",
+          "ratio": 76
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 10
+        },
+        {
+          "name": "과일 모둠",
+          "ratio": 14
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r301",
+      "name": "연어초밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "연어회",
+          "ratio": 52
+        },
+        {
+          "name": "밥",
+          "ratio": 38
+        },
+        {
+          "name": "식초",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r304",
+      "name": "참치뱃살초밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "참치회",
+          "ratio": 51
+        },
+        {
+          "name": "밥",
+          "ratio": 39
+        },
+        {
+          "name": "식초",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r245",
+      "name": "계란초밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "계란말이",
+          "ratio": 50
+        },
+        {
+          "name": "밥",
+          "ratio": 45
+        },
+        {
+          "name": "식초",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r303",
+      "name": "장어초밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "장어회",
+          "ratio": 59
+        },
+        {
+          "name": "밥",
+          "ratio": 31
+        },
+        {
+          "name": "식초",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r289",
+      "name": "새우초밥",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "새우회",
+          "ratio": 50
+        },
+        {
+          "name": "밥",
+          "ratio": 40
+        },
+        {
+          "name": "식초",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r262",
+      "name": "루벤 샌드위치",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "식빵",
+          "ratio": 55
+        },
+        {
+          "name": "살라미",
+          "ratio": 25
+        },
+        {
+          "name": "사우어크라우트",
+          "ratio": 20
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r649",
+      "name": "쿠르클레 피자",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "토마토 소스 피자 도우",
+          "ratio": 37
+        },
+        {
+          "name": "파인애플",
+          "ratio": 26
+        },
+        {
+          "name": "수제 등심 햄",
+          "ratio": 37
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r643",
+      "name": "베지터블 피자",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "토마토 소스 피자 도우",
+          "ratio": 39
+        },
+        {
+          "name": "야채 모둠",
+          "ratio": 44
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 17
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r654",
+      "name": "핫치킨 피자",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "토마토 소스 피자 도우",
+          "ratio": 42
+        },
+        {
+          "name": "닭날개",
+          "ratio": 37
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 21
+        }
+      ],
+      "vol_24h": 2,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r653",
+      "name": "포카치아",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 66
+        },
+        {
+          "name": "타임",
+          "ratio": 19
+        },
+        {
+          "name": "올리브유",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r646",
+      "name": "스테이크 피자",
+      "method": "피자 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "토마토 소스 피자 도우",
+          "ratio": 37
+        },
+        {
+          "name": "수제 등심 햄",
+          "ratio": 45
+        },
+        {
+          "name": "치즈 조각",
+          "ratio": 18
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r388",
+      "name": "식빵",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 83
+        },
+        {
+          "name": "버터",
+          "ratio": 17
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r639",
+      "name": "하얀 떡",
+      "method": "찌기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "쌀",
+          "ratio": 90
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r446",
+      "name": "팥소",
+      "method": "삶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "팥",
+          "ratio": 85
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r438",
+      "name": "삶은 밤",
+      "method": "삶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밤",
+          "ratio": 85
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r583",
+      "name": "크림 파르팔레",
+      "method": "파스타 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "쇼트 파스타",
+          "ratio": 67
+        },
+        {
+          "name": "크림 소스",
+          "ratio": 33
+        }
+      ],
+      "vol_24h": 3,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r579",
+      "name": "쇼트 파스타",
+      "method": "파스타 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "파스타 반죽",
+          "ratio": 19
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 76
+        },
+        {
+          "name": "달걀",
+          "ratio": 5
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r507",
+      "name": "크림 소스",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "생크림",
+          "ratio": 67
+        },
+        {
+          "name": "우유",
+          "ratio": 33
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r261",
+      "name": "레몬즙",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "레몬",
+          "ratio": 85
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 5
+        },
+        {
+          "name": "나무열매",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r497",
+      "name": "육수",
+      "method": "끓이기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "쇠고기",
+          "ratio": 60
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 40
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r422",
+      "name": "토스트",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "식빵",
+          "ratio": 79
+        },
+        {
+          "name": "버터",
+          "ratio": 21
+        }
+      ],
+      "vol_24h": 3,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r557",
+      "name": "모둠 볶음밥",
+      "method": "볶기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "베이컨",
+          "ratio": 20
+        },
+        {
+          "name": "야채 모둠",
+          "ratio": 30
+        },
+        {
+          "name": "밥",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r344",
+      "name": "계란프라이",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "달걀",
+          "ratio": 90
+        },
+        {
+          "name": "소금",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r549",
+      "name": "소면",
+      "method": "면 만들기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "ratio": 45
+        },
+        {
+          "name": "소금",
+          "ratio": 5
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 50
+        }
+      ],
+      "vol_24h": 3,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r537",
+      "name": "튀김옷",
+      "method": "반죽",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "튀김가루",
+          "ratio": 15
+        },
+        {
+          "name": "달걀",
+          "ratio": 25
+        },
+        {
+          "name": "물이 든 병",
+          "ratio": 60
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "반죽용 밀대",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r247",
+      "name": "과일 모둠",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "딸기",
+          "ratio": 46
+        },
+        {
+          "name": "사과",
+          "ratio": 30
+        },
+        {
+          "name": "나무열매",
+          "ratio": 24
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r404",
+      "name": "초코칩 쿠키",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루",
+          "ratio": 46
+        },
+        {
+          "name": "버터",
+          "ratio": 27
+        },
+        {
+          "name": "재료 초콜릿",
+          "ratio": 27
+        }
+      ],
+      "vol_24h": 2,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r417",
+      "name": "크레이프",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "밀가루 빵 반죽",
+          "ratio": 83
+        },
+        {
+          "name": "달걀",
+          "ratio": 9
+        },
+        {
+          "name": "우유",
+          "ratio": 8
+        }
+      ],
+      "vol_24h": 2,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r666",
+      "name": "식초",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "물이 든 병",
+          "ratio": 70
+        },
+        {
+          "name": "설탕",
+          "ratio": 15
+        },
+        {
+          "name": "사과",
+          "ratio": 15
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "발효 용기",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r671",
+      "name": "플레인 요거트",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "우유",
+          "ratio": 100
+        }
+      ],
+      "vol_24h": 3,
+      "tools": [
+        "발효 용기",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r704",
+      "name": "참치회",
+      "method": "저미기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "황다랑어",
+          "ratio": 91
+        },
+        {
+          "name": "초장",
+          "ratio": 9
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "긴 식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r343",
+      "name": "계란말이",
+      "method": "굽기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "달걀",
+          "ratio": 80
+        },
+        {
+          "name": "버터",
+          "ratio": 12
+        },
+        {
+          "name": "설탕",
+          "ratio": 8
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "다용도 국자",
+        "냄비"
+      ],
+      "facilities": [
+        "불"
+      ]
+    },
+    {
+      "id": "r703",
+      "name": "장어회",
+      "method": "저미기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "벨바스트 장어",
+          "ratio": 88
+        },
+        {
+          "name": "초장",
+          "ratio": 12
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "긴 식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r696",
+      "name": "새우회",
+      "method": "저미기",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "새우",
+          "ratio": 89
+        },
+        {
+          "name": "초장",
+          "ratio": 11
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "긴 식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r665",
+      "name": "살라미",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "고기 조각",
+          "ratio": 80
+        },
+        {
+          "name": "소금",
+          "ratio": 10
+        },
+        {
+          "name": "고기양념",
+          "ratio": 10
+        }
+      ],
+      "vol_24h": 0,
+      "tools": [
+        "발효 용기",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r246",
+      "name": "고기양념",
+      "method": "혼합",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "소금",
+          "ratio": 10
+        },
+        {
+          "name": "후추",
+          "ratio": 10
+        },
+        {
+          "name": "마늘",
+          "ratio": 80
+        }
+      ],
+      "vol_24h": 3,
+      "tools": [
+        "식칼",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r664",
+      "name": "사우어크라우트",
+      "method": "발효",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "양배추",
+          "ratio": 77
+        },
+        {
+          "name": "소금",
+          "ratio": 9
+        },
+        {
+          "name": "식초",
+          "ratio": 14
+        }
+      ],
+      "vol_24h": 1,
+      "tools": [
+        "발효 용기",
+        "간이 테이블"
+      ],
+      "facilities": []
+    },
+    {
+      "id": "r682",
+      "name": "수제 등심 햄",
+      "method": "수비드",
+      "verified": false,
+      "master": false,
+      "master_note": null,
+      "ingredients": [
+        {
+          "name": "커다란 고기덩어리",
+          "ratio": 85
+        },
+        {
+          "name": "후추",
+          "ratio": 6
+        },
+        {
+          "name": "버터",
+          "ratio": 9
+        }
+      ],
+      "vol_24h": 0,
       "tools": [
         "수비드용 진공 용기",
         "간이 테이블"

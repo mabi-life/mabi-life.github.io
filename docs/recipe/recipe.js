@@ -1,10 +1,10 @@
 (function(){
   var CHO=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
   var CHOSET={}; CHO.forEach(function(c){CHOSET[c]=1});
-  var METHOD_ORDER=["혼합","저미기","삶기","끓이기","볶기","튀기기","굽기","반죽","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
+  var METHOD_ORDER=["혼합","저미기","삶기","찌기","끓이기","볶기","튀기기","굽기","반죽","면 만들기","파이 만들기","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
-  var data=null, byName={}, icons={}, method="", current=null, stack=[];
+  var data=null, byName={}, icons={}, method="", current=null, stack=[], expanded=false;
   var acHits=[], acIdx=-1, acOpen=false;
 
   function chosung(s){
@@ -67,15 +67,30 @@
       return a.name.localeCompare(b.name,"ko");
     }).slice(0, TOP_N);
   }
-  function methodList(m){
-    return (data.recipes||[]).filter(function(r){return r.method===m}).sort(function(a,b){
+  function hasVol(r){ return r.vol_24h!=null; }
+  function methodSort(a,b){
+    var av=hasVol(a), bv=hasVol(b);
+    if(av!==bv) return av?-1:1;
+    if(av){
       var dv=(b.vol_24h||0)-(a.vol_24h||0);
       if(dv) return dv;
-      return a.name.localeCompare(b.name,"ko");
-    });
+    }
+    return a.name.localeCompare(b.name,"ko");
+  }
+  function methodList(m){
+    return (data.recipes||[]).filter(function(r){return r.method===m}).sort(methodSort);
   }
   function tileList(){
     return method ? methodList(method) : top10();
+  }
+  function visibleTiles(){
+    var rows=tileList();
+    if(!method || expanded || rows.length<=TOP_N) return rows;
+    var head=rows.slice(0, TOP_N);
+    if(current && !head.some(function(r){return r.id===current.id}) && rows.some(function(r){return r.id===current.id})){
+      head=head.concat([current]);
+    }
+    return head;
   }
   function findByHash(hash){
     if(!hash||!data) return null;
@@ -113,16 +128,25 @@
   }
 
   function renderTiles(){
-    var rows=tileList();
+    var all=tileList();
+    var rows=visibleTiles();
     var meta=document.getElementById("listMeta");
-    if(!method) meta.textContent="최근 24시간 거래 상위 "+rows.length+"개";
-    else meta.textContent=method+" "+rows.length+"개";
+    if(!method) meta.textContent="최근 24시간 거래 상위 "+all.length+"개";
+    else meta.textContent=method+" "+all.length+"개";
     var box=document.getElementById("tiles");
-    box.innerHTML=rows.map(function(r){
+    var html=rows.map(function(r){
       var on=current&&current.id===r.id;
       var label=escapeHtml(r.name);
       return '<button type="button" role="listitem" data-id="'+escapeAttr(r.id)+'"'+(on?' class="on" aria-current="true"':'')+">"+label+"</button>";
     }).join("");
+    if(method && all.length>TOP_N){
+      if(expanded){
+        html+='<button type="button" class="more" data-more="collapse" aria-expanded="true">접기</button>';
+      }else{
+        html+='<button type="button" class="more" data-more="expand" aria-expanded="false">더보기 (+'+(all.length-rows.length)+')</button>';
+      }
+    }
+    box.innerHTML=html;
   }
 
   function cookHtml(r){
@@ -354,6 +378,7 @@
     document.getElementById("methods").addEventListener("click",function(e){
       var b=e.target.closest("button"); if(!b) return;
       method=b.getAttribute("data-method")||"";
+      expanded=false;
       document.body.classList.remove("mob-detail");
       renderMethods();
       var list=tileList();
@@ -365,6 +390,12 @@
       }
     });
     document.getElementById("tiles").addEventListener("click",function(e){
+      var more=e.target.closest("button[data-more]");
+      if(more){
+        expanded=more.getAttribute("data-more")==="expand";
+        renderTiles();
+        return;
+      }
       var b=e.target.closest("button[data-id]"); if(!b) return;
       var rec=(data.recipes||[]).filter(function(r){return r.id===b.getAttribute("data-id")})[0];
       selectRecipe(rec, {mobileDetail:true});
@@ -397,7 +428,7 @@
   }
 
   Promise.all([
-    fetch("recipes.json?v=4").then(function(r){return r.json()}),
+    fetch("recipes.json?v=5").then(function(r){return r.json()}),
     fetch("/assets/icons/icons.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
   ]).then(function(res){
     data=res[0];
