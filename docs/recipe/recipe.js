@@ -7,7 +7,7 @@
   var data=null, byName={}, icons={}, method="", current=null, stack=[], expanded=false;
   var acHits=[], acIdx=-1, acOpen=false;
   var WORKER="https://mabi-data.mabilife.workers.dev/";
-  var PR=null, PRT="", SH={}, FEE=4, calcCache={}, hasPrices=false;
+  var PR=null, PRT="", SH={}, FX={}, FEE=4, calcCache={}, hasPrices=false;
   try{ if(localStorage.getItem("mabi-recipe-fee")==="5") FEE=5; }catch(e){}
 
   function chosung(s){
@@ -143,6 +143,20 @@
     var m=/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(PRT);
     return m?(m[2]+"."+m[3]+" "+m[4]+":"+m[5]+" 기준"):"";
   }
+  function effectLines(name){
+    var e=PR&&PR[name], loc=FX[name];
+    if(e&&e.effects&&e.effects.length) return e.effects;
+    return (loc&&loc.length)?loc:null;
+  }
+  function effectHtml(r){
+    var lines=effectLines(r.name);
+    if(!lines||!lines.length) return "";
+    var lis=lines.map(function(s){
+      var cls=s.indexOf("감소")!==-1?"dn":(s.indexOf("증가")!==-1?"up":"");
+      return "<li"+(cls?' class="'+cls+'"':'')+">"+escapeHtml(s)+"</li>";
+    }).join("");
+    return '<div class="fxBox"><div class="fxHd">효과</div><ul class="fxList">'+lis+'</ul><div class="fxNote">최대 수치 기준</div></div>';
+  }
   function priceHtml(r){
     if(!hasPrices) return "";
     var c=calcRecipe(r), a=c.auc;
@@ -186,10 +200,12 @@
     var tm=setTimeout(function(){ if(ctl) ctl.abort(); },8000);
     Promise.all([
       fetch(WORKER+"recipe_prices.json",{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
-      fetch("shop_prices.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      fetch("shop_prices.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+      fetch("recipe_effects.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     ]).then(function(res){
       clearTimeout(tm);
       SH=(res[1]&&res[1].items)||{};
+      FX=(res[2]&&res[2].items)||{};
       if(res[0]&&res[0].prices){ PR=res[0].prices; PRT=res[0].updated||""; }
       hasPrices=!!(PR&&Object.keys(PR).length);
       calcCache={};
@@ -345,6 +361,7 @@
         '<div class="field"><span class="lb">요리 종류</span><div class="val">'+escapeHtml(r.name)+" "+masterBadge+"</div></div>"+
         '<div class="field"><span class="lb">필요 도구</span><div class="val tools">'+toolVal+"</div></div>"+
         '<div class="field"><span class="lb">24시간 거래</span><div class="val">'+escapeHtml(volVal)+"</div></div>"+
+        effectHtml(r)+
         priceHtml(r)+
         '<div class="winBox"><div class="slotRow">'+slots+'</div><div class="btnRow">'+btns+"</div>"+
         '<div class="gaugeWrap">'+
