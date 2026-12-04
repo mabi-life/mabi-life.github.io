@@ -6,6 +6,9 @@
   var TOP_N=10;
   var data=null, byName={}, icons={}, method="", current=null, stack=[], expanded=false;
   var acHits=[], acIdx=-1, acOpen=false;
+  var WORKER="https://mabi-data.mabilife.workers.dev/";
+  var PR=null, PRT="", SH={}, FEE=4, calcCache={}, hasPrices=false;
+  try{ if(localStorage.getItem("mabi-recipe-fee")==="5") FEE=5; }catch(e){}
 
   function chosung(s){
     var out="", i, code;
@@ -58,6 +61,140 @@
       return a.method.localeCompare(b.method,"ko");
     });
     return hits.slice(0, limit||8);
+  }
+
+  /* ---- 시세·원가·차익 ----
+     최저가 = 24시간 중앙값(이력이 쌓였으면) 아니면 현재 최저가.
+     헐값 = 현재 최저 매물이 중앙값의 50% 미만일 때만. 표시는 '헐값 매물 N G'(현재 매물가). 제작 원가는 판별에 쓰지 않음.
+     상점가의 10배를 넘는 경매가는 이상치로 무시. 재료 상점가는 API 값을 우선, 없으면 shop_prices.json.
+     원가는 상점·경매 중 싼 쪽, 하위 요리는 제작 원가와도 비교. */
+  function fmtG(v){ return Math.round(v).toLocaleString("ko-KR")+" G"; }
+  function fmtSign(v){ return (v>0?"+":v<0?"-":"")+Math.abs(Math.round(v)).toLocaleString("ko-KR"); }
+  function shopPrice(name){
+    var e=PR&&PR[name];
+    if(e&&e.shop&&e.shop.price) return e.shop.price;
+    var it=SH[name];
+    return (it&&it.price)?it.price:null;
+  }
+  function aucInfo(name){
+    var e=PR&&PR[name];
+    if(!e) return null;
+    var shop=shopPrice(name);
+    function drop(v){ return !v || (shop && v>shop*10); }
+    var cur=drop(e.min)?null:e.min, med=drop(e.med24)?null:(e.med24||null);
+    if(!cur && !med) return null;
+    var use=med||cur;
+    return {cur:cur||use, med:med, use:use, low:!!(cur && med && cur<med*0.5)};
+  }
+  function recipeOf(name){
+    var ids=byName[name];
+    if(!ids||!ids.length) return null;
+    return (data.recipes||[]).filter(function(r){return r.id===ids[0]})[0]||null;
+  }
+  /* 재료 하나의 원가: {cost, shop, auc, craft, miss} — cost 가 null 이면 miss 에 시세 없는 재료 이름 */
+  function unitCost(name, stack){
+    stack=stack||[];
+    var shop=shopPrice(name), auc=aucInfo(name), craft=null, miss=[];
+    var sub=recipeOf(name);
+    if(sub && stack.indexOf(name)<0){
+      var tot=0, ok=true;
+      (sub.ingredients||[]).forEach(function(ing){
+        var u=unitCost(ing.name, stack.concat([name]));
+        if(u.cost==null){ ok=false; u.miss.forEach(function(m){ if(miss.indexOf(m)<0) miss.push(m); }); }
+        else tot+=u.cost;
+      });
+      if(ok) craft=tot;
+    }
+    var c=[];
+    if(shop!=null) c.push(shop);
+    if(auc) c.push(auc.use);
+    if(craft!=null) c.push(craft);
+    if(c.length) return {cost:Math.min.apply(null,c), shop:shop, auc:auc, craft:craft, sub:!!sub, miss:[]};
+    if(!miss.length) miss=[name];
+    return {cost:null, shop:shop, auc:auc, craft:craft, sub:!!sub, miss:miss};
+  }
+  function calcRecipe(r){
+    if(calcCache[r.id]) return calcCache[r.id];
+    var cost=0, miss=[], rows=[];
+    (r.ingredients||[]).forEach(function(ing){
+      var u=unitCost(ing.name,[r.name]);
+      rows.push({name:ing.name, u:u});
+      if(u.cost==null){ u.miss.forEach(function(m){ if(miss.indexOf(m)<0) miss.push(m); }); }
+      else cost+=u.cost;
+    });
+    var auc=aucInfo(r.name);
+    var out={rows:rows, miss:miss, cost:miss.length?null:cost, auc:auc, profit:null};
+    if(out.cost!=null && auc){
+      var p=auc.use;
+      out.profit=p-Math.floor(p*FEE/100)-out.cost;
+    }
+    calcCache[r.id]=out;
+    return out;
+  }
+  function tagHtml(r){
+    if(!hasPrices) return "";
+    var c=calcRecipe(r);
+    if(c.profit!=null) return '<small class="pt '+(c.profit>=0?"up":"dn")+'">'+fmtSign(c.profit)+"</small>";
+    if(c.auc) return '<small class="pt">'+Math.round(c.auc.use).toLocaleString("ko-KR")+"</small>";
+    return "";
+  }
+  function stampText(){
+    if(!PRT) return "";
+    var m=/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(PRT);
+    return m?(m[2]+"."+m[3]+" "+m[4]+":"+m[5]+" 기준"):"";
+  }
+  function priceHtml(r){
+    if(!hasPrices) return "";
+    var c=calcRecipe(r), a=c.auc;
+    var priceV, priceS="";
+    if(a){
+      priceV=fmtG(a.use);
+      priceS=a.med?"24시간 중앙값":"현재 최저가";
+      if(a.low) priceS+=' · <b class="warn">헐값 매물 '+fmtG(a.cur)+"</b>";
+    }else{ priceV='<span class="na">매물 없음</span>'; }
+    var costV=c.cost!=null?fmtG(c.cost):'<span class="na">계산 불가</span>';
+    var profV, cls="";
+    if(c.profit!=null){ profV=fmtSign(c.profit)+" G"; cls=c.profit>=0?" up":" dn"; }
+    else profV='<span class="na">계산 불가</span>';
+    var note=[];
+    var st=stampText(); if(st) note.push(st);
+    note.push('수수료 <button type="button" class="feeBtn" data-fee="'+(FEE===4?5:4)+'" title="눌러서 '+(FEE===4?"일반 5%":"멤버십 4%")+'로 바꿔요">'+FEE+'%</button> ('+(FEE===4?"멤버십, 일반은 5%":"일반, 멤버십은 4%")+')');
+    var miss="";
+    if(c.miss.length) miss='<div class="pMiss">시세 없음: '+c.miss.map(escapeHtml).join(", ")+"</div>";
+    else if(!a) miss='<div class="pMiss">경매장에 올라온 매물이 없어요</div>';
+    return '<div class="pBox"><div class="pCell"><span class="lb">최저가</span><span class="v">'+priceV+'</span><span class="s">'+priceS+'</span></div>'+
+      '<div class="pCell"><span class="lb">원가</span><span class="v">'+costV+'</span><span class="s">재료 1개씩</span></div>'+
+      '<div class="pCell main'+cls+'"><span class="lb">순차익</span><span class="v">'+profV+'</span><span class="s">수수료 뺀 값</span></div></div>'+
+      miss+'<div class="pNote">'+note.join(" · ")+"</div>";
+  }
+  function costHtml(r){
+    if(!hasPrices) return "";
+    var c=calcRecipe(r);
+    var rows=c.rows.map(function(x){
+      var u=x.u, parts=[];
+      if(u.shop!=null) parts.push("상점 "+fmtG(u.shop));
+      if(u.auc) parts.push("경매 "+fmtG(u.auc.use)+(u.auc.low?' · <b class="warn">헐값 매물 '+fmtG(u.auc.cur)+"</b>":""));
+      if(u.sub && u.craft!=null) parts.push("제작 "+fmtG(u.craft));
+      var val=parts.length?parts.join(" · "):'<span class="na">시세 없음</span>';
+      var best=(u.cost!=null&&parts.length>1)?'<span class="bst">'+fmtG(u.cost)+"</span>":"";
+      return '<div class="cRow"><span class="cn">'+escapeHtml(x.name)+'</span><span class="cv">'+val+"</span>"+best+"</div>";
+    }).join("");
+    return '<div class="costList"><div class="cHd">재료 시세</div>'+rows+"</div>";
+  }
+  function loadPrices(){
+    var ctl=window.AbortController?new AbortController():null;
+    var tm=setTimeout(function(){ if(ctl) ctl.abort(); },8000);
+    Promise.all([
+      fetch(WORKER+"recipe_prices.json",{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+      fetch("shop_prices.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+    ]).then(function(res){
+      clearTimeout(tm);
+      SH=(res[1]&&res[1].items)||{};
+      if(res[0]&&res[0].prices){ PR=res[0].prices; PRT=res[0].updated||""; }
+      hasPrices=!!(PR&&Object.keys(PR).length);
+      calcCache={};
+      renderTiles(); renderWindow();
+    });
   }
 
   function top10(){
@@ -136,7 +273,7 @@
     var box=document.getElementById("tiles");
     var html=rows.map(function(r){
       var on=current&&current.id===r.id;
-      var label=escapeHtml(r.name);
+      var label=escapeHtml(r.name)+tagHtml(r);
       return '<button type="button" role="listitem" data-id="'+escapeAttr(r.id)+'"'+(on?' class="on" aria-current="true"':'')+">"+label+"</button>";
     }).join("");
     if(method && all.length>TOP_N){
@@ -208,11 +345,12 @@
         '<div class="field"><span class="lb">요리 종류</span><div class="val">'+escapeHtml(r.name)+" "+masterBadge+"</div></div>"+
         '<div class="field"><span class="lb">필요 도구</span><div class="val tools">'+toolVal+"</div></div>"+
         '<div class="field"><span class="lb">24시간 거래</span><div class="val">'+escapeHtml(volVal)+"</div></div>"+
+        priceHtml(r)+
         '<div class="winBox"><div class="slotRow">'+slots+'</div><div class="btnRow">'+btns+"</div>"+
         '<div class="gaugeWrap">'+
           '<div class="gauge" role="img" aria-label="'+escapeAttr(aria)+'"><div class="gaugeTrack">'+segs+"</div>"+ticks+"</div>"+
           '<div class="gaugeLab"><b>비율</b><span>재료 넣기 버튼 위치 기준</span></div>'+
-          '<div class="legend">'+legend+"</div>"+
+          '<div class="legend">'+legend+"</div>"+costHtml(r)+
         "</div></div>"+
       "</section>"
     );
@@ -401,6 +539,14 @@
       selectRecipe(rec, {mobileDetail:true});
     });
     document.getElementById("stage").addEventListener("click",function(e){
+      var fb=e.target.closest("[data-fee]");
+      if(fb){
+        e.preventDefault();
+        FEE=+fb.getAttribute("data-fee")===5?5:4;
+        try{ localStorage.setItem("mabi-recipe-fee",String(FEE)); }catch(err){}
+        calcCache={}; renderTiles(); renderWindow();
+        return;
+      }
       var close=e.target.closest("[data-close-id]");
       if(close){
         e.preventDefault();
@@ -443,6 +589,7 @@
     if(!rec) rec=top10()[0]||null;
     if(rec && rec.method && method && rec.method!==method) method="";
     selectRecipe(rec, {mobileDetail:false});
+    loadPrices();
   }).catch(function(){
     document.getElementById("stage").innerHTML='<p class="emptyPick">레시피 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>';
   });

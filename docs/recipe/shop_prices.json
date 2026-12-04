@@ -1,0 +1,308 @@
+{
+ "updated": "2026-12-04",
+ "server": "하프",
+ "note": "NPC 상점가. src=api 는 Open API npcshop 조회값, src=research 는 조사값(게임 확인 전). 화면에는 가격만 표시한다.",
+ "items": {
+  "고기 조각": {
+   "price": 125,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "고춧가루": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "닭날개": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "당근": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "single"
+  },
+  "딸기": {
+   "price": 15,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "레몬": {
+   "price": 35,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "마늘": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "바질": {
+   "price": 8,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "박하": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "밥": {
+   "price": 1650,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "배추": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "버터": {
+   "price": 15,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "베이컨": {
+   "price": 75,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "빵": {
+   "price": 56,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "새우": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "샐러리": {
+   "price": 125,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "생크림": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "설탕": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "소금": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "쇠고기": {
+   "price": 1500,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "식빵": {
+   "price": 1500,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "쌀": {
+   "price": 30,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "양배추": {
+   "price": 30,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "양송이": {
+   "price": 30,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "양파": {
+   "price": 15,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "오렌지": {
+   "price": 35,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "옥수수 가루": {
+   "price": 80,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "올리브유": {
+   "price": 30,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "이스트": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "재료 초콜릿": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "주니퍼 베리": {
+   "price": 250,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "찻잎": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "초콜릿": {
+   "price": 100,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "치즈 조각": {
+   "price": 80,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "카레가루": {
+   "price": 20,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "커다란 고기덩어리": {
+   "price": 450,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "커다란 치즈덩어리": {
+   "price": 480,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "타임": {
+   "price": 35,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "토마토": {
+   "price": 9,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "single"
+  },
+  "튀김가루": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "포도": {
+   "price": 80,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "후추": {
+   "price": 10,
+   "npc": "글리니스",
+   "town": "던바튼",
+   "src": "research",
+   "xcheck": "wiki"
+  },
+  "얼음": {
+   "price": 40,
+   "npc": "루카스",
+   "town": "이멘마하",
+   "src": "research",
+   "xcheck": "wiki"
+  }
+ }
+}

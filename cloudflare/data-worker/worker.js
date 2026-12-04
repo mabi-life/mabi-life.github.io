@@ -10,6 +10,7 @@ const ALLOW = new Set(['https://mabi-life.com', 'https://www.mabi-life.com']);
 // 경로 → [브랜치, 서버 신선도(초)]. 목록에 없는 파일(누적 원본 등)은 제공하지 않음.
 const FILES = {
   'prices.json': ['prices', 300],
+  'recipe_prices.json': ['prices', 300],
   'pyeollin_history.json': ['prices', 300],
   'auction/data.json': ['prices', 300],
   'auction/history.json': ['prices', 300],
