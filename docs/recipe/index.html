@@ -48,6 +48,8 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 .chipRow button{font:inherit;font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:10px;cursor:pointer;background:#1a1d23;color:#d8d6e8;border:1px solid #333846}
 .chipRow button:hover{border-color:var(--line);color:#fff}
 .chipRow button.on{border-color:var(--gold);background:rgba(247,217,139,.12);color:var(--gold)}
+.chipRow button.more{color:var(--mu);border-style:dashed;background:transparent;font-weight:600}
+.chipRow button.more:hover{color:var(--tx);border-color:var(--line);background:rgba(247,217,139,.08)}
 .listMeta{color:var(--mu);font-size:13px;margin:0 0 10px}
 .backList{display:none;font:inherit;font-size:13.5px;font-weight:700;color:#e0c27f;background:transparent;border:0;cursor:pointer;padding:0 0 8px}
 .backList:hover{color:var(--gold);text-decoration:underline}
@@ -129,7 +131,7 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 <div class="head"><h1>요리 레시피</h1><p>이름만 고르면 재료와 비율을 한눈에 볼 수 있어요.</p></div>
 <details class="toolGuide" id="guide"><summary>레시피 도우미 안내 · 사용법</summary>
 <section class="toolAbout" aria-label="레시피 도우미 안내">
-<p>전체 탭에는 최근 거래가 많은 요리 10개만 보여요. 이름이나 초성으로 검색하면 다른 요리도 찾을 수 있어요.</p>
+<p>전체 탭과 방법 탭에는 최근 거래가 많은 요리 10개만 보여요. 나머지는 더보기로 열 수 있고, 이름이나 초성으로 검색해도 찾을 수 있어요.</p>
 <p>고른 요리의 재료와 비율은 아래 요리창에서 보고, 비율 바는 위의 재료 넣기 칸을 기준으로 눈대중할 수 있게 맞춰 두었어요.</p>
 <p>최근 24시간 경매장 거래 수량 기준이고, 서버 구분은 없어요.</p>
 </section>
@@ -149,6 +151,6 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 <noscript><p>레시피를 보려면 자바스크립트가 필요해요.</p></noscript>
 <footer class="siteFoot"><span class="gold" aria-hidden="true"></span>위즈니의 마비노기 생활도우미 — 요리 이름·방법·재료 비율을 한눈에 찾아 봐요.<br>© 위즈니의 마비노기 생활도우미<br>운영: 하프서버 위즈니 · 문의: <a href="mailto:forgetwulf@gmail.com">forgetwulf@gmail.com</a> · <a href="https://blog.naver.com/forgetwulf" target="_blank" rel="noopener">블로그</a> · <a href="https://discord.gg/bmgq8hAgBN" target="_blank" rel="noopener">디스코드</a><br><a href="/about/">사이트 소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침</a></footer>
 </div>
-<script src="recipe.js?v=11"></script>
+<script src="recipe.js?v=12"></script>
 </body>
 </html>
