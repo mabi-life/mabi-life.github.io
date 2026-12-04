@@ -4,7 +4,8 @@
   var METHOD_ORDER=["혼합","저미기","삶기","찌기","끓이기","볶기","튀기기","굽기","반죽","면 만들기","파이 만들기","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
-  var data=null, byName={}, icons={}, method="", current=null, stack=[], expanded=false;
+  var STAT_ORDER=["생명력","마나","스태미나","체력","솜씨","지력","의지","행운","방어","보호","마법 방어","마법 보호","대미지","최소대미지","마법 공격력"];
+  var data=null, byName={}, icons={}, method="", fxStat=null, current=null, stack=[], expanded=false;
   var acHits=[], acIdx=-1, acOpen=false;
   var WORKER="https://mabi-data.mabilife.workers.dev/";
   var PR=null, PRT="", SH={}, FX={}, FEE=4, calcCache={}, hasPrices=false;
@@ -132,6 +133,11 @@
     return out;
   }
   function tagHtml(r){
+    if(fxStat){
+      var n=incAmount(r.name, fxStat);
+      if(n!=null) return '<small class="pt up">+'+n+"</small>";
+      return "";
+    }
     if(!hasPrices) return "";
     var c=calcRecipe(r);
     if(c.profit!=null) return '<small class="pt '+(c.profit>=0?"up":"dn")+'">'+fmtSign(c.profit)+"</small>";
@@ -147,6 +153,60 @@
     var e=PR&&PR[name], loc=FX[name];
     if(e&&e.effects&&e.effects.length) return e.effects;
     return (loc&&loc.length)?loc:null;
+  }
+  function parseEffect(s){
+    var m=/^(최대)?(.+?)\s+(\d+)\s*(증가|감소)$/.exec(String(s||"").trim());
+    if(!m) return null;
+    return {stat:m[2], n:+m[3], up:m[4]==="증가"};
+  }
+  function incAmount(name, stat){
+    var lines=effectLines(name), best=null, i, p;
+    if(!lines) return null;
+    for(i=0;i<lines.length;i++){
+      p=parseEffect(lines[i]);
+      if(p&&p.up&&p.stat===stat){ if(best==null||p.n>best) best=p.n; }
+    }
+    return best;
+  }
+  function statList(){
+    var set={}, rows=(data&&data.recipes)||[], i, j, lines, p;
+    for(i=0;i<rows.length;i++){
+      lines=effectLines(rows[i].name);
+      if(!lines) continue;
+      for(j=0;j<lines.length;j++){
+        p=parseEffect(lines[j]);
+        if(p&&p.up) set[p.stat]=1;
+      }
+    }
+    var out=STAT_ORDER.filter(function(s){return set[s]});
+    Object.keys(set).forEach(function(s){ if(out.indexOf(s)<0) out.push(s); });
+    return out;
+  }
+  function renderFxFilter(){
+    var box=document.getElementById("fxFilter");
+    var chips=document.getElementById("fxStats");
+    if(!box||!chips) return;
+    var stats=statList();
+    if(!stats.length){ box.hidden=true; chips.innerHTML=""; return; }
+    box.hidden=false;
+    var html=stats.map(function(s){
+      var on=fxStat===s;
+      return '<button type="button" role="radio" data-stat="'+escapeAttr(s)+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+(on?' title="다시 누르면 해제돼요"':'')+'>'+escapeHtml(s)+"</button>";
+    }).join("");
+    if(fxStat) html+='<button type="button" class="fxClear" data-stat="" title="효과 필터 해제">해제</button>';
+    chips.innerHTML=html;
+  }
+  function applyList(){
+    expanded=false;
+    document.body.classList.remove("mob-detail");
+    var list=tileList();
+    if(current && list.some(function(r){return r.id===current.id})){
+      renderFxFilter(); renderTiles(); renderWindow();
+    }else{
+      renderFxFilter();
+      selectRecipe(list[0]||null, {mobileDetail:false});
+      if(!list[0]){ current=null; stack=[]; renderTiles(); renderWindow(); setHash(null); }
+    }
   }
   function effectHtml(r){
     var lines=effectLines(r.name);
@@ -209,7 +269,7 @@
       if(res[0]&&res[0].prices){ PR=res[0].prices; PRT=res[0].updated||""; }
       hasPrices=!!(PR&&Object.keys(PR).length);
       calcCache={};
-      renderTiles(); renderWindow();
+      renderFxFilter(); renderTiles(); renderWindow();
     });
   }
 
@@ -234,11 +294,22 @@
     return (data.recipes||[]).filter(function(r){return r.method===m}).sort(methodSort);
   }
   function tileList(){
-    return method ? methodList(method) : top10();
+    var list;
+    if(fxStat) list=method ? methodList(method) : ((data.recipes||[]).slice());
+    else list=method ? methodList(method) : top10();
+    if(fxStat){
+      list=list.filter(function(r){ return incAmount(r.name, fxStat)!=null; });
+      list=list.slice().sort(function(a,b){
+        var db=(incAmount(b.name,fxStat)||0)-(incAmount(a.name,fxStat)||0);
+        if(db) return db;
+        return methodSort(a,b);
+      });
+    }
+    return list;
   }
   function visibleTiles(){
     var rows=tileList();
-    if(!method || expanded || rows.length<=TOP_N) return rows;
+    if((!method&&!fxStat) || expanded || rows.length<=TOP_N) return rows;
     var head=rows.slice(0, TOP_N);
     if(current && !head.some(function(r){return r.id===current.id}) && rows.some(function(r){return r.id===current.id})){
       head=head.concat([current]);
@@ -284,7 +355,9 @@
     var all=tileList();
     var rows=visibleTiles();
     var meta=document.getElementById("listMeta");
-    if(!method) meta.textContent="최근 24시간 거래 상위 "+all.length+"개";
+    if(fxStat){
+      meta.textContent=(method?method+" · ":"")+fxStat+" 증가 "+all.length+"개 · 수치 높은 순";
+    }else if(!method) meta.textContent="최근 24시간 거래 상위 "+all.length+"개";
     else meta.textContent=method+" "+all.length+"개";
     var box=document.getElementById("tiles");
     var html=rows.map(function(r){
@@ -292,7 +365,7 @@
       var label=escapeHtml(r.name)+tagHtml(r);
       return '<button type="button" role="listitem" data-id="'+escapeAttr(r.id)+'"'+(on?' class="on" aria-current="true"':'')+">"+label+"</button>";
     }).join("");
-    if(method && all.length>TOP_N){
+    if((method||fxStat) && all.length>TOP_N){
       if(expanded){
         html+='<button type="button" class="more" data-more="collapse" aria-expanded="true">접기</button>';
       }else{
@@ -533,16 +606,14 @@
     document.getElementById("methods").addEventListener("click",function(e){
       var b=e.target.closest("button"); if(!b) return;
       method=b.getAttribute("data-method")||"";
-      expanded=false;
-      document.body.classList.remove("mob-detail");
       renderMethods();
-      var list=tileList();
-      if(current && list.some(function(r){return r.id===current.id})){
-        renderTiles(); renderWindow();
-      }else{
-        selectRecipe(list[0]||null, {mobileDetail:false});
-        if(!list[0]){ current=null; stack=[]; renderTiles(); renderWindow(); setHash(null); }
-      }
+      applyList();
+    });
+    document.getElementById("fxStats").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-stat]"); if(!b) return;
+      var s=b.getAttribute("data-stat")||"";
+      fxStat=(s && s!==fxStat)?s:null;
+      applyList();
     });
     document.getElementById("tiles").addEventListener("click",function(e){
       var more=e.target.closest("button[data-more]");
