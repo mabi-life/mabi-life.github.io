@@ -1,7 +1,7 @@
 (function(){
   var CHO=["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
   var CHOSET={}; CHO.forEach(function(c){CHOSET[c]=1});
-  var METHOD_ORDER=["혼합","저미기","삶기","끓이기","볶기","튀기기","굽기","반죽","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
+  var METHOD_ORDER=["혼합","저미기","삶기","찌기","끓이기","볶기","튀기기","굽기","반죽","면 만들기","파이 만들기","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
   var data=null, byName={}, icons={}, method="", current=null, stack=[];
@@ -397,7 +397,7 @@
   }
 
   Promise.all([
-    fetch("recipes.json?v=4").then(function(r){return r.json()}),
+    fetch("recipes.json?v=5").then(function(r){return r.json()}),
     fetch("/assets/icons/icons.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
   ]).then(function(res){
     data=res[0];
