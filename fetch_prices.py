@@ -110,6 +110,36 @@ def unfinished(row):
     return False
 
 
+def extract_effects(rows):
+    """경매 매물의 사용 효과를 option_sub_type 순으로 모은다. 품질이 더 높은 매물을 우선.
+    효과가 있는 매물이 없으면 None (이번 조회에 매물이 없거나, 중간 재료처럼 효과가 없음)."""
+    best = None
+    for x in rows or []:
+        q = 0
+        eff = []
+        for o in x.get('item_option') or []:
+            if not o:
+                continue
+            typ = o.get('option_type') or ''
+            if typ == '품질':
+                try:
+                    q = int(str(o.get('option_value') or '0'))
+                except Exception:
+                    q = 0
+            elif typ == '사용 효과' and o.get('option_value'):
+                try:
+                    slot = int(o.get('option_sub_type') or 0)
+                except Exception:
+                    slot = 0
+                eff.append((slot, str(o['option_value']).strip()))
+        if not eff:
+            continue
+        eff.sort(key=lambda it: it[0])
+        lines = [v for _, v in eff]
+        if best is None or q > best[0]:
+            best = (q, lines)
+    return best[1] if best else None
+
 def parse_buy_ts(s):
     """Nexon date_auction_buy → aware UTC datetime, or None."""
     if not s: return None
@@ -202,6 +232,7 @@ def fetch_npcshop():
 prices, ok, fail, empty, streak = {}, 0, 0, 0, 0
 fresh = set()  # 이번 실행에서 list 조회가 성공해 최저가가 확인된 이름
 cook_listings = {}  # 요리명·재료의 이번 조회 매물 단가(이상치 필터용). prices.json 최저가는 그대로 둠.
+cook_effects = {}  # 요리명 → 사용 효과 문구 목록. prices.json 에는 넣지 않음.
 hist_ok, hist_fail = 0, 0
 now_utc = datetime.datetime.now(UTC)
 
@@ -223,6 +254,9 @@ for i, n in enumerate(names):
             ok += 1; streak = 0; list_ok = True; fresh.add(n)
             if n in cook_names:
                 cook_listings[n] = [int(x['auction_price_per_unit']) for x in its]
+                fx = extract_effects(its)
+                if fx:
+                    cook_effects[n] = fx
         else:
             empty += 1; streak = 0
             # 완성품은 없고 미완성만 있으면, 예전에 미완성 가격이 들어간 min을 남기지 않음
@@ -420,9 +454,33 @@ try:
     rp = build_recipe_prices(shop_ref)
     for n, sv in shop.items():
         rp.setdefault(n, {})['shop'] = sv
+    def load_prev_effects():
+        prev = {}
+        for path in (f'{H}/docs/recipe_effects.json', f'{H}/docs/recipe/recipe_effects.json', f'{H}/docs/recipe_prices.json'):
+            try:
+                d = json.load(open(path, encoding='utf-8'))
+            except Exception:
+                continue
+            if path.endswith('recipe_effects.json'):
+                src = d.get('items') or {}
+                for name, lines in src.items():
+                    if isinstance(lines, list) and any(lines):
+                        prev[name] = [str(x) for x in lines if x]
+            else:
+                for name, row in (d.get('prices') or {}).items():
+                    lines = (row or {}).get('effects')
+                    if name not in prev and isinstance(lines, list) and any(lines):
+                        prev[name] = [str(x) for x in lines if x]
+        return prev
+    fx_all = load_prev_effects()
+    fx_all.update(cook_effects)
+    for name, lines in fx_all.items():
+        rp.setdefault(name, {})['effects'] = lines
     json.dump({'updated': now(), 'source': 'Nexon Open API auction/list(최저가) · npcshop/list(상점가)', 'prices': rp},
               open(f'{H}/docs/recipe_prices.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
-    print(f'recipe_prices: {len(rp)} names, med24 {sum(1 for v in rp.values() if "med24" in v)}, shop_api {len(shop)}, shop_ref {len(shop_ref)}')
+    json.dump({'updated': now(), 'items': fx_all},
+              open(f'{H}/docs/recipe_effects.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
+    print(f'recipe_prices: {len(rp)} names, med24 {sum(1 for v in rp.values() if "med24" in v)}, shop_api {len(shop)}, shop_ref {len(shop_ref)}, effects {len(fx_all)} (new {len(cook_effects)})')
 except Exception as ex:
     print('recipe_prices error', ex)
 print(f'ok {ok} empty {empty} fail {fail} hist_ok {hist_ok} hist_fail {hist_fail} '
