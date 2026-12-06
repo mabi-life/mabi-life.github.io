@@ -4,7 +4,7 @@
   var METHOD_ORDER=["혼합","저미기","삶기","찌기","끓이기","볶기","튀기기","굽기","반죽","면 만들기","파이 만들기","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
-  var PAGE=24;
+  var PAGE=25;
   var SORTS=[{id:"profit",label:"차익순"},{id:"name",label:"가나다순"},{id:"new",label:"최신순"}];
   var FX_GROUPS=[
     {id:"vital", label:"생명력·마나·스태미나", stats:["생명력","마나","스태미나"]},
@@ -381,6 +381,8 @@
     var ha=pa!=null, hb=pb!=null;
     if(ha!==hb) return ha?-1:1;
     if(ha){
+      var ta=(a.vol_24h||0)>0, tb=(b.vol_24h||0)>0;
+      if(ta!==tb) return ta?-1:1;
       var d=pb-pa;
       if(d) return d;
     }
