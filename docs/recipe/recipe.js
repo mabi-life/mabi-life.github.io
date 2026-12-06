@@ -13,7 +13,7 @@
   var data=null, byName={}, icons={}, method="", fxGroup=null, fxStat=null, current=null, stack=[], expanded=false, incSetCache=null;
   var acHits=[], acIdx=-1, acOpen=false;
   var WORKER="https://mabi-data.mabilife.workers.dev/";
-  var PR=null, PRT="", SH={}, FX={}, FEE=4, calcCache={}, hasPrices=false;
+  var PR=null, PRT="", SH={}, FX={}, FXB={}, FEE=4, calcCache={}, hasPrices=false;
   try{ if(localStorage.getItem("mabi-recipe-fee")==="5") FEE=5; }catch(e){}
 
   function chosung(s){
@@ -164,7 +164,9 @@
   function effectLines(name){
     var e=PR&&PR[name], loc=FX[name];
     if(e&&e.effects&&e.effects.length) return e.effects;
-    return (loc&&loc.length)?loc:null;
+    if(loc&&loc.length) return loc;
+    var base=FXB[name];
+    return (base&&base.length)?base:null;
   }
   function parseEffect(s){
     var m=/^(최대)?(.+?)\s+(\d+)\s*(증가|감소)$/.exec(String(s||"").trim());
@@ -323,11 +325,13 @@
     Promise.all([
       fetch(WORKER+"recipe_prices.json",{cache:"no-store",signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
       fetch("shop_prices.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
-      fetch("recipe_effects.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+      fetch("recipe_effects.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+      fetch("effects_base.json?v=1").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
     ]).then(function(res){
       clearTimeout(tm);
       SH=(res[1]&&res[1].items)||{};
       FX=(res[2]&&res[2].items)||{};
+      FXB=(res[3]&&res[3].items)||{};
       if(res[0]&&res[0].prices){ PR=res[0].prices; PRT=res[0].updated||""; }
       hasPrices=!!(PR&&Object.keys(PR).length);
       calcCache={};
@@ -739,7 +743,7 @@
   }
 
   Promise.all([
-    fetch("recipes.json?v=5").then(function(r){return r.json()}),
+    fetch("recipes.json?v=6").then(function(r){return r.json()}),
     fetch("/assets/icons/icons.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
   ]).then(function(res){
     data=res[0];

@@ -19,7 +19,8 @@ prices.json에 같이 넣는다.
 키는 환경변수 NEXON_API_KEY에서만 읽음(로그에 키를 찍지 않음).
 list 성공·history 실패 시 min/count는 유지하고 trades/volume만 비움(HOT off).
 """
-import json, os, sys, time, datetime, urllib.request, urllib.parse, urllib.error
+import json, os, sys, time, datetime, math, zlib, threading, urllib.request, urllib.parse, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
 KEY = os.environ.get('NEXON_API_KEY') or sys.exit('NEXON_API_KEY 환경변수가 필요합니다')
 GAP = float(os.environ.get('GAP', '0.1'))
@@ -236,15 +237,77 @@ cook_effects = {}  # 요리명 → 사용 효과 문구 목록. prices.json 에�
 hist_ok, hist_fail = 0, 0
 now_utc = datetime.datetime.now(UTC)
 
+# ── 요리 전용 이름 주기 나누기 ──
+# 요리 레시피가 늘어 매 10분 전부 조회하면 실행이 10분을 넘긴다. prices.json 대상(items.json·제작 도우미)은 그대로 매번 조회하고,
+# 요리 전용 이름만 나눈다: 최근 24시간 체결이 있으면 매번, 나머지는 약 1시간에 한 번(마지막 조회 시각 순으로 실행마다 일부).
+# 건너뛴 이름은 직전 recipe_prices.json 값을 그대로 쓴다. 공식 history가 최근 약 1시간을 주므로 1시간 주기여도 체결은 대부분 잡힌다.
+# RECIPE_TIER=all 이면 전부 조회.
+COLD_EVERY_MIN = 60
+RECIPE_TIER = os.environ.get('RECIPE_TIER', 'auto')
+WORKERS = max(1, int(os.environ.get('WORKERS', '4')))
+nowm_run = int(time.time() // 60)
+try: _rh0 = json.load(open(f'{H}/docs/recipe_history.json', encoding='utf-8'))
+except Exception: _rh0 = {}
+checked = _rh0.get('checked') if isinstance(_rh0.get('checked'), dict) else {}
+try: prev_rp = (json.load(open(f'{H}/docs/recipe_prices.json', encoding='utf-8')).get('prices') or {})
+except Exception: prev_rp = {}
+def _traded24(n):
+    cut = now_utc - datetime.timedelta(hours=ROLL_HOURS)
+    for v in ((roll.get('items') or {}).get(n) or {}).values():
+        ts = parse_buy_ts((v or {}).get('t'))
+        if ts and ts >= cut: return True
+    return (prev_rp.get(n) or {}).get('trades24', 0) > 0
+skip = set()
+if RECIPE_TIER != 'all':
+    hot = {n for n in recipe_only if _traded24(n)}
+    cold = sorted(recipe_only - hot, key=lambda n: (checked.get(n, 0), zlib.crc32(n.encode())))
+    cap = math.ceil(len(cold) * 10 / COLD_EVERY_MIN) + 5
+    due = [n for n in cold if nowm_run - checked.get(n, 0) >= COLD_EVERY_MIN - 5][:cap]
+    skip = set(cold) - set(due)
+    print(f'recipe tier: hot {len(hot)} cold {len(cold)} due {len(due)} skip {len(skip)}')
+run_names = [n for n in names if n not in skip]
+
+# 조회는 스레드 몇 개로 미리 받아 두고(요청 수는 같음), 처리 순서·결과는 예전과 같다.
+_fail_run = [0]; _lock = threading.Lock()
+def _call(fn, n):
+    if _fail_run[0] >= 5: return RuntimeError('stopped after consecutive failures')
+    try:
+        r = fn(n)
+        with _lock: _fail_run[0] = 0
+        return r
+    except Exception as e:
+        with _lock: _fail_run[0] += 1
+        return e
+def _fetch_pair(n):
+    a = _call(get_list, n); time.sleep(GAP)
+    b = _call(get_hist, n); time.sleep(GAP)
+    return a, b
+t_fetch = time.time()
+with ThreadPoolExecutor(WORKERS) as ex:
+    fetched = dict(zip(run_names, ex.map(_fetch_pair, run_names)))
+print(f'fetch: {len(run_names)} names x2 calls, workers {WORKERS}, {time.time() - t_fetch:.0f}s')
+def _ok(r):
+    if isinstance(r, Exception): raise r
+    return r
+
 for i, n in enumerate(names):
+    if n in skip:
+        pe = prev_rp.get(n) or {}
+        entry = {k: pe[k] for k in ('min', 'count', 't', 'volume24', 'trades24') if pe.get(k) is not None}
+        if n in roll['items']:
+            entry['trades24'], entry['volume24'] = prune_and_merge(n, [], now_utc)
+        if entry: prices[n] = entry
+        continue
     if streak >= 5:  # 일일 한도 소진 등: 남은 항목은 이전 값 유지하고 중단
         if n in old: prices[n] = old[n]
+        elif n in prev_rp: prices[n] = {k: v for k, v in prev_rp[n].items() if k in ('min', 'count', 't', 'volume24', 'trades24')}
         continue
     entry = dict(old.get(n) or {})
     list_ok = False
     cleared_unfin = False
+    r_list, r_hist = fetched[n]
     try:
-        raw = get_list(n).get('auction_item') or []
+        raw = _ok(r_list).get('auction_item') or []
         its = [x for x in raw
                if x.get('item_name') == n and x.get('auction_price_per_unit') and not unfinished(x)]
         if its:
@@ -252,6 +315,7 @@ for i, n in enumerate(names):
             entry['count'] = sum(x.get('item_count', 1) for x in its)
             entry['t'] = now()
             ok += 1; streak = 0; list_ok = True; fresh.add(n)
+            if n in recipe_only: checked[n] = nowm_run
             if n in cook_names:
                 cook_listings[n] = [int(x['auction_price_per_unit']) for x in its]
                 fx = extract_effects(its)
@@ -259,6 +323,7 @@ for i, n in enumerate(names):
                     cook_effects[n] = fx
         else:
             empty += 1; streak = 0
+            if n in recipe_only: checked[n] = nowm_run
             # 완성품은 없고 미완성만 있으면, 예전에 미완성 가격이 들어간 min을 남기지 않음
             if any(x.get('item_name') == n and unfinished(x) for x in raw):
                 entry.pop('min', None)
@@ -271,8 +336,7 @@ for i, n in enumerate(names):
 
     # history: independent; failure → no trades/volume (HOT off), keep min
     try:
-        time.sleep(GAP)
-        hist = [x for x in (get_hist(n).get('auction_history') or [])
+        hist = [x for x in (_ok(r_hist).get('auction_history') or [])
                 if x.get('item_name') == n and not unfinished(x)]
         trades = len(hist)
         volume = sum(int(x.get('item_count') or 1) for x in hist)
@@ -305,7 +369,6 @@ for i, n in enumerate(names):
         prices[n] = old[n]
 
     print(f'[{i+1}/{len(names)}] {n}: min={prices.get(n, {}).get("min")} vol={prices.get(n, {}).get("volume")} vol24={prices.get(n, {}).get("volume24")}')
-    time.sleep(GAP)
 
 if ok == 0 and old:
     print('no successful fetch; leaving file unchanged'); sys.exit(0)
@@ -445,7 +508,8 @@ def build_recipe_prices(shop_ref):
             row['med24'] = weighted_median(segs)
             row['histH'] = round(covered / 60, 1)
         if row: out[n] = row
-    json.dump({'items': hist}, open(rh_p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    live = set(cook_names)
+    json.dump({'items': hist, 'checked': {k: v for k, v in checked.items() if k in live}}, open(rh_p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if dropped: print(f'recipe_prices: dropped {dropped} names with no sane auction price')
     return out
 try:
@@ -484,4 +548,4 @@ try:
 except Exception as ex:
     print('recipe_prices error', ex)
 print(f'ok {ok} empty {empty} fail {fail} hist_ok {hist_ok} hist_fail {hist_fail} '
-      f'total {len(names)} stored {len(prices)} hotMinVolume {hot_min}')
+      f'total {len(names)} fetched {len(run_names)} skipped {len(skip)} stored {len(prices)} hotMinVolume {hot_min}')
