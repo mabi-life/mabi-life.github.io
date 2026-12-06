@@ -51,13 +51,28 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 .fxGroupChips button.fxClear{border-style:dashed;background:transparent;font-weight:600}
 .fxGroupChips button.fxClear:hover{color:var(--tx);border-color:var(--line);background:rgba(247,217,139,.08)}
 .fxStatChips button{font-size:13px;padding:5px 10px}
-.chipRow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-.chipRow button{font:inherit;font-size:13.5px;font-weight:600;padding:6px 11px;border-radius:10px;cursor:pointer;background:#1a1d23;color:#d8d6e8;border:1px solid #333846}
+.listBar{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}
+.listMeta{color:var(--mu);font-size:13px;margin:0}
+.sortSeg{display:inline-flex;flex:0 0 auto;border:1px solid rgba(247,217,139,.25);border-radius:8px;overflow:hidden}
+.sortSeg button{font:inherit;font-size:12.5px;font-weight:600;padding:4px 11px;cursor:pointer;background:transparent;color:var(--mu);border:0;border-right:1px solid rgba(247,217,139,.2);line-height:1.3}
+.sortSeg button:last-child{border-right:0}
+.sortSeg button:hover{color:var(--tx);background:rgba(247,217,139,.08)}
+.sortSeg button.on{background:rgba(247,217,139,.16);color:var(--gold);font-weight:800}
+.chipRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chipRow button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:2px;min-width:0;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:600;padding:7px 10px;border-radius:10px;cursor:pointer;background:#1a1d23;color:#d8d6e8;border:1px solid #333846}
 .chipRow button:hover{border-color:var(--line);color:#fff}
 .chipRow button.on{border-color:var(--gold);background:rgba(247,217,139,.12);color:var(--gold)}
-.chipRow button.more{color:var(--mu);border-style:dashed;background:transparent;font-weight:600}
-.chipRow button.more:hover{color:var(--tx);border-color:var(--line);background:rgba(247,217,139,.08)}
-.listMeta{color:var(--mu);font-size:13px;margin:0 0 10px}
+.chipRow button .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0}
+.chipRow button .nm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chipRow button .pt{flex:0 0 auto;margin:0;font-size:11.5px;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chipRow button .pt.up{color:var(--ok)}
+.chipRow button .pt.dn{color:#ffb3bd}
+.chipRow button .fx{display:block;min-width:0;font-size:11px;font-weight:600;color:var(--ok);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.moreList{display:block;width:100%;margin:0 0 12px;font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;color:var(--mu);border:1px dashed #333846;background:transparent}
+.moreList:hover{color:var(--tx);border-color:var(--line);background:rgba(247,217,139,.08)}
+.moreList[hidden]{display:none}
+@media(max-width:900px){.chipRow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.chipRow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .backList{display:none;font:inherit;font-size:13.5px;font-weight:700;color:#e0c27f;background:transparent;border:0;cursor:pointer;padding:0 0 8px}
 .backList:hover{color:var(--gold);text-decoration:underline}
 
@@ -151,16 +166,13 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 .cRow .cv{color:#cfcde6;flex:1 1 auto}
 .cRow .cv .na{color:var(--mu)}
 .cRow .bst{font-weight:800;color:var(--gold);white-space:nowrap}
-.chipRow button .pt{margin-left:6px;font-size:11.5px;font-weight:700;color:var(--mu)}
-.chipRow button .pt.up{color:var(--ok)}
-.chipRow button .pt.dn{color:#ffb3bd}
 @media(max-width:760px){.pBox{gap:6px}.pCell{padding:7px 8px}.pCell .v{font-size:14px}}
 
 @media(max-width:760px){
   .field{grid-template-columns:1fr;gap:4px}
   .cook{padding:14px 12px 16px}
   .slot .nm{font-size:12.5px}
-  body.mob-detail .chipRow,body.mob-detail .listMeta{display:none}
+  body.mob-detail .chipRow,body.mob-detail .listBar,body.mob-detail .moreList{display:none}
   body.mob-detail .backList{display:inline-flex}
   #stage.cookStack .cook{flex:1 1 100%;max-width:100%}
 }
@@ -172,7 +184,7 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
 <div class="head"><h1>요리 레시피</h1><p>이름만 고르면 재료와 비율을 한눈에 볼 수 있어요.</p></div>
 <details class="toolGuide" id="guide"><summary>레시피 도우미 안내 · 사용법</summary>
 <section class="toolAbout" aria-label="레시피 도우미 안내">
-<p>전체 탭과 방법 탭에는 최근 거래가 많은 요리 10개만 보여요. 나머지는 더보기로 열 수 있고, 이름이나 초성으로 검색해도 찾을 수 있어요.</p>
+<p>목록은 한 화면에 24개까지 보여 주고, 나머지는 더보기로 열 수 있어요. 차익순·가나다순·최신순으로 바꿀 수 있고, 이름이나 초성으로 검색해도 찾을 수 있어요.</p>
 <p>고른 요리의 재료와 비율은 아래 요리창에서 보고, 비율 바는 위의 재료 넣기 칸을 기준으로 눈대중할 수 있게 맞춰 두었어요.</p>
 <p>최근 24시간 경매장 거래 수량 기준이고, 서버 구분은 없어요.</p>
 <p>최저가는 경매장 최저가의 24시간 중앙값이에요(이력이 쌓이기 전에는 현재 최저가). 원가는 재료를 1개씩 쓰는 기준으로, 재료마다 상점가와 경매가 중 싼 쪽을 더해요. 순차익은 최저가에서 경매장 수수료(멤버십 4%, 일반 5%)와 원가를 뺀 값이에요. 시세가 없는 재료가 있으면 계산 불가로 나와요. 효과는 최대 수치 기준이에요. 효과 분류를 고르면 그 효과가 있는 요리를 볼 수 있고, 스탯을 고르면 수치가 높은 순으로 볼 수 있어요.</p>
@@ -193,13 +205,17 @@ label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 
     </div>
   </div>
 </div>
-<p class="listMeta" id="listMeta"></p>
+<div class="listBar" id="listBar">
+  <p class="listMeta" id="listMeta"></p>
+  <div class="sortSeg" id="sortSeg" role="radiogroup" aria-label="정렬"></div>
+</div>
 <div class="chipRow" id="tiles" role="list"></div>
+<button type="button" class="moreList" id="moreBtn" hidden></button>
 <button type="button" class="backList" id="backList">목록으로</button>
 <div id="stage"></div>
 <noscript><p>레시피를 보려면 자바스크립트가 필요해요.</p></noscript>
 <footer class="siteFoot"><span class="gold" aria-hidden="true"></span>위즈니의 마비노기 생활도우미 — 요리 이름·방법·재료 비율을 한눈에 찾아 봐요.<br>© 위즈니의 마비노기 생활도우미<br>운영: 하프서버 위즈니 · 문의: <a href="mailto:forgetwulf@gmail.com">forgetwulf@gmail.com</a> · <a href="https://blog.naver.com/forgetwulf" target="_blank" rel="noopener">블로그</a> · <a href="https://discord.gg/bmgq8hAgBN" target="_blank" rel="noopener">디스코드</a><br><a href="/about/">사이트 소개</a> · <a href="/terms/">이용약관</a> · <a href="/privacy/">개인정보처리방침</a></footer>
 </div>
-<script src="recipe.js?v=18"></script>
+<script src="recipe.js?v=19"></script>
 </body>
 </html>
