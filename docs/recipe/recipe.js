@@ -4,6 +4,8 @@
   var METHOD_ORDER=["혼합","저미기","삶기","찌기","끓이기","볶기","튀기기","굽기","반죽","면 만들기","파이 만들기","발효","잼 만들기","파스타 만들기","피자 만들기","수비드"];
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
+  var PAGE=25;
+  var SORTS=[{id:"profit",label:"차익순"},{id:"name",label:"가나다순"},{id:"new",label:"최신순"}];
   var FX_GROUPS=[
     {id:"vital", label:"생명력·마나·스태미나", stats:["생명력","마나","스태미나"]},
     {id:"stat", label:"스탯", stats:["체력","솜씨","지력","의지","행운"]},
@@ -11,6 +13,7 @@
     {id:"def", label:"방어·보호", stats:["방어","보호","마법 방어","마법 보호"]}
   ];
   var data=null, byName={}, icons={}, method="", fxGroup=null, fxStat=null, current=null, stack=[], expanded=false, incSetCache=null;
+  var sortMode="profit", query="";
   var acHits=[], acIdx=-1, acOpen=false;
   var WORKER="https://mabi-data.mabilife.workers.dev/";
   var PR=null, PRT="", SH={}, FX={}, FXB={}, FEE=4, calcCache={}, hasPrices=false;
@@ -137,24 +140,36 @@
     calcCache[r.id]=out;
     return out;
   }
-  function tagHtml(r){
+  function profitOf(r){
+    if(!hasPrices) return null;
+    return calcRecipe(r).profit;
+  }
+  function profitHtml(r){
     if(fxStat){
       var n=incAmount(r.name, fxStat);
       if(n!=null) return '<small class="pt up">+'+n+"</small>";
       return "";
-    }
-    if(fxGroup){
-      var hits=groupInc(r.name, fxGroup).slice().sort(function(a,b){ return b.n-a.n; });
-      if(!hits.length) return "";
-      var shown=hits.slice(0,2).map(function(h){ return escapeHtml(h.stat)+" +"+h.n; });
-      if(hits.length>2) shown.push("외 "+(hits.length-2));
-      return '<small class="pt up">'+shown.join(" · ")+"</small>";
     }
     if(!hasPrices) return "";
     var c=calcRecipe(r);
     if(c.profit!=null) return '<small class="pt '+(c.profit>=0?"up":"dn")+'">'+fmtSign(c.profit)+"</small>";
     if(c.auc) return '<small class="pt">'+Math.round(c.auc.use).toLocaleString("ko-KR")+"</small>";
     return "";
+  }
+  function fxLineHtml(r){
+    if(fxStat||!fxGroup) return "";
+    var hits=groupInc(r.name, fxGroup).slice().sort(function(a,b){ return b.n-a.n; });
+    if(!hits.length) return "";
+    var shown=hits.slice(0,2).map(function(h){ return escapeHtml(h.stat)+" +"+h.n; });
+    if(hits.length>2) shown.push("외 "+(hits.length-2));
+    return '<span class="fx">'+shown.join(" · ")+"</span>";
+  }
+  function tileHtml(r){
+    var on=current&&current.id===r.id;
+    var right=profitHtml(r);
+    var fx=fxLineHtml(r);
+    return '<button type="button" role="listitem" data-id="'+escapeAttr(r.id)+'"'+(on?' class="on" aria-current="true"':'')+' title="'+escapeAttr(r.name)+'">'+
+      '<span class="hd"><span class="nm">'+escapeHtml(r.name)+"</span>"+right+"</span>"+fx+"</button>";
   }
   function stampText(){
     if(!PRT) return "";
@@ -347,40 +362,58 @@
       return a.name.localeCompare(b.name,"ko");
     }).slice(0, TOP_N);
   }
-  function hasVol(r){ return r.vol_24h!=null; }
-  function methodSort(a,b){
-    var av=hasVol(a), bv=hasVol(b);
-    if(av!==bv) return av?-1:1;
-    if(av){
-      var dv=(b.vol_24h||0)-(a.vol_24h||0);
-      if(dv) return dv;
-    }
-    return a.name.localeCompare(b.name,"ko");
-  }
   function methodList(m){
-    return (data.recipes||[]).filter(function(r){return r.method===m}).sort(methodSort);
+    return (data.recipes||[]).filter(function(r){return r.method===m});
+  }
+  function cmpName(a,b){
+    var n=a.name.localeCompare(b.name,"ko");
+    if(n) return n;
+    return a.method.localeCompare(b.method,"ko");
+  }
+  function cmpSort(a,b){
+    if(sortMode==="name") return cmpName(a,b);
+    if(sortMode==="new"){
+      var di=(b.item_id||0)-(a.item_id||0);
+      if(di) return di;
+      return cmpName(a,b);
+    }
+    var pa=profitOf(a), pb=profitOf(b);
+    var ha=pa!=null, hb=pb!=null;
+    if(ha!==hb) return ha?-1:1;
+    if(ha){
+      var ta=(a.vol_24h||0)>0, tb=(b.vol_24h||0)>0;
+      if(ta!==tb) return ta?-1:1;
+      var d=pb-pa;
+      if(d) return d;
+    }
+    return cmpName(a,b);
   }
   function tileList(){
     var list;
-    if(fxOn()) list=method ? methodList(method) : ((data.recipes||[]).slice());
-    else list=method ? methodList(method) : top10();
+    if(query){
+      list=(data.recipes||[]).filter(function(r){return nameMatch(r, query)});
+    }else{
+      list=method ? methodList(method) : ((data.recipes||[]).slice());
+    }
     if(fxStat){
       list=list.filter(function(r){ return incAmount(r.name, fxStat)!=null; });
       list=list.slice().sort(function(a,b){
         var db=(incAmount(b.name,fxStat)||0)-(incAmount(a.name,fxStat)||0);
         if(db) return db;
-        return methodSort(a,b);
+        return cmpSort(a,b);
       });
     }else if(fxGroup){
       list=list.filter(function(r){ return groupInc(r.name, fxGroup).length; });
-      list=list.slice().sort(methodSort);
+      list=list.slice().sort(cmpSort);
+    }else{
+      list=list.slice().sort(cmpSort);
     }
     return list;
   }
   function visibleTiles(){
     var rows=tileList();
-    if((!method&&!fxOn()) || expanded || rows.length<=TOP_N) return rows;
-    var head=rows.slice(0, TOP_N);
+    if(expanded || rows.length<=PAGE) return rows;
+    var head=rows.slice(0, PAGE);
     if(current && !head.some(function(r){return r.id===current.id}) && rows.some(function(r){return r.id===current.id})){
       head=head.concat([current]);
     }
@@ -421,31 +454,47 @@
     }).join("");
   }
 
+  function renderSort(){
+    var box=document.getElementById("sortSeg");
+    if(!box) return;
+    box.innerHTML=SORTS.map(function(s){
+      var on=sortMode===s.id;
+      return '<button type="button" role="radio" data-sort="'+s.id+'"'+(on?' class="on" aria-checked="true"':' aria-checked="false"')+">"+s.label+"</button>";
+    }).join("");
+  }
   function renderTiles(){
     var all=tileList();
     var rows=visibleTiles();
     var meta=document.getElementById("listMeta");
+    var scope=query?"검색 · ":(method?method+" · ":"");
     if(fxStat){
-      meta.textContent=(method?method+" · ":"")+fxStat+" 증가 "+all.length+"개 · 수치 높은 순";
+      meta.textContent=scope+fxStat+" 증가 "+all.length+"개 · 수치 높은 순";
     }else if(fxGroup){
       var gl=fxGroupById(fxGroup);
-      meta.textContent=(method?method+" · ":"")+(gl?gl.label:fxGroup)+" "+all.length+"개";
-    }else if(!method) meta.textContent="최근 24시간 거래 상위 "+all.length+"개";
+      meta.textContent=scope+(gl?gl.label:fxGroup)+" "+all.length+"개";
+    }else if(query){
+      meta.textContent="검색 결과 "+all.length+"개";
+    }else if(!method) meta.textContent="전체 "+all.length+"개";
     else meta.textContent=method+" "+all.length+"개";
     var box=document.getElementById("tiles");
-    var html=rows.map(function(r){
-      var on=current&&current.id===r.id;
-      var label=escapeHtml(r.name)+tagHtml(r);
-      return '<button type="button" role="listitem" data-id="'+escapeAttr(r.id)+'"'+(on?' class="on" aria-current="true"':'')+">"+label+"</button>";
-    }).join("");
-    if((method||fxOn()) && all.length>TOP_N){
+    box.innerHTML=rows.map(tileHtml).join("");
+    var more=document.getElementById("moreBtn");
+    if(!more) return;
+    if(all.length>PAGE){
+      more.hidden=false;
       if(expanded){
-        html+='<button type="button" class="more" data-more="collapse" aria-expanded="true">접기</button>';
+        more.setAttribute("data-more","collapse");
+        more.setAttribute("aria-expanded","true");
+        more.textContent="접기";
       }else{
-        html+='<button type="button" class="more" data-more="expand" aria-expanded="false">더보기 (+'+(all.length-rows.length)+')</button>';
+        more.setAttribute("data-more","expand");
+        more.setAttribute("aria-expanded","false");
+        more.textContent="더보기 ("+(all.length-PAGE)+"개)";
       }
+    }else{
+      more.hidden=true;
+      more.removeAttribute("data-more");
     }
-    box.innerHTML=html;
   }
 
   function cookHtml(r){
@@ -657,6 +706,9 @@
     var ac=document.getElementById("ac");
     q.addEventListener("input",function(){
       var v=q.value.trim();
+      query=v;
+      expanded=false;
+      renderTiles();
       if(!v){ closeAc(); return; }
       acHits=searchHits(v,8);
       acIdx=acHits.length?0:-1;
@@ -696,13 +748,21 @@
       fxStat=(s && s!==fxStat)?s:null;
       applyList();
     });
+    document.getElementById("sortSeg").addEventListener("click",function(e){
+      var b=e.target.closest("button[data-sort]"); if(!b) return;
+      var id=b.getAttribute("data-sort")||"profit";
+      if(sortMode===id) return;
+      sortMode=id;
+      expanded=false;
+      renderSort();
+      renderTiles();
+    });
+    document.getElementById("moreBtn").addEventListener("click",function(){
+      var btn=document.getElementById("moreBtn");
+      expanded=btn.getAttribute("data-more")==="expand";
+      renderTiles();
+    });
     document.getElementById("tiles").addEventListener("click",function(e){
-      var more=e.target.closest("button[data-more]");
-      if(more){
-        expanded=more.getAttribute("data-more")==="expand";
-        renderTiles();
-        return;
-      }
       var b=e.target.closest("button[data-id]"); if(!b) return;
       var rec=(data.recipes||[]).filter(function(r){return r.id===b.getAttribute("data-id")})[0];
       selectRecipe(rec, {mobileDetail:true});
@@ -743,7 +803,7 @@
   }
 
   Promise.all([
-    fetch("recipes.json?v=6").then(function(r){return r.json()}),
+    fetch("recipes.json?v=7").then(function(r){return r.json()}),
     fetch("/assets/icons/icons.json").then(function(r){return r.ok?r.json():null}).catch(function(){return null})
   ]).then(function(res){
     data=res[0];
@@ -754,6 +814,7 @@
     });
     bind();
     renderMethods();
+    renderSort();
     var rec=findByHash(decodeURIComponent((location.hash||"").replace(/^#/,"")));
     if(!rec) rec=top10()[0]||null;
     if(rec && rec.method && method && rec.method!==method) method="";
