@@ -21,7 +21,7 @@ function beadStats(){var acc={};function add(r,src){parseHorn(r.m).forEach(funct
  var dd={};HR.forEach(function(r){var key=(r.s||'')+(r.w||'')+r.m.replace(/\[\d+\/\d+명\]/,'');if(dd[key])return;dd[key]=1;add(r)});String(st.paste||'').split(/\n+/).forEach(function(l){if(l.trim())add({m:l},'붙여넣기')});
  BEAD={};Object.keys(acc).forEach(function(k){var a=acc[k];BEAD[k]={buy:median(a.buy),sell:median(a.sell),nb:a.buy.length,ns:a.sell.length,ex:a.ex}})}
 function beadPrice(tab){var o=+st.beadOv[tab];if(o>0)return{p:o,src:'직접 입력'};var b=BEAD[tab];if(!b)return null;
- var v=b.buy!=null&&b.sell!=null?(b.buy+b.sell)/2:(b.buy!=null?b.buy:b.sell);return{p:v,src:'뿔피리 구구 '+b.nb+'건·ㅍㅍ '+b.ns+'건 중앙값'}}
+ var v=b.buy!=null&&b.sell!=null?(b.buy+b.sell)/2:(b.buy!=null?b.buy:b.sell);return{p:v,src:'뿔피리 구구 '+b.nb+'건·ㅍㅍ '+b.ns+'건 기준 시세'}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function pts(tab){var o=[],dd={};HR.forEach(function(r){var key=(r.s||'')+(r.w||'')+r.m.replace(/\[\d+\/\d+명\]/,'');if(dd[key])return;dd[key]=1;
  parseHorn(r.m).forEach(function(q){if(q.k===tab)o.push({t:Date.parse(r.t)||0,p:q.p,side:q.side})})});
@@ -47,7 +47,7 @@ function renderBead(){var P=pts(st.tab),h=$('bead'),ps=P.map(function(x){return 
   chart(P,ps.length?Math.max.apply(0,ps):0,mean)+(P.length?'<div class="leg"><i style="background:#7fd99a"></i>구구(삽니다) <i style="background:#ffa86b"></i>ㅍㅍ(팝니다) <span>해당 상점 구슬로 명시된 글만 · 종류 미표기/거뿔 글 제외 · <b style="color:#f7d98b">노란 점선 = 최대값</b>(48시간 내 최고 시세) · <b style="color:#7cc4ff;white-space:nowrap;display:inline-block">파란 점선 = 평균</b></span></div>':'');
  if(IM&&IM.p&&!ov)html+='</small><table class="imt"><thead><tr><th>재료</th><th>경매 최저가</th><th>교환 구슬</th><th>개당 환산</th></tr></thead><tbody>'+IM.list.map(function(x){return '<tr><td>'+esc(x.n)+'</td><td>'+fmt(x.p)+'</td><td>'+x.cost+'</td><td><b>'+fmt(x.u)+'</b></td></tr>'}).join('')+'</tbody></table><small>'+(IM.out?'이상치 '+IM.out+'종 제외 · ':'')+'가격 없는 도면·옷본 제외<br>참고 뿔피리'+hornTail;
  else if(MabiCoin.COMBINE[st.tab]&&!ov&&BPN&&(BPN.horn||(BPN.implied&&BPN.implied.list&&BPN.implied.list.length))){var I=BPN.implied,Ho=BPN.horn;
-  html+='</small>';if(Ho&&I&&I.p)html+='<div class="mix">거뿔 중앙값 '+Ho.n+'건 '+man(Ho.p)+' + 재료 역산 '+I.n+'종 '+man(I.p)+' → 평균 '+man(BPN.p)+'</div>';else if(Ho)html+='<div class="mix">거뿔 중앙값 '+Ho.n+'건 '+man(Ho.p)+'</div>';else if(I&&I.p)html+='<div class="mix">재료 역산 '+I.n+'종 '+man(I.p)+'</div>';
+  html+='</small>';if(Ho&&I&&I.p)html+='<div class="mix">거뿔 시세 '+Ho.n+'건 '+man(Ho.p)+' + 재료 역산 '+I.n+'종 '+man(I.p)+' → 평균 '+man(BPN.p)+'</div>';else if(Ho)html+='<div class="mix">거뿔 시세 '+Ho.n+'건 '+man(Ho.p)+'</div>';else if(I&&I.p)html+='<div class="mix">재료 역산 '+I.n+'종 '+man(I.p)+'</div>';
   if(med!=null)html+='<small>참고 뿔피리'+hornTail;
   if(I&&I.list&&I.list.length)html+='<table class="imt"><thead><tr><th>재료</th><th>경매 최저가</th><th>교환 구슬</th><th>개당 환산</th></tr></thead><tbody>'+I.list.map(function(x){return x.keep?'<tr><td>'+esc(x.n)+'</td><td>'+fmt(x.p)+'</td><td>'+x.cost+'</td><td><b>'+fmt(x.u)+'</b></td></tr>':'<tr class="ex"><td>'+esc(x.n)+'</td><td>'+fmt(x.p)+'</td><td>'+x.cost+'</td><td class="mu">'+fmt(x.u)+' · 제외</td></tr>'}).join('')+'</tbody></table><small>'+(I.out?'거뿔 0.5~2배 밖 '+I.out+'종 제외 · ':'')+'가격 없는 항목 제외</small>'}
  else html+=hornTail;

@@ -154,7 +154,7 @@
   }
   function dropLine(it) {
     const h = it.via === 'fill' ? 1 : 2;
-    return h + '시간 동안 ' + it.drops + '번 갱신 · 중앙값 대비 −' + it.pct + '%';
+    return h + '시간 동안 ' + it.drops + '번 갱신 · 시세보다 ' + it.pct + '% 쌈';
   }
   function bannerText(list) {
     if (!list || !list.length) return '';

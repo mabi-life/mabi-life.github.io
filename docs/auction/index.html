@@ -136,7 +136,7 @@ html[data-theme=light] .aucPanel{background:#f4f5f8;border-color:#d8dbe2;box-sha
 
 <section class="hotDeal" id="hotDeal" aria-label="핫딜 타임">
 <h2>핫딜 타임</h2>
-<p class="hotLead">최근 거래 중앙값이 1천만 골드 이상이고 그보다 싼 매물 가운데, 최근 2시간 안에 최저가가 두 번 이상 내려간 것만 모았어요. 세 건이 안 되면 1시간 안에 한 번 내려가고 중앙값보다 10% 이상 싼 매물로 채워요. 토템과 이미 팔린 체결가, 싸게 그대로 앉아 있는 매물은 넣지 않아요.</p>
+<p class="hotLead">최근 거래 시세가 1천만 골드 이상이고 그보다 싼 매물 가운데, 최근 2시간 안에 최저가가 두 번 이상 내려간 것만 모았어요. 세 건이 안 되면 1시간 안에 한 번 내려가고 시세보다 10% 이상 싼 매물로 채워요. 토템과 이미 팔린 체결가, 싸게 그대로 앉아 있는 매물은 넣지 않아요.</p>
 <div class="hotGrid" id="hotGrid"></div>
 <p class="hotEmpty" id="hotEmpty" hidden>지금은 확 싸진 매물이 없어요.</p>
 <button type="button" class="hotMore" id="hotMore" hidden>더보기</button>
@@ -691,8 +691,8 @@ function hotRefresh(){
   +`<span class="hotKind">${hotEsc(it.kind)}</span>`
   +`<span class="hotNm">${hotEsc(it.label)}</span>`
   +`<div class="hotMin">${man(it.min)}</div>`
-  +`<div class="hotRow"><span>중앙값 ${man(it.ref)} · 매물 ${it.n||0}건</span></div>`
-  +(it.drops?`<div class="hotDrop">${it.via==='fill'?1:2}시간 동안 ${it.drops}번 갱신 · 중앙값 대비 −${it.pct}%</div>`:'')
+  +`<div class="hotRow"><span>시세 ${man(it.ref)} · 매물 ${it.n||0}건</span></div>`
+  +(it.drops?`<div class="hotDrop">${it.via==='fill'?1:2}시간 동안 ${it.drops}번 갱신 · 시세보다 ${it.pct}% 쌈</div>`:'')
   +`</button>`).join('');
  empty.hidden=!!hotAll.length;
  if(!hotAll.length)empty.textContent=!(hotGot.d&&hotGot.e&&hotGot.c&&hotGot.f)?'매물을 살펴보는 중…':((Floor.snaps||[]).length<2)?'최저가가 내려가는 순간을 아직 모으는 중이에요. 다음 경매장 갱신부터 보여 줄게요.':'지금은 최저가 경쟁이 붙은 매물이 없어요.';

@@ -302,7 +302,7 @@
     var priceV, priceS="";
     if(a){
       priceV=fmtG(a.use);
-      priceS=a.med?"24시간 중앙값":"현재 최저가";
+      priceS=a.med?"24시간 시세":"현재 최저가";
       if(a.low) priceS+=' · <b class="warn">헐값 매물 '+fmtG(a.cur)+"</b>";
     }else{ priceV='<span class="na">매물 없음</span>'; }
     var costV=c.cost!=null?fmtG(c.cost):'<span class="na">계산 불가</span>';

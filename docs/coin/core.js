@@ -50,14 +50,14 @@ var IMPLIED={tala:1},COMBINE={bri:1};
 function impliedBead(P,tab,H){var sh=SHOPS[tab];if(!sh||!P)return null;var L=[];sh.items.forEach(function(x){var e=P[x[0]],v=e&&e.min>0?e.min:null;if(v)L.push({n:x[0],cost:x[1],p:v,u:v/x[1]})});
  if(!L.length)return null;var lo,hi;if(H!=null&&H>0){lo=H*.5;hi=H*2}else{var m0=median(L.map(function(x){return x.u}));lo=m0*.5;hi=m0*2}
  L.forEach(function(x){x.keep=x.u>=lo&&x.u<=hi});var K=L.filter(function(x){return x.keep}),ex=L.filter(function(x){return !x.keep});var m=K.length?median(K.map(function(x){return x.u})):null;
- return{p:m,n:K.length,out:ex.length,list:L,used:K,excluded:ex,src:'경매 재료 '+K.length+'종 역산 중앙값(경매가÷교환 구슬 수)'}}
+ return{p:m,n:K.length,out:ex.length,list:L,used:K,excluded:ex,src:'경매 재료 '+K.length+'종 역산 시세(경매가÷교환 구슬 수)'}}
 function beadPick(B,tab,ov,P){var o=+(ov||{})[tab];if(o>0)return{p:o,src:'직접 입력'};
  if(COMBINE[tab]){var b=B&&B[tab],H=b&&b.med!=null?b.med:null,Hn=b?b.n:0,I=P?impliedBead(P,tab,H):null,M=I&&I.p;
   if(H==null&&M==null)return null;
-  if(H!=null&&M!=null)return{p:(H+M)/2,src:'거뿔 중앙값 '+Hn+'건 + 재료 역산 '+I.n+'종 평균',horn:{p:H,n:Hn},implied:I};
-  if(H!=null)return{p:H,src:'뿔피리 '+Hn+'건 중앙값',horn:{p:H,n:Hn},implied:I};
+  if(H!=null&&M!=null)return{p:(H+M)/2,src:'거뿔 시세 '+Hn+'건 + 재료 역산 '+I.n+'종 평균',horn:{p:H,n:Hn},implied:I};
+  if(H!=null)return{p:H,src:'뿔피리 '+Hn+'건 기준 시세',horn:{p:H,n:Hn},implied:I};
   return{p:M,src:I.src,horn:null,implied:I}}
- if(IMPLIED[tab]&&P){var I=impliedBead(P,tab);if(I&&I.p)return I}var b=B&&B[tab];if(!b)return null;var v=b.med;return v==null?null:{p:v,src:'뿔피리 '+b.n+'건 중앙값'}}
+ if(IMPLIED[tab]&&P){var I=impliedBead(P,tab);if(I&&I.p)return I}var b=B&&B[tab];if(!b)return null;var v=b.med;return v==null?null:{p:v,src:'뿔피리 '+b.n+'건 기준 시세'}}
 // 이름 → {tab, shop, cost}
 var COST={};Object.keys(SHOPS).forEach(function(t){SHOPS[t].items.forEach(function(x){COST[x[0]]={tab:t,shop:SHOPS[t].name,cost:x[1]}})});
 W.MabiCoin={impliedBead:impliedBead,IMPLIED:IMPLIED,COMBINE:COMBINE,COST:COST,beadTable:beadTable,beadPick:beadPick,SHOPS:SHOPS,parseHorn:parseHorn,median:median};
