@@ -4,9 +4,16 @@ compatibility_date = "2024-11-01"
 account_id = "8802acc5ce8c71fa766df4bc76607d80"
 # secrets: NEXON_API_KEY, COLLECT_TOKEN (wrangler secret put 으로만 설정)
 
+# 거뿔 내역은 D1(horn_v2_srv / horn_v2_ck / horn_v2_status)에 저장. 1분 cron.
+[[d1_databases]]
+binding = "DB"
+database_name = "mabi-data-json"
+database_id = "f483589f-ceb8-4889-bff4-b561526b61b8"
+
+# 예전 KV: 더 이상 쓰지 않음(롤백용으로 데이터만 보관). mabi-bunbae-share 도 같은 KV 를 씀.
 [[kv_namespaces]]
 binding = "HORN"
 id = "3fd3e6c51cea46359343042ef8afcf35"
 
 [triggers]
-crons = ["*/5 * * * *"]
+crons = ["*/1 * * * *"]

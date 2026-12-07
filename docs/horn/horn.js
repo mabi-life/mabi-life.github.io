@@ -20,8 +20,14 @@ L.addEventListener('click',function(e){var b=e.target.closest('.nm');if(!b)retur
 function go(){var h=decodeURIComponent(location.hash.slice(1));if(!/^horn/.test(h))return;var s=h.split('-')[1];if(s&&/^(류트|만돌린|하프|울프)$/.test(s)){S=s;draw()}
  setTimeout(function(){document.getElementById("vHorn").scrollIntoView({behavior:'smooth',block:'start'})},60)}
 addEventListener('hashchange',go);
-function hLoad(){fetch('https://mabi-horn.mabilife.workers.dev/horn_history.json?t='+Math.floor(Date.now()/6e4)).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(d){D=d;
- document.getElementById('hUpd').textContent='갱신 '+(d.updated||'').replace('T',' ').slice(0,16)+' (KST) · 자동 수집 · 아이디 누르면 복사돼요';draw()})
- .catch(function(){L.innerHTML='<li class="em">거뿔 내역을 못 불러왔어요. 잠시 후 다시 시도해 주세요 <button type="button" class="hRetry" style="margin-left:8px;padding:3px 12px;border-radius:999px;background:#1a1530;border:1px solid #3a2f66;color:#f7d98b;font:inherit;font-size:13px;cursor:pointer">다시 시도</button></li>';var b=L.querySelector('.hRetry');if(b)b.onclick=function(){L.innerHTML='<li class="em">불러오는 중…</li>';hLoad()}})}
+var ET='',HU=document.getElementById('hUpd'),HT=null;
+function hLabel(u){HU.textContent='갱신 '+(u||'').replace('T',' ').slice(0,16)+' (KST) · 1분마다 자동 수집 · 아이디 누르면 복사돼요'}
+function hLoad(bg){var h={};if(ET)h['If-None-Match']=ET;fetch('https://mabi-horn.mabilife.workers.dev/horn_history.json',{headers:h,cache:'no-store'}).then(function(r){
+ if(r.status===304){hLabel(r.headers.get('X-Checked-At'));return null}if(!r.ok)throw r.status;ET=r.headers.get('ETag')||'';return r.json()}).then(function(d){if(!d)return;
+ var top=L.scrollTop;D=d;hLabel(d.updated);draw();if(bg)L.scrollTop=top})
+ .catch(function(){if(bg)return;L.innerHTML='<li class="em">거뿔 내역을 못 불러왔어요. 잠시 후 다시 시도해 주세요 <button type="button" class="hRetry" style="margin-left:8px;padding:3px 12px;border-radius:999px;background:#1a1530;border:1px solid #3a2f66;color:#f7d98b;font:inherit;font-size:13px;cursor:pointer">다시 시도</button></li>';var b=L.querySelector('.hRetry');if(b)b.onclick=function(){L.innerHTML='<li class="em">불러오는 중…</li>';hLoad()}})}
+// 탭이 보일 때만 60초마다 새로 받기 (바뀐 게 없으면 304로 가볍게 끝남)
+function hTick(){clearInterval(HT);HT=null;if(document.visibilityState==='visible')HT=setInterval(function(){hLoad(true)},6e4)}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')hLoad(true);hTick()});hTick();
 hLoad();
 draw();go()})();
