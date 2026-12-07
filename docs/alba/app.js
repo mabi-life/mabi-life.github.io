@@ -25,7 +25,7 @@ function oneChar(s){if(!s)return s;const c=(s.chars||[])[s.cur]||(s.chars||[])[0
 function migAvoid(s){if(s&&s.jobs&&!s.avoidV){s.jobs.forEach(j=>{if(j.avoid===undefined){const d=DATA.find(x=>x.id===j.id);if(d&&d.avoid)j.avoid=d.avoid}});s.avoidV=1}return s}// 지양: 구 저장데이터엔 기본값(키스) 적용, 이후 사용자 토글 유지
 // 상점/역할: 위키 NPC 데이터(type) → 나무위키 '마비노기/아르바이트' 분류명. 'General'(데이안·트레이시)은 상점이 아니라 생략
 const SHOPKO={"Healer's House": "힐러의 집", "Church": "성당", "General Shop": "잡화점", "Grocery Store": "식료품점", "Weapons Shop": "무기점", "Clothing Shop": "의류점", "Blacksmith Shop": "대장간", "Bank": "은행", "Inn": "여관", "Bookstore": "서점", "Adventurers' Association": "모험가조합", "Library": "도서관", "Stope": "채굴장", "Flower Shop": "꽃가게", "Puppet Shop": "인형 공방", "Music Shop": "음악상점", "Alchemist House": "연금술사의 집", "Pontiff's Court": "법황청", "Street Artist": "거리의 화가", "Jousting Arena": "마창대회장", "Lighthouse": "등대", "Pub": "주점", "General": "일반"};const ROLEKO={Deian:'양치기'};// 데이안: 티르코네일 목장 양치기 (사용자 지정)
-const shopOf=j=>{if(ROLEKO[j.id])return ROLEKO[j.id];const d=DATA.find(x=>x.id===j.id);return SHOPKO[(d||j).type]||''};const shopType=j=>((DATA.find(x=>x.id===j.id)||j).type||j.id);const npcH=j=>{const s=shopOf(j);if(!s)return `<span class="npc2"><span class="nm">${j.npc}</span></span>`;const g=tGrade(shopType(j));return `<span class="npc2"><span class="shop gChip g${g}" title="${s} · ${GNAME[g]}">${s}</span><span class="nm">${j.npc}</span></span>`};
+const shopOf=j=>{if(ROLEKO[j.id])return ROLEKO[j.id];const d=DATA.find(x=>x.id===j.id);return SHOPKO[(d||j).type]||''};const shopType=j=>((DATA.find(x=>x.id===j.id)||j).type||j.id);const npcH=j=>{const s=shopOf(j);if(!s)return `<span class="npc2"><span class="nm">${j.npc}</span></span>`;const t=shopType(j),g=tGrade(t);return `<span class="npc2"><span class="shop gChip g${g}" data-gtype="${String(t).replace(/"/g,'&quot;')}" title="${s} · ${GNAME[g]} · 눌러서 등급 보기">${s}</span><span class="nm">${j.npc}</span></span>`};
 // NPC 이름 교정 (나무위키 '마비노기/NPC' 기준). 저장 데이터에 옛 이름이 그대로면 새 이름으로
 const NAMEFIX={"Piaras": ["피아라스", "피르아스"], "Walter": ["월터", "발터"], "Comgan": ["컴간", "컴건"], "Edern": ["에던", "아이데른"], "Elen": ["엘렌", "에일렌"], "Sion": ["시온", "숀"], "Nele": ["넬레", "네일"], "Ailionoa": ["아일리노아", "엘레노아"], "Heulfryn": ["휼프린", "힐브린"], "Nicca": ["니카", "니커"], "Granites": ["그라니테스", "글라니테스"], "Collen": ["콜른", "콜헨"], "Keith": ["키스", "키이스"], "Lileas": ["릴리어스", "리리스"], "Pencast": ["펜캐스트", "펜카스트"]};const OLDNAME=Object.fromEntries(Object.values(NAMEFIX));
 function migNames(s){if(s&&s.jobs)s.jobs.forEach(j=>{const f=NAMEFIX[j.id];if(f&&j.npc===f[0])j.npc=f[1];if(j.village==='티르코')j.village='티르코네일'});return s}
@@ -199,7 +199,7 @@ async function fetchPrices({quiet=false}={}){try{const r=await fetch(FEED+'?t='+
 function importV1(o){const nS=fresh();nS.set.base=o.set.base;nS.set.mult=o.set.mult;nS.set.reset=o.set.reset;nS.buff=o.buff||0;nS.cur=o.cur||0;nS.erinOff=o.erinOff||0;
  const map={};(o.jobs||[]).forEach((j,i)=>{const npc=nS.jobs.find(x=>x.npc===(OLDNAME[j.npc]||j.npc))||null;const r=npc&&npc.rewards.find(r=>r.sheet&&r.item===j.item);map[j.id]=npc&&npc.id;if(r){r.price=j.price;r.qty=j.qty;r.pts=j.pts;if(j.api)r.api=j.api;if(j.apiPrice!=null)r.apiPrice=j.apiPrice;r.useApi=!!j.useApi}});
  nS.chars=(o.chars||[]).map(c=>({name:c.name,day:c.day,done:[...new Set((c.done||[]).map(d=>map[d]).filter(Boolean))]}));if(!nS.chars.length)nS.chars=fresh().chars;return nS}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-buff],[data-char],[data-addchar],[data-done],[data-grp],[data-open],[data-del],[data-delr],[data-addr],[data-delchar],[data-use],[data-avoid],[data-fav],button');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const chip=e.target.closest('.gChip[data-gtype]');if(chip){e.preventDefault();e.stopPropagation();return openGrade(chip.dataset.gtype)}const t=e.target.closest('[data-buff],[data-char],[data-addchar],[data-done],[data-grp],[data-open],[data-del],[data-delr],[data-addr],[data-delchar],[data-use],[data-avoid],[data-fav],button');if(!t)return;const d=t.dataset;
  if(d.fri)return change(()=>{const v=!isFri();S.friOv=v===isFriAuto()?null:{d:kstKey(),v}});
  if(d.paea)return change(()=>{if(paeaOn())S.paea=null;else{const t=Date.now();S.paea={start:t,exp:t+DAY7}}},paeaOn()?'파에아 해제':'파에아 7일 활성 — 서버 게이지 100% 후 7일, 캐릭터창 아르바이트 탭 확인');
  if(d.done){e.stopPropagation();return change(()=>{const c=ch(),i=c.done.indexOf(d.done);i<0?(c.done.push(d.done),winOnDone(c,d.done)):c.done.splice(i,1)})}
@@ -213,7 +213,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-buff],[dat
  if(d.open&&!e.target.closest('input')){openId=openId===d.open?null:d.open;return render()}
  const pop=(id,o)=>{['#pSet','#pPrice','#pCombo','#pGrade'].forEach(p=>$(p).classList.toggle('hid',p!==id||!o))};
  switch(t.id){case'bSet':pop('#pSet',$('#pSet').classList.contains('hid'));renderSet();break;case'bPrice':pop('#pPrice',$('#pPrice').classList.contains('hid'));renderPrice();break;
- case'bGrade':pop('#pGrade',$('#pGrade').classList.contains('hid'));renderGrade();break;case'bCombo':pop('#pCombo',$('#pCombo').classList.contains('hid'));renderCombo();break;case'bAll':openGrp={};change(()=>S.showAll=!S.showAll);break;
+ case'bGrade':gradeFocus=null;pop('#pGrade',$('#pGrade').classList.contains('hid'));renderGrade();break;case'bCombo':pop('#pCombo',$('#pCombo').classList.contains('hid'));renderCombo();break;case'bAll':openGrp={};change(()=>S.showAll=!S.showAll);break;
  case'bUla':change(()=>S.seqAll=!S.seqAll,S.seqAll?'울라만':'전체 대륙');break;case'bAuto':if(!(S.manualSeq&&S.manualSeq.length))return toast('이미 자동 순서');change(()=>S.manualSeq=[],'자동 순서로');break;case'bFav':change(()=>S.favOnly=!S.favOnly,S.favOnly?'전체 보기':'★ 즐겨찾기만');break;
  case'bUndo':doUndo();break;case'bEdit':edit=!edit;openGrp={};render();break;case'bFetch':fetchPrices();break;
  case'bAdd':change(()=>S.jobs.push({id:'u'+Date.now(),npc:'새 NPC',npcEn:'',village:'',type:'',start:'',end:'',report:'',note:'',rewards:[]}));break;
@@ -223,7 +223,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-buff],[dat
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.addEventListener('contextmenu',e=>{const t=e.target.closest('tr.job[data-open]');if(!t||e.target.closest('input'))return;e.preventDefault();togAvoid(t.dataset.open)});
 const findR=id=>{for(const j of S.jobs)for(const r of j.rewards)if(r.id===id)return r};
-document.addEventListener('mousedown',e=>{if(!e.target.closest('.pop,#bSet,#bPrice,#bCombo,#bGrade'))['#pSet','#pPrice','#pCombo','#pGrade'].forEach(p=>$(p).classList.add('hid'))});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.pop,#bSet,#bPrice,#bCombo,#bGrade,.gChip[data-gtype]')){gradeFocus=null;['#pSet','#pPrice','#pCombo','#pGrade'].forEach(p=>$(p).classList.add('hid'))}});
 document.addEventListener('input',e=>{if(e.target.id==='pq'){pq=e.target.value;renderPrice()}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset,num=v=>v===''?null:Math.max(0,+v||0);
  if(t.id==='pq')return;
@@ -236,9 +236,9 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,num=v=>v==='
  if(r&&d.rf)return change(()=>r[d.rf]=d.rf==='item'?t.value:num(t.value));
  if(r&&d.pf)return change(()=>{if(d.pf==='price'){r.price=num(t.value);if(r.price==null)r.useApi=true}else{r.api=t.value.trim();r.apiPrice=SNAP.prices[r.api]??null}});
  const jr=t.closest('[data-jid]'),j=jr&&S.jobs.find(x=>x.id===jr.dataset.jid);if(j&&d.jf)return change(()=>j[d.jf]=t.value.trim())});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input')){e.preventDefault();doUndo()}if(e.key==='Escape')['#pSet','#pPrice','#pCombo','#pGrade'].forEach(p=>$(p).classList.add('hid'))});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.target.matches('input')){e.preventDefault();doUndo()}if(e.key==='Escape'){gradeFocus=null;['#pSet','#pPrice','#pCombo','#pGrade'].forEach(p=>$(p).classList.add('hid'))}});
 setInterval(()=>{if(document.querySelector('.pop:not(.hid)')||edit){$('#clock').textContent='에린 '+hm(erinMin());return}render()},1500);
-/*v1.6 drag reorder: 행 전체*/(()=>{let src=null;const IA='button,input,select,textarea,a,[data-fav],[data-done],[data-avoid]';
+/*v1.6 drag reorder: 행 전체*/(()=>{let src=null;const IA='button,input,select,textarea,a,[data-fav],[data-done],[data-avoid],.gChip';
  const rowOf=el=>{const r=el&&el.closest&&el.closest('tr.job[draggable]');return r&&r.querySelector('.ord')?r:null};
  const rows=()=>[...document.querySelectorAll('tr.job[draggable]')].filter(r=>r.querySelector('.ord'));const clr=()=>document.querySelectorAll('.dropT,.dropB').forEach(r=>r.classList.remove('dropT','dropB'));
  const unDrag=()=>document.querySelectorAll('tr.dragging').forEach(r=>r.classList.remove('dragging'));
@@ -268,11 +268,19 @@ const gTypes=()=>{const m=new Map();DATA.forEach(d=>{const t=d.type||d.id;if(!m.
 if(!S.typeGrade||typeof S.typeGrade!=='object'){S.typeGrade={};Object.entries(S.typeWins||{}).forEach(([t,n])=>{if(n>=100)S.typeGrade[t]=2;else if(n>=50)S.typeGrade[t]=1})}
 const GNAME=['초급','중급','고급'],GCOL=['#8a90a0','#60a5fa','#f7c948'];
 function winOnDone(){}/*자동 +1 폐지 (체크 방식)*/
+let gradeFocus=null;
+function openGrade(t){const P=$('#pGrade'),open=!P.classList.contains('hid');
+ if(open&&gradeFocus===t){P.classList.add('hid');gradeFocus=null;return}
+ gradeFocus=t;['#pSet','#pPrice','#pCombo','#pGrade'].forEach(p=>$(p).classList.toggle('hid',p!=='#pGrade'));
+ renderGrade();const row=[...P.querySelectorAll('tr[data-gtrow]')].find(r=>r.dataset.gtrow===t);if(!row)return;
+ const sc=row.closest('div[style*="overflow"]')||P;row.scrollIntoView({block:'nearest',inline:'nearest'});
+ P.querySelectorAll('tr.gFlash').forEach(r=>r.classList.remove('gFlash'));void row.offsetWidth;row.classList.add('gFlash');
+ clearTimeout(openGrade._t);openGrade._t=setTimeout(()=>row.classList.remove('gFlash'),1500)}
 function renderGrade(){const q=t=>t.replace(/"/g,'&quot;');
  const ix=t=>{const i=GRADE_ORDER.indexOf(t);return i<0?999:i};
  const cb=(t,g,k)=>{const on=g>=k,col=GCOL[k];return `<button type="button" class="gChk" data-gt="${q(t)}" data-gk="${k}" aria-pressed="${on}" title="${GNAME[k]}${k?(on?' 해제':' 체크'):''}" style="min-width:58px;padding:2px 8px;margin-right:4px;border-radius:999px;font-size:13.5px;border:1px solid ${on?col:'#444'};color:${on?col:'#666'};background:${on?'#ffffff10':'transparent'}">${on?'✓':'□'} ${GNAME[k]}</button>`};
  const rows=gTypes().sort((a,b)=>ix(a[0])-ix(b[0])||a[1].localeCompare(b[1],'ko')).map(([t,ko])=>{const g=tGrade(t);
-  return `<tr><td>${ko}</td><td style="white-space:nowrap">${cb(t,g,0)}${cb(t,g,1)}${cb(t,g,2)}</td><td class="n mu">${GPTS[g]}P</td></tr>`}).join('');
+  return `<tr data-gtrow="${q(t)}"><td>${ko}</td><td style="white-space:nowrap">${cb(t,g,0)}${cb(t,g,1)}${cb(t,g,2)}</td><td class="n mu">${GPTS[g]}P</td></tr>`}).join('');
  $('#pGrade').innerHTML=`<b>아르바이트 등급</b><div class="mu" style="font-size:13.5px;margin:4px 0 6px">업종별로 도달한 등급만 체크하세요 (횟수 기록 불필요) · 중급 체크 = 초급 포함 · 체크를 다시 누르면 한 단계 내려감 · 완성 점수 초급240·중급360·고급600이 보상 계산에 반영됨</div><div style="max-height:60vh;overflow:auto"><table><thead><tr><th>업종</th><th>등급 체크</th><th class="n">점수</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 (()=>{const P=$('#pGrade');
  P.addEventListener('click',e=>{const b=e.target.closest('[data-gk]');if(!b||!P.contains(b))return;e.preventDefault();e.stopPropagation();const t=b.dataset.gt,k=+b.dataset.gk,g=tGrade(t);const n=(g===k&&k>0)?k-1:k;change(()=>{S.typeGrade=S.typeGrade||{};if(n)S.typeGrade[t]=n;else delete S.typeGrade[t]});renderGrade()});
