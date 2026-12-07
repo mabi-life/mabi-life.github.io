@@ -5,7 +5,7 @@
   var SEGS=["#e3b34d","#5fc9b9","#e07a5f"];
   var TOP_N=10;
   var PAGE=25;
-  var SORTS=[{id:"profit",label:"차익순"},{id:"name",label:"가나다순"},{id:"new",label:"최신순"}];
+  var SORTS=[{id:"profit",label:"차익순"},{id:"vol",label:"거래량순"},{id:"name",label:"가나다순"},{id:"new",label:"최신순"}];
   var FX_GROUPS=[
     {id:"vital", label:"생명력·마나·스태미나", stats:["생명력","마나","스태미나"]},
     {id:"stat", label:"스탯", stats:["체력","솜씨","지력","의지","행운"]},
@@ -143,6 +143,12 @@
   function profitOf(r){
     if(!hasPrices) return null;
     return calcRecipe(r).profit;
+  }
+  function volOf(r){
+    var e=PR&&PR[r.name];
+    if(e && e.volume24!=null) return +e.volume24||0;
+    if(r.vol_24h!=null) return r.vol_24h||0;
+    return null;
   }
   function profitHtml(r){
     if(fxStat){
@@ -357,7 +363,7 @@
 
   function top10(){
     return (data.recipes||[]).slice().sort(function(a,b){
-      var dv=(b.vol_24h||0)-(a.vol_24h||0);
+      var dv=(volOf(b)||0)-(volOf(a)||0);
       if(dv) return dv;
       return a.name.localeCompare(b.name,"ko");
     }).slice(0, TOP_N);
@@ -372,6 +378,11 @@
   }
   function cmpSort(a,b){
     if(sortMode==="name") return cmpName(a,b);
+    if(sortMode==="vol"){
+      var dv=(volOf(b)||0)-(volOf(a)||0);
+      if(dv) return dv;
+      return cmpName(a,b);
+    }
     if(sortMode==="new"){
       var di=(b.item_id||0)-(a.item_id||0);
       if(di) return di;
@@ -381,7 +392,7 @@
     var ha=pa!=null, hb=pb!=null;
     if(ha!==hb) return ha?-1:1;
     if(ha){
-      var ta=(a.vol_24h||0)>0, tb=(b.vol_24h||0)>0;
+      var ta=(volOf(a)||0)>0, tb=(volOf(b)||0)>0;
       if(ta!==tb) return ta?-1:1;
       var d=pb-pa;
       if(d) return d;
@@ -545,7 +556,7 @@
     var facTxt=(r.facilities||[]).join(", ");
     var shown=toolTxt && facTxt ? (toolTxt+" · "+facTxt) : (toolTxt||facTxt);
     var toolVal=shown?escapeHtml(shown):"—";
-    var volVal=(r.vol_24h!=null)?(r.vol_24h+"개"):"—";
+    var v=volOf(r); var volVal=(v!=null)?(v+"개"):"—";
 
     var aria="비율 바. "+ings.map(function(ing){return ing.name+" "+fmtRatio(ing.ratio)}).join(", ");
 
