@@ -146,8 +146,9 @@
 .fs{display:inline-block;margin:0 4px 0 0;padding:0 2px;color:#5a5f6c;font-size:18px;line-height:1;cursor:pointer;vertical-align:-1px;user-select:none;-webkit-user-select:none;font-style:normal;font-weight:400}
 .fs:hover{color:#f7d98b}.fs.on{color:#f7c948}
 .fs:focus-visible{outline:2px solid #f7d98b;outline-offset:1px;border-radius:4px}
-.eT th.fvCol,.eT td.fvCol{width:30px;min-width:30px;padding:0 2px 0 4px!important;text-align:center;vertical-align:middle;box-sizing:border-box}
-.eT td.fvCol .fs{display:inline-flex;align-items:center;justify-content:center;width:26px;height:32px;margin:0;padding:0;font-size:18px;vertical-align:middle}
+.eT th.fvCol,.eT td.fvCol{width:30px;min-width:30px;padding:0 2px 0 4px!important;text-align:center;vertical-align:top;box-sizing:border-box}
+.eT td.fvCol{padding-top:1px!important}
+.eT td.fvCol .fs{display:inline-flex;align-items:center;justify-content:center;width:26px;height:32px;margin:0;padding:0;font-size:18px;vertical-align:top}
 .eT th.fvRk{white-space:nowrap}
 .eT td .aff,.eT td .kd{white-space:nowrap}
 .eT td .fvChips{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;vertical-align:top}
