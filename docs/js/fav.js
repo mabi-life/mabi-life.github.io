@@ -6,7 +6,7 @@
   'use strict';
   const KEY = 'mabiAuctionFav.v1';
   const MAX = 100;
-  const UP = 0.1;           // 시세보다 10% 이상 비싸면 ▲
+  const UP = 0.2;           // 시세보다 20% 이상 비싸면 ▲
   const HD = g.HotDeal;
   const $ = id => document.getElementById(id);
   const isHome = !!$('fvHome');
