@@ -125,7 +125,7 @@ html[data-theme=light] .hotDrop{color:#4a5060}
 .aucPanel{margin:8px 0 20px;padding:14px 16px 18px;background:rgba(20,16,42,.55);border:1px solid #3a2f66;border-radius:16px;box-shadow:0 6px 22px rgba(0,0,0,.18)}
 .aucPanel .subTab{margin:0 0 12px}
 html[data-theme=light] .aucPanel{background:#f4f5f8;border-color:#d8dbe2;box-shadow:0 4px 16px rgba(20,22,27,.06)}
-</style><script>function pg(m,a,t){if(!m||!a||!(t>=2))return'';const d=(m-a)/a,x=Math.abs(d);if(x<.1)return'';const l=x>=.3?3:x>=.2?2:1;return ` pg-${d<0?'lo':'hi'}${l}" title="시세 대비 ${d<0?'-':'+'}${Math.round(x*100)}%`}</script>
+.hcTip{position:absolute;z-index:5;display:none;pointer-events:none;background:#120e28;border:1px solid #5a4a8a;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;color:#f7d98b;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.45)}</style><script>function pg(m,a,t){if(!m||!a||!(t>=2))return'';const d=(m-a)/a,x=Math.abs(d);if(x<.1)return'';const l=x>=.3?3:x>=.2?2:1;return ` pg-${d<0?'lo':'hi'}${l}" title="시세 대비 ${d<0?'-':'+'}${Math.round(x*100)}%`}</script>
   <script type="text/javascript" src="https://openapi.nexon.com/js/analytics.js?app_id=355270" async></script>
 <link rel="stylesheet" href="/css/kit.css?v=19"><script src="/js/kit.js?v=19" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"마비노기 경매장 시세 — 유물·인챈트 스크롤·에코스톤·토템","url":"https://mabi-life.com/auction/","description":"마비노기 경매장 시세 검색·조회로 무리아스 유물·이데아, 인챈트 스크롤, 에코스톤, 토템의 옵션·각성 Lv·효과 수치별 최저가·매물·거래 시세를 한 화면에서 비교합니다.","applicationCategory":"GameApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"유물·인챈트·에코스톤·토템을 한 화면에서 같이 보나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 상단 하부탭으로 나뉩니다."}},{"@type":"Question","name":"Lv 10이 풀옵인가요?","acceptedAnswer":{"@type":"Answer","text":"반올림이라 최대치의 약 95% 이상이면 Lv 10으로 묶입니다. 진짜 풀옵인지는 매물에서 확인하세요."}},{"@type":"Question","name":"이데아와 일반 유물을 따로 보나요?","acceptedAnswer":{"@type":"Answer","text":"네. 이데아는 옵션이 없어 레벨 표에 들어가지 않고, 유물 탭 아래 「무리아스의 유물(이데아) 시세」에서 최근 체결가와 7일 흐름을 따로 봅니다."}},{"@type":"Question","name":"인챈트 거래 시세는 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"최근 체결 최대 10건의 평균입니다. 표본이 적으면 비거나 들쭉날쭉할 수 있어요."}},{"@type":"Question","name":"최저가가 초록·빨강으로 보여요.","acceptedAnswer":{"@type":"Answer","text":"최근 거래 시세 대비 최저가 차이가 10% 이상일 때 칠합니다. 초록은 시세보다 싼 매물, 빨강은 비싼 매물이고 30% 이상이면 가장 진합니다."}},{"@type":"Question","name":"인챈트가 60개만 보여요.","acceptedAnswer":{"@type":"Answer","text":"첫 화면은 「지금 핫한 인챈트」 상위 60개입니다. 검색하거나 필터·정렬을 하나라도 고르면 전체 목록이 나옵니다."}},{"@type":"Question","name":"검색이 안 나와요.","acceptedAnswer":{"@type":"Answer","text":"띄어쓰기·접두/접미를 바꿔 보거나 이름 일부만 넣어 보세요. 전용 스크롤은 「전용」으로 표시됩니다."}},{"@type":"Question","name":"토템은 어떻게 보나요?","acceptedAnswer":{"@type":"Answer","text":"상단 하부탭의 「토템」에서 이름·효과 수치별 최저가·매물·거래 시세를 봅니다. 시리즈와 효과 종류로 좁힐 수 있고, 올 스탯·주화처럼 효과가 여러 줄이면 수치를 모두 보여 줍니다. 「이상 고가」는 시세로 보지 마세요."}}]}</script></head>
 <body><div class="wrap">
@@ -291,6 +291,75 @@ if(HOV){$('list').addEventListener('mouseover',e=>{const b=e.target.closest('.lv
 $('list').onclick=e=>{const b=e.target.closest('.lv button');if(b&&!HOV)pop(b.dataset.o,+b.dataset.l)};
 $('mx').onclick=$('mod').onclick=e=>{if(e.target.id==='mod'||e.target.id==='mx')$('mod').className=''};
 document.onkeydown=e=>{if(e.key==='Escape'){$('mod').className='';$('tip').className='';tB=null}};
+// 체결가 그래프 라벨: 전체 최고·최저 + 눈에 띄는 고점·저점 최대 3개, 겹치면 낮은 순위로 뺌
+function hcDate(t,withTime){const d=new Date(t+9*3600e3);let s=(d.getUTCMonth()+1)+'.'+d.getUTCDate();if(withTime)s+=' '+String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');return s}
+let HCX=null;
+function hcW(s,fs){try{const c=HCX||(HCX=document.createElement('canvas').getContext('2d'));const ff=getComputedStyle(document.body).fontFamily||'sans-serif';c.font='700 '+fs+'px '+ff;const m=c.measureText(s);let w=m.width-(s.length-1)*0.01*fs;if(m.actualBoundingBoxLeft>0)w+=m.actualBoundingBoxLeft;return w}catch(e){let w=0;for(const ch of s)w+=/[0-9]/.test(ch)?.58*fs:/[.:]/.test(ch)?.32*fs:ch===' '?.3*fs:fs;return w}}
+function hcExtrema(ps){const n=ps.length,out=[];if(n<3)return out;
+ const rs=[],re=[];for(let i=0;i<n;i++){if(i===0||ps[i]!==ps[i-1]){rs.push(i);re.push(i)}else re[re.length-1]=i}
+ const m=rs.length,v=rs.map(i=>ps[i]);
+ for(let k=1;k<m-1;k++){const pk=v[k]>v[k-1]&&v[k]>v[k+1],tr=v[k]<v[k-1]&&v[k]<v[k+1];if(!pk&&!tr)continue;
+  let L=v[k],R=v[k],j,lE,rE;
+  if(pk){for(j=k-1;j>=0&&v[j]<v[k];j--)L=Math.min(L,v[j]);lE=j<0;for(j=k+1;j<m&&v[j]<v[k];j++)R=Math.min(R,v[j]);rE=j>=m;
+   const dl=lE?1/0:v[k]-L,dr=rE?1/0:v[k]-R;out.push({i:Math.round((rs[k]+re[k])/2),kind:'peak',prom:Math.min(dl,dr)})}
+  else{for(j=k-1;j>=0&&v[j]>v[k];j--)L=Math.max(L,v[j]);lE=j<0;for(j=k+1;j<m&&v[j]>v[k];j++)R=Math.max(R,v[j]);rE=j>=m;
+   const dl=lE?1/0:L-v[k],dr=rE?1/0:R-v[k];out.push({i:Math.round((rs[k]+re[k])/2),kind:'trough',prom:Math.min(dl,dr)})}}
+ return out}
+function hcLabels(pts,ps,ts,W,H,P,R){
+ const n=ps.length,fs=10;if(!n)return '';
+ let iMax=0,iMin=0;for(let i=1;i<n;i++){if(ps[i]>ps[iMax])iMax=i;if(ps[i]<ps[iMin])iMin=i}
+ const range=ps[iMax]-ps[iMin],cands=[{i:iMax,kind:'max'}];
+ if(ps[iMin]!==ps[iMax])cands.push({i:iMin,kind:'min'});
+ const exAll=hcExtrema(ps).filter(e=>e.i!==iMax&&e.i!==iMin).sort((a,b)=>b.prom-a.prom),ex=[];
+ for(const e of exAll){if(ex.length>=3)break;if(e.prom<range*.08)break;if(ex.length&&e.prom<ex[0].prom*.3)break;ex.push(e)}
+ ex.forEach(e=>cands.push(e));
+ const withTime=Math.max(...ts)-Math.min(...ts)<=36*3600e3;
+ const left=1,right=W-1,botY=H-21,placed=[],out=[];
+ const ylR=2+Math.max(hcW(man(Math.max(...ps)),10),hcW(man(Math.min(...ps)),10));
+ const ax=[{x0:0,y0:0,x1:ylR+2,y1:H},{x0:0,y0:H-15,x1:P+hcW(hcDate(Math.min(...ts),1),10)+6,y1:H},{x0:W-R-hcW(hcDate(Math.max(...ts),1),10)-6,y0:H-15,x1:W,y1:H}];
+ for(const c of cands){
+  const q=pts[c.i],s=hcDate(ts[c.i],withTime)+' '+man(ps[c.i]),w=hcW(s,fs),peak=c.kind==='max'||c.kind==='peak';
+  const opts=peak?['above','below','right','left']:['below','above','right','left'];
+  for(const o of opts){
+   let x0,x1,y0,y1,tx,ty,an='middle';
+   if(o==='above'||o==='below'){
+    tx=q[0];
+    const xL=Math.max(left,ylR+3);
+    if(tx-w/2<xL){an='start';tx=Math.max(xL,q[0]+6)}else if(tx+w/2>right){an='end';tx=Math.min(right,q[0]-6)}
+    x0=an==='middle'?tx-w/2:an==='start'?tx:tx-w;x1=x0+w;
+    ty=o==='above'?q[1]-7:q[1]+15;
+   }else{
+    ty=q[1]+3.5;
+    if(o==='right'){an='start';tx=q[0]+7;x0=tx;x1=tx+w}else{an='end';tx=q[0]-7;x1=tx;x0=tx-w}
+   }
+   y0=ty-fs+1;y1=ty+2;
+   if(x0<left-.5||x1>right+.5||y0<0||y1>botY)continue;
+   const ov=(p,gx,gy)=>x0<p.x1+gx&&x1>p.x0-gx&&y0<p.y1+gy&&y1>p.y0-gy;
+   if(placed.some(p=>ov(p,7,3))||ax.some(p=>ov(p,2,0)))continue;
+   placed.push({x0,y0,x1,y1});
+   out.push(`<text class="hcl" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#f7d98b" font-size="${fs}" font-weight="700" text-anchor="${an}" stroke="#141029" stroke-width="3" paint-order="stroke">${s}</text>`);
+   break}}
+ return out.join('')}
+// 점 위에 마우스를 올리거나 누르면 그 체결의 날짜·가격을 보여 줌
+let HCT=null,HCSV=null;
+function hcTipEl(sv){const host=sv.closest('#tip')||sv.closest('.box')||sv.parentElement;let t=host.querySelector(':scope > .hcTip');
+ if(!t){t=document.createElement('div');t.className='hcTip';host.appendChild(t);if(getComputedStyle(host).position==='static')host.style.position='relative'}return t}
+function hcTipHide(){if(HCT){HCT.style.display='none';HCT=null}if(HCSV){const m=HCSV.querySelector('.hcMk');if(m)m.style.display='none';HCSV=null}}
+function hcTipAt(sv,cx,cy,isTap){
+ const cs=[...sv.querySelectorAll('circle[data-hc]')];if(!cs.length)return hcTipHide();
+ const r=sv.getBoundingClientRect(),vb=sv.viewBox.baseVal,k=vb.width/(r.width||1);
+ let best=null,bd=1/0;for(const c of cs){const x=r.left+(+c.getAttribute('cx')-vb.x)/k,y=r.top+(+c.getAttribute('cy')-vb.y)/k;const dd=isTap?Math.abs(x-cx):Math.hypot(x-cx,y-cy);if(dd<bd){bd=dd;best={c,x,y}}}
+ if(!best||bd>(isTap?40:18))return hcTipHide();
+ const t=hcTipEl(sv),hr=t.parentElement.getBoundingClientRect();
+ t.textContent=best.c.dataset.hc;t.style.display='block';
+ const tw=t.offsetWidth,th=t.offsetHeight;let lx=best.x-hr.left-tw/2,ly=best.y-hr.top-th-10;
+ lx=Math.max(2,Math.min(lx,hr.width-tw-2));if(ly<2)ly=best.y-hr.top+10;
+ t.style.left=lx+'px';t.style.top=ly+'px';HCT=t;
+ let m=sv.querySelector('.hcMk');if(!m){m=document.createElementNS('http://www.w3.org/2000/svg','circle');m.setAttribute('class','hcMk');m.setAttribute('r','5.5');m.setAttribute('fill','none');m.setAttribute('stroke','#fff3c4');m.setAttribute('stroke-width','1.5');m.style.pointerEvents='none';sv.appendChild(m)}
+ m.setAttribute('cx',best.c.getAttribute('cx'));m.setAttribute('cy',best.c.getAttribute('cy'));m.style.display='';HCSV=sv}
+document.addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;const sv=e.target.closest&&e.target.closest('svg.hcSvg');if(sv)hcTipAt(sv,e.clientX,e.clientY,0);else if(HCSV&&!(e.target.closest&&e.target.closest('.hcTip')))hcTipHide()},{passive:true});
+document.addEventListener('pointerdown',e=>{const sv=e.target.closest&&e.target.closest('svg.hcSvg');if(sv)hcTipAt(sv,e.clientX,e.clientY,e.pointerType!=='mouse');else hcTipHide()},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hcTipHide()});
 let CW=0,LP=null;
 let TOPL=null;// [[가격, 부가설명]] 현재 매물 최저가 상위 3
 function TH(){if(!TOPL)return '';if(!TOPL.length)return '<p class="tp3h">🏷️ 현재 경매장 매물 없음</p>';const md=['🥇','🥈','🥉'];return '<p class="tp3h">🏷️ 지금 경매장 최저가 매물 TOP '+TOPL.length+'</p><div class="tp3">'+TOPL.map((x,i)=>`<div><i>${md[i]} ${i+1}위</i><b>${man(x[0])}</b><small>${x[1]||x[0].toLocaleString()+' G'}</small></div>`).join('')+'</div>'}
@@ -302,9 +371,9 @@ function popH(tt,h,tp){if(!tp)LP=[tt,h];const M=tp?{set innerHTML(v){$('tip').in
  const CU=!tp&&CW>0,WD=CU||h.length>=50,W=CU?Math.max(286,CW-34):WD?Math.min(1600,Math.max(480,h.length*8)):480,H=200,P=36,ts=h.map(x=>Date.parse(x[0]+'Z')),ps=h.map(x=>x[1]),t0=Math.min(...ts),t1=Math.max(...ts),lo=Math.min(...ps)*.9,hi=Math.max(...ps)*1.1||1,
   X=t=>t1>t0?P+(t-t0)/(t1-t0)*(W-P-10):W/2,Y=p=>H-20-(p-lo)/(hi-lo)*(H-34),pts=h.map((x,i)=>[X(ts[i]),Y(ps[i])]),
   ln=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+','+q[1].toFixed(1)).join(''),f=d=>new Date(d).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),last=h[h.length-1];
- M.innerHTML=TH()+`<p>최근 ${h.length}건 체결 · 최근가 <b>${man(last[1])}</b> · 최저 ${man(Math.min(...ps))} · 최고 ${man(Math.max(...ps))}</p><svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d98b" stop-opacity=".35"/><stop offset="1" stop-color="#f7d98b" stop-opacity="0"/></linearGradient></defs>
+ M.innerHTML=TH()+`<p>최근 ${h.length}건 체결 · 최근가 <b>${man(last[1])}</b> · 최저 ${man(Math.min(...ps))} · 최고 ${man(Math.max(...ps))}</p><svg class="hcSvg" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d98b" stop-opacity=".35"/><stop offset="1" stop-color="#f7d98b" stop-opacity="0"/></linearGradient></defs>
  <line x1="${P}" y1="${H-20}" x2="${W-10}" y2="${H-20}" stroke="#3a2f66"/><text x="2" y="${Y(hi/1.1)+4}" fill="#8a85b0" font-size="10">${man(Math.round(hi/1.1))}</text><text x="2" y="${Y(lo/.9)+4}" fill="#8a85b0" font-size="10">${man(Math.round(lo/.9))}</text>
- ${pts.length>1?`<path d="${ln}L${pts.at(-1)[0]},${H-20}L${pts[0][0]},${H-20}Z" fill="url(#g)"/><path d="${ln}" fill="none" stroke="#f7d98b" stroke-width="2"/>`:''}${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#f7d98b"><title>${f(ts[i])} · ${ps[i].toLocaleString()} G</title></circle>`).join('')}${pts.map((q,i)=>{const n=pts.length,e=i==0||i==n-1,ex=i>0&&i<n-1&&((ps[i]>ps[i-1]&&ps[i]>=ps[i+1])||(ps[i]<ps[i-1]&&ps[i]<=ps[i+1])||(ps[i]>=ps[i-1]&&ps[i]>ps[i+1])||(ps[i]<=ps[i-1]&&ps[i]<ps[i+1]));if(!(n<12||e||ex))return'';const up=i==0||i==n-1?q[1]>40:!(i>0&&ps[i]<ps[i-1]),y=up?q[1]-7:q[1]+15,a=q[0]<P+20?'start':q[0]>W-30?'end':'middle';return`<text x="${q[0].toFixed(1)}" y="${y.toFixed(1)}" fill="#f7d98b" font-size="10" font-weight="700" text-anchor="${a}" stroke="#141029" stroke-width="3" paint-order="stroke">${man(ps[i])}</text>`}).join('')}
+ ${pts.length>1?`<path d="${ln}L${pts.at(-1)[0]},${H-20}L${pts[0][0]},${H-20}Z" fill="url(#g)"/><path d="${ln}" fill="none" stroke="#f7d98b" stroke-width="2"/>`:''}${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3" fill="#f7d98b" data-hc="${hcDate(ts[i],1)} ${man(ps[i])}"></circle>`).join('')}${hcLabels(pts,ps,ts,W,H,P,10)}
  <text x="${P}" y="${H-4}" fill="#8a85b0" font-size="10">${f(t0)}</text><text x="${W-10}" y="${H-4}" fill="#8a85b0" font-size="10" text-anchor="end">${f(t1)}</text></svg><p>경매장 체결가 기준 (최근 30일, 10분마다 갱신)</p>`;{const bx=tp?$('tip'):document.querySelector('#mod .box'),v=CU?CW+'px':WD?`min(${W+34}px,calc(100vw - 24px))`:'';bx.style.maxWidth=v;if(tp)bx.style.width=WD?v:''}}
  if(!tp)$('mod').className='on'}
 document.querySelectorAll('#mod .rz').forEach(g=>{const sg=g.classList.contains('rzL')?-1:1;
