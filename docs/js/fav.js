@@ -150,6 +150,8 @@
 .eT td.fvCol .fs{display:inline-flex;align-items:center;justify-content:center;width:26px;height:32px;margin:0;padding:0;font-size:18px;vertical-align:middle}
 .eT th.fvRk{white-space:nowrap}
 .eT td .aff,.eT td .kd{white-space:nowrap}
+.eT td .fvChips{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;vertical-align:top}
+.eT td .fvChips>.aff,.eT td .fvChips>.kd{margin:0;min-width:38px;text-align:center;box-sizing:border-box}
 @media(max-width:600px){.eT th.fvCol,.eT td.fvCol{width:26px;min-width:26px;padding:0 0 0 2px!important}.eT td.fvCol .fs{width:24px;font-size:17px}}
 .lv button{position:relative}.lv button .fs{position:absolute;top:0;right:0;margin:0;padding:3px 4px;font-size:14px;line-height:1;opacity:.55}
 .lv button:hover .fs,.lv button .fs.on{opacity:1}
@@ -361,6 +363,16 @@ html[data-theme=light] .fvCard.dn,html[data-theme=light] .fvCard.up{border-left-
       });
     });
     putStars('#eList', c.E, r => ['e|' + eK(r), 'enchant', eLabel(r), '인챈트']);
+    /* 인챈트 구분 칸: 접두/접미와 전용 칩을 한 묶음으로 감싸 세로로 왼쪽 끝을 맞춰 쌓아요(.kd의 왼쪽 여백 제거). */
+    document.querySelectorAll('#eList tr.r > td:not(.fvCol):not([data-fvc])').forEach(td => {
+      const chips = [...td.children].filter(x => x.classList.contains('aff') || x.classList.contains('kd'));
+      if (!chips.length || chips.length !== td.children.length) return;
+      td.dataset.fvc = '1';
+      const w = document.createElement('span');
+      w.className = 'fvChips';
+      chips.forEach(x => w.appendChild(x));
+      td.appendChild(w);
+    });
     putStars('#cList', c.C, r => ['c|' + cK(r), 'echo', cLabel(r), '에코스톤']);
     putStars('#tList', c.T, r => ['t|' + tK(r), 'totem', tLabel(r), '토템']);
     /* 이데아: 별을 제목 앞(요약 줄 맨 앞)에 둬요. 접기/펼치기 버튼 자리를 건드리지 않아요. */
