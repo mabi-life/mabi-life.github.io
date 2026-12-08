@@ -1,6 +1,6 @@
 /* 홈: 전체 저장 내역 내보내기/가져오기 (클라이언트 전용, 서버 전송 없음) */
 (function(){
-var KEYS=['albaHelper.v2','albaHelper.v1','mabiBarter.v1','mabiBarter.ui','mabiBarter.tq2','mabiBarter.invIconLearn.v1','mabiPassTracker.v1','mabiPassTracker.wealth.v1','mabiPassTracker.wealth.bak.v1','mabiPassTracker.wealth.fold','mabiPassTracker.wealth.mainImportAsked','halo4.cfg','mabi.bunbae.v1','mabi.bunbae.names','mabiCraft.v0','mabiCoin.v1','relicArc','hornSrv','hornCat'];
+var KEYS=['albaHelper.v2','albaHelper.v1','mabiBarter.v1','mabiBarter.ui','mabiBarter.tq2','mabiBarter.invIconLearn.v1','mabiPassTracker.v1','mabiPassTracker.wealth.v1','mabiPassTracker.wealth.bak.v1','mabiPassTracker.wealth.fold','mabiPassTracker.wealth.mainImportAsked','halo4.cfg','mabi.bunbae.v1','mabi.bunbae.names','mabiCraft.v0','mabiCoin.v1','relicArc','hornSrv','hornCat','mabiAuctionFav.v1'];
 function _sf(v){if(typeof v==='string'){if(/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]*$/.test(v))return v;return v.replace(/[<>"'`]/g,function(c){return{'<':'\uff1c','>':'\uff1e','"':'\uff02',"'":'\uff07','`':'\uff40'}[c]})}if(Array.isArray(v))return v.map(_sf);if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(k){o[_sf(k)]=_sf(v[k])});return o}return v}
 var DB='mabi-bunbae',ST='img';
 var $=function(id){return document.getElementById(id)};

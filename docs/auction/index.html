@@ -755,6 +755,7 @@ function hotRefresh(){
  const box=$('hotDeal'),grid=$('hotGrid'),empty=$('hotEmpty'),more=$('hotMore');
  if(!box)return;
  hotAll=hotCollect();
+ window.AuctionFav&&AuctionFav.page();// 즐겨찾기 칸도 같은 데이터로 갱신 (js/fav.js)
  const show=hotOpen?hotAll:hotAll.slice(0,HOT_SHOW);
  grid.innerHTML=show.map((it,i)=>`<button type="button" class="hotCard" data-h="${hotAll.indexOf(it)}">`
   +`<span class="hotKind">${hotEsc(it.kind)}</span>`
@@ -775,4 +776,5 @@ function hotPrefetch(){fLoad();eLoad();cLoad();tLoad()}
 hotPrefetch();
 tab();
 </script>
+<script src="/js/hotdeal.js?v=4"></script><script src="/js/fav.js?v=1"></script>
 </body></html>

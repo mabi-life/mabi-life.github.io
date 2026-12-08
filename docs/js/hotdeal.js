@@ -185,10 +185,13 @@
       else { badge.hidden = false; badge.textContent = '핫딜 ' + n; }
     }
   }
-  function bootHome() {
-    if (!document.getElementById('hotAlert') && !document.getElementById('hotBadge')) return;
+  /* 홈에서 쓰는 시세 파일 묶음. 핫딜 알림과 즐겨찾기 박스(fav.js)가 한 번만 받아 같이 씁니다.
+     연성 보정(applyCFix)은 파일을 직접 고치니 한 번만 돌리고, 그 결과를 같이 돌려줍니다. */
+  let homeP = null;
+  function loadHome() {
+    if (homeP) return homeP;
     const q = WT();
-    Promise.all([
+    homeP = Promise.all([
       getJ(WD + 'auction/data.json' + q).catch(() => null),
       getJ(WD + 'auction/history.json' + q).catch(() => ({ t: {} })),
       getJ(WD + 'auction/idea_data.json' + q).catch(() => null),
@@ -201,17 +204,21 @@
       const EH = (eHist && eHist.t) || {};
       const CH = (cHist && cHist.t) || {};
       const C = applyCFix((cData && cData.rows) || [], CH);
-      const list = collect({
+      return {
         D: D, Hs: (hist && hist.t) || {}, Idea: Idea,
         E: (eData && eData.rows) || [], EH: EH, Eup: (eData && eData.updated) || '',
         C: C, CH: CH, Cup: (cData && cData.updated) || '',
         Floor: Floor && Array.isArray(Floor.snaps) ? Floor : { snaps: [] }
-      });
-      showBanner(list);
-    }).catch(() => showBanner([]));
+      };
+    });
+    return homeP;
+  }
+  function bootHome() {
+    if (!document.getElementById('hotAlert') && !document.getElementById('hotBadge')) return;
+    loadHome().then(ctx => showBanner(collect(ctx))).catch(() => showBanner([]));
   }
 
-  global.HotDeal = { HOT, collect, med, qualify, dropLine, bannerText, showBanner, bootHome, eK, cK, CFIX, applyCFix, echoKeys, getJ, WD, WT };
+  global.HotDeal = { HOT, collect, med, pts, dropCount, loadHome, qualify, dropLine, bannerText, showBanner, bootHome, eK, cK, CFIX, applyCFix, echoKeys, getJ, WD, WT };
   if (document.getElementById('hotAlert') || document.getElementById('hotBadge')) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootHome);
     else bootHome();
