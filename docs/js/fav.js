@@ -146,10 +146,15 @@
 .fs{display:inline-block;margin:0 4px 0 0;padding:0 2px;color:#5a5f6c;font-size:18px;line-height:1;cursor:pointer;vertical-align:-1px;user-select:none;-webkit-user-select:none;font-style:normal;font-weight:400}
 .fs:hover{color:#f7d98b}.fs.on{color:#f7c948}
 .fs:focus-visible{outline:2px solid #f7d98b;outline-offset:1px;border-radius:4px}
-.lv button{position:relative}.lv button .fs{position:absolute;top:1px;right:1px;margin:0;padding:3px 4px;font-size:15px;opacity:.5}
+.eT th.fvCol,.eT td.fvCol{width:30px;min-width:30px;padding:0 2px 0 4px!important;text-align:center;vertical-align:middle;box-sizing:border-box}
+.eT td.fvCol .fs{display:inline-flex;align-items:center;justify-content:center;width:26px;height:32px;margin:0;padding:0;font-size:18px;vertical-align:middle}
+.eT th.fvRk{white-space:nowrap}
+.eT td .aff,.eT td .kd{white-space:nowrap}
+@media(max-width:600px){.eT th.fvCol,.eT td.fvCol{width:26px;min-width:26px;padding:0 0 0 2px!important}.eT td.fvCol .fs{width:24px;font-size:17px}}
+.lv button{position:relative}.lv button .fs{position:absolute;top:0;right:0;margin:0;padding:3px 4px;font-size:14px;line-height:1;opacity:.55}
 .lv button:hover .fs,.lv button .fs.on{opacity:1}
-@media(hover:none){.lv button .fs{opacity:.75}}
-.murHead h3 .fs{margin-left:6px;vertical-align:0}
+@media(hover:none){.lv button .fs{opacity:.7}}
+.murHead .fs{flex:0 0 auto;margin:0 2px 0 0;padding:2px 3px;font-size:19px;vertical-align:middle}
 .fvSec{margin:4px 0 16px;padding:12px 16px 12px;background:#1a1530;border:1px solid #3a2f66;border-radius:14px}
 .fvSec .fvHd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0 0 8px}
 .fvSec h2{margin:0;font-size:16px;font-weight:800;color:#f7d98b}
@@ -304,26 +309,63 @@ html[data-theme=light] .fvCard.dn,html[data-theme=light] .fvCard.up{border-left-
     s.dataset.f = id; s.dataset.t = tab; s.dataset.n = label; s.dataset.k = kind;
     return s;
   }
+  /* 표(인챈트·에코스톤·토템)는 별 전용 칸을 맨 앞에 둬요. 구분 뱃지·이름 칸은 즐겨찾기 전과 같은 모습이에요.
+     토템의 「주화」 보기는 즐겨찾기가 없으니 칸을 빼요(머리글이 다시 그려지면 observer가 맞춰요). */
+  function coinView(tbody) { return tbody.id === 'tList' && typeof TView !== 'undefined' && TView === 'coin'; }
+  function fixTable(tbody) {
+    const table = tbody.closest('table');
+    if (!table || !table.tHead || !table.tHead.rows.length) return;
+    const hr = table.tHead.rows[0], has = !!(hr.firstElementChild && hr.firstElementChild.classList.contains('fvCol'));
+    const want = !coinView(tbody);
+    if (want && !has) {
+      const th = document.createElement('th');
+      th.className = 'fvCol';
+      th.setAttribute('aria-label', '즐겨찾기');
+      hr.insertBefore(th, hr.firstChild);
+    } else if (!want && has) hr.firstElementChild.remove();
+    if (tbody.id === 'eList') [...hr.cells].forEach(th => { if (th.textContent.trim() === '랭크') th.classList.add('fvRk'); });
+    [...tbody.rows].forEach(tr => {
+      const first = tr.firstElementChild;
+      if (!first) return;
+      const firstIs = first.classList.contains('fvCol');
+      if (tr.classList.contains('r')) {
+        if (want && !firstIs) {
+          const td = document.createElement('td');
+          td.className = 'fvCol';
+          tr.insertBefore(td, first);
+        } else if (!want && firstIs) first.remove();
+      } else if (first.hasAttribute('colspan')) {
+        /* 「검색 결과가 없습니다」 같은 안내 줄 */
+        const base = +first.dataset.fvBase || (first.dataset.fvBase = first.colSpan);
+        first.colSpan = base + (want ? 1 : 0);
+      }
+    });
+  }
   function inject() {
     const c = pageCtx();
-    const lbl = {};
     document.querySelectorAll('#list .lv button:not([data-fv])').forEach(b => {
       b.dataset.fv = '1';
       const id = 'r|' + b.dataset.o + '|' + b.dataset.l;
       b.appendChild(starEl(id, 'relic', b.dataset.o + ' Lv' + b.dataset.l, '유물'));
     });
-    const rowStars = (sel, arr, mk) => document.querySelectorAll(sel + ' tr.r:not([data-fv])').forEach(tr => {
-      tr.dataset.fv = '1';
-      const r = arr[+tr.dataset.i], td = tr.firstElementChild;
-      if (!r || !td) return;
-      const m = mk(r);
-      td.insertBefore(starEl(m[0], m[1], m[2], m[3]), td.firstChild);
+    const putStars = (sel, arr, mk) => document.querySelectorAll(sel).forEach(tb => {
+      fixTable(tb);
+      tb.querySelectorAll('tr.r:not([data-fv])').forEach(tr => {
+        tr.dataset.fv = '1';
+        const r = arr[+tr.dataset.i];
+        if (!r) return;
+        const m = mk(r);
+        let cell = tr.firstElementChild;
+        if (!cell.classList.contains('fvCol')) { cell = document.createElement('td'); cell.className = 'fvCol'; tr.insertBefore(cell, tr.firstElementChild); }
+        cell.appendChild(starEl(m[0], m[1], m[2], m[3]));
+      });
     });
-    rowStars('#eList', c.E, r => ['e|' + eK(r), 'enchant', eLabel(r), '인챈트']);
-    rowStars('#cList', c.C, r => ['c|' + cK(r), 'echo', cLabel(r), '에코스톤']);
-    rowStars('#tList', c.T, r => ['t|' + tK(r), 'totem', tLabel(r), '토템']);
-    const h3 = document.querySelector('#murSec .murHead h3');
-    if (h3 && !h3.querySelector('.fs')) h3.appendChild(starEl('idea', 'idea', '무리아스의 유물(이데아)', '유물'));
+    putStars('#eList', c.E, r => ['e|' + eK(r), 'enchant', eLabel(r), '인챈트']);
+    putStars('#cList', c.C, r => ['c|' + cK(r), 'echo', cLabel(r), '에코스톤']);
+    putStars('#tList', c.T, r => ['t|' + tK(r), 'totem', tLabel(r), '토템']);
+    /* 이데아: 별을 제목 앞(요약 줄 맨 앞)에 둬요. 접기/펼치기 버튼 자리를 건드리지 않아요. */
+    const sm = document.querySelector('#murSec .murHead');
+    if (sm && !sm.querySelector('.fs')) sm.insertBefore(starEl('idea', 'idea', '무리아스의 유물(이데아)', '유물'), sm.firstChild);
   }
   function refreshStars() {
     document.querySelectorAll('.fs').forEach(s => {
@@ -338,7 +380,7 @@ html[data-theme=light] .fvCard.dn,html[data-theme=light] .fvCard.up{border-left-
     let q = 0;
     const run = () => { q = 0; inject(); };
     const mo = new MutationObserver(() => { if (!q) q = requestAnimationFrame(run); });
-    ['list', 'eList', 'cList', 'tList'].forEach(id => { const n = $(id); if (n) mo.observe(n, { childList: true, subtree: true }); });
+    ['list', 'eList', 'cList', 'tList', 'tHead'].forEach(id => { const n = $(id); if (n) mo.observe(n, { childList: true, subtree: true }); });
     inject();
   }
   /* 홈에서 눌러 들어오면(#f=…) 시세 파일이 다 올라온 뒤 그 품목으로 이동 */
