@@ -63,3 +63,45 @@ body.kit-narrow nav.siteNav a.navDiscord{margin-left:auto!important}
 /* 사용법 안내 끝 블로그 사용기 링크 (주소가 있을 때만 표시) */
 .toolAbout .toolBlogLink{margin:16px 0 0;padding-top:12px;border-top:1px dashed #3a3424}
 .toolAbout .toolBlogLink[hidden]{display:none!important}
+
+/* mobile v1 — 좁은 화면 정리 (PC 레이아웃은 그대로) */
+nav.siteNav .navTabs{display:contents}
+@media (max-width:768px){
+  body{min-width:0!important}
+  .kitBar{padding-left:10px!important;padding-right:10px!important}
+  /* 상단 바 2단: 1줄 로고+테마 버튼, 2줄 탭 가로 스크롤 */
+  nav.siteNav:not(.navSplit){flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;justify-content:flex-start!important}
+  nav.siteNav.navSplit{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo theme" "tabs tabs";align-items:center;column-gap:8px;row-gap:6px;overflow:visible!important}
+  nav.siteNav.navSplit:before{grid-area:logo;margin-right:0;align-self:center}
+  nav.siteNav.navSplit>button.navTheme{grid-area:theme;margin-left:0!important;justify-self:end}
+  nav.siteNav .navTabs{grid-area:tabs;display:flex;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 12px}
+  nav.siteNav .navTabs::-webkit-scrollbar,nav.siteNav:not(.navSplit)::-webkit-scrollbar{display:none}
+  nav.siteNav .navTabs>*{flex:0 0 auto!important}
+  nav.siteNav>*{flex:0 0 auto!important}
+  nav.siteNav:before{flex:0 0 auto}
+  nav.siteNav a,nav.siteNav span,nav.siteNav button{padding-top:7px!important;padding-bottom:7px!important}
+  nav.siteNav a.navDiscord{margin-left:4px!important}
+  img,video,iframe{max-width:100%}
+  /* 물교: 넓은 플래너는 본문 안에서만 가로 스크롤 */
+  body:has(#dash)>.wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  body:has(#dash)>.wrap>*{min-width:1060px}
+  body:has(#dash)>.wrap>details,body:has(#dash)>.wrap>p.guideLink,body:has(#dash)>.wrap>footer{min-width:0}
+}
+@media (max-width:600px){
+  /* 메인 */
+  body:has(.homeTools) .wrap{padding:14px 14px!important}
+  body:has(.homeTools) .grid{grid-template-columns:minmax(0,1fr)!important}
+  /* 분배: 수수료 결과 3칸이 화면 밖으로 나가지 않게 */
+  .cols{grid-template-columns:minmax(0,1fr)!important}
+  .cols>*{min-width:0!important}
+  #feeRes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+  #feeRes>div{min-width:0;padding:10px 8px}
+  #feeRes b{font-size:17px}
+}
+@media (max-width:900px){
+  /* 알바: 표는 영역 안에서 가로 스크롤 */
+  .albaGrid>.mainBody{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  .mainBody>table{min-width:720px}
+  .mainBody td.tm{white-space:normal!important}
+  .mainBody .miniBar{max-width:150px}
+}

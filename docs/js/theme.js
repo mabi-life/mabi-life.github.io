@@ -213,7 +213,13 @@ function setTheme(t,save){LIGHT=t==="light";
 window.mabiTheme={get:function(){return LIGHT?"light":"dark"},set:function(t){setTheme(t,true);var b=D.querySelector("button.navTheme");if(b)paintBtn(b)},map:function(v,kind){return LIGHT?mapValue(v,kind||"bg"):v}};
 /* ---------- boot ---------- */
 LIGHT=stored()==="light";
-function ready(){holdMo(function(){convertSheets();if(LIGHT){setGen(true);procTree(D.body)}mountBtn();R.classList.remove("theme-pending");R.style.removeProperty("background")})}
+/* 모바일: 탭 목록을 한 줄 스크롤 영역(.navTabs)으로 묶음 — PC에서는 display:contents라 배치 그대로 */
+function splitNav(){var nav=D.querySelector("nav.siteNav");if(!nav||nav.querySelector(":scope > .navTabs"))return;
+ var tabs=D.createElement("div");tabs.className="navTabs";var kids=[].slice.call(nav.children).filter(function(e){return !e.classList.contains("navTheme")});
+ if(!kids.length)return;nav.insertBefore(tabs,kids[0]);kids.forEach(function(e){tabs.appendChild(e)});nav.classList.add("navSplit");
+ new MutationObserver(function(){[].slice.call(nav.children).forEach(function(e){if(e!==tabs&&!e.classList.contains("navTheme"))tabs.appendChild(e)})}).observe(nav,{childList:true});
+ var on=tabs.querySelector(".on");if(on&&matchMedia("(max-width:768px)").matches){var r=on.getBoundingClientRect(),t=tabs.getBoundingClientRect();if(r.right>t.right)tabs.scrollLeft+=r.right-t.right+12}}
+function ready(){holdMo(function(){convertSheets();if(LIGHT){setGen(true);procTree(D.body)}mountBtn();splitNav();R.classList.remove("theme-pending");R.style.removeProperty("background")})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",ready);else ready();
 window.addEventListener("load",function(){convertSheets();if(LIGHT)setGen(true)});
 setTimeout(function(){R.classList.remove("theme-pending")},2500);
