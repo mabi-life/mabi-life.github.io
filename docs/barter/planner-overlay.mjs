@@ -1,6 +1,6 @@
 /* 물교 플래너 확장 — 기존 app.js는 그대로 두고 그 위에
    운송수단 선택·그랜마/덮개·추천 방식·회차 버튼·회차별 편집(드래그 포함)을 얹는다. */
-import { CARRIERS as PC, capacity, recommendTrips, tripTotals, weeklyWarnings, applyTripEdit, unassigned, moveItem, setTripQty, parkedMap, parkItem, parkLeft, unparkItem, placeLeft } from './core/planner.mjs?v=5';
+import { CARRIERS as PC, capacity, recommendTrips, tripTotals, weeklyWarnings, applyTripEdit, unassigned, moveItem, setTripQty, parkedMap, parkItem, parkLeft, unparkItem, placeLeft } from './core/planner.mjs?v=6';
 
 const ALLR = { id: 'all', name: '페라 → 칼리다 → 카루숲 → 오아시스 → 셀라·콘누스 항구', posts: ['페라', '칼리다', '카루숲', '오아시스'] };
 const ROUTE_IDS = ['pk', 'ko'];
@@ -36,6 +36,8 @@ function ensurePlan(r) {
     const parked = P && P.parked ? P.parked : [];
     p.plans[r.id] = { fp: f, note: rec.note, parked, rec: rec.trips.map(t => ({ items: copyItems(t.items) })), trips: rec.trips.map(t => ({ items: copyItems(t.items), customized: false })) };
     if (P) saveSoon();
+  } else if (P && P.note && P.note !== freshRec(r).note) {
+    P.note = freshRec(r).note;
   }
   return p.plans[r.id];
 }
@@ -71,7 +73,7 @@ function cfgHtml() {
     ${car.id === 'custom' ? `<label class="pvSub">슬롯 <input class="n" data-pv="cs" value="${p.customSlots}" inputmode="numeric"></label><label class="pvSub">무게 <input class="n" data-pv="cw" value="${p.customWeight}" inputmode="numeric"></label>` : ''}
     <label class="pvTg"><input type="checkbox" data-pv="gm" ${p.gm ? 'checked' : ''}> 그랜마 상인 <small>+1칸 · +100</small></label>
     <label class="pvTg"><input type="checkbox" data-pv="cover" ${p.cover ? 'checked' : ''}> 교역 확장 덮개 <small>+1칸 · +100</small></label>
-    <span class="pvCap" title="${esc((car.note ? '출처: ' + car.note + ' · ' : '') + '기본 ' + c.base.slots + '칸·' + c.base.weight + bon)}">적재 한도 <b>${c.slots}칸 · ${fmt(c.weight)}</b> <small>(기본 ${c.base.slots}칸·${fmt(c.base.weight)}${c.bonuses.length ? ' +' + (c.slots - c.base.slots) + '칸·+' + (c.weight - c.base.weight) : ''})</small></span>
+    <span class="pvCap" title="${esc((car.note && car.id === 'janmang_alpaca' ? car.note + ' · ' : '') + '기본 ' + c.base.slots + '칸·' + c.base.weight + bon)}">적재 한도 <b>${c.slots}칸 · ${fmt(c.weight)}</b> <small>(기본 ${c.base.slots}칸·${fmt(c.base.weight)}${c.bonuses.length ? ' +' + (c.slots - c.base.slots) + '칸·+' + (c.weight - c.base.weight) : ''})</small></span>
   </div>
   <div class="pvRow"><b class="pvH">🧭 추천</b>
     <label class="pvRad"><input type="radio" name="pvMode" data-pv="mode" value="min_travel" ${p.mode === 'min_travel' ? 'checked' : ''}> 이동 최소화 <small>지역(교역소) 순서대로 채움</small></label>
@@ -83,7 +85,7 @@ function cfgHtml() {
     <label class="pvRad"><input type="radio" name="pvScope" data-pv="scope" value="all" ${p.scope === 'all' ? 'checked' : ''}> 4개 교역소 전체 순회</label>
     <button class="sm" data-pv="regenAll" title="현재 설정으로 회차 추천을 새로 만듭니다">↻ 추천 다시 만들기</button>
   </div>
-  <div class="pvMeta">시세: ${priceLine} · 교역품 데이터 ${esc(D.source.fetched)} (Prilus) · 추천은 휴리스틱(최적해 보장 아님)</div>
+  <div class="pvMeta">시세: ${priceLine} · 추천 루트는 참고용이에요. 회차에서 직접 다듬어 주세요.</div>
 </section>`;
 }
 

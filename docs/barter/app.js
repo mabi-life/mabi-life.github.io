@@ -157,7 +157,7 @@ function tickShip(){const m=shipMin();const ck=document.getElementById('shipErin
  const st=document.getElementById('shipStatus');if(st)st.innerHTML=lines.join('<br>')}
 if(window.__shipIv)clearInterval(window.__shipIv);window.__shipIv=setInterval(tickShip,1000);
 function shipHtml(){const T=(n,b,d)=>`<tr><td>${n}</td><td class="mut">${b.join(' · ')}</td><td><b>${d.join(' · ')}</b></td></tr>`;
- return `<h4 style="margin:12px 0 4px">⛵ 배 시간 <span class="mut" style="font-size:12.5px;font-weight:400">(에린 시간)</span> <span id="shipErinClock" style="color:#f7d98b;font-size:13.5px;margin-left:6px"></span></h4><table class="dt ship" style="width:100%;font-size:13.5px"><tr><th>항로</th><th>탑승</th><th>출항</th></tr>${T('케안 ↔ 셀라 / 콘누스',['0:00','4:30','9:00','13:30','18:00'],['2:00','6:30','11:00','15:30','20:00'])}${T('카브 ↔ 켈라',['1:00','5:30','10:00','14:30','19:00'],['3:00','7:30','12:00','16:30','21:00'])}</table>${shipBar()}<div class="mut" style="font-size:12.5px;margin-top:4px">양방향 동일 시간 · 출항 후 약 3분45초(실시간) 뒤 도착, 총 약 6분45초.<br>밀항 티켓: 셀라/콘누스에서 20:00~05:00 즉시 케안 이동(전 교역소 신용도 −20,000).<br>출처: <a href="https://wiki.mabinogiworld.com/view/Sailing" target="_blank" rel="noopener">Mabinogi World Wiki – Sailing</a>, 출항시간 교차확인 <a href="https://mabinogi.begchi.com/%EA%B5%90%EC%97%AD-%EB%B0%B0-%EC%8B%9C%EA%B0%84%ED%91%9C" target="_blank" rel="noopener">비공식센터</a> (2026-10-31 확인)</div>`}
+ return `<h4 style="margin:12px 0 4px">⛵ 배 시간 <span class="mut" style="font-size:12.5px;font-weight:400">(에린 시간)</span> <span id="shipErinClock" style="color:#f7d98b;font-size:13.5px;margin-left:6px"></span></h4><table class="dt ship" style="width:100%;font-size:13.5px"><tr><th>항로</th><th>탑승</th><th>출항</th></tr>${T('케안 ↔ 셀라 / 콘누스',['0:00','4:30','9:00','13:30','18:00'],['2:00','6:30','11:00','15:30','20:00'])}${T('카브 ↔ 켈라',['1:00','5:30','10:00','14:30','19:00'],['3:00','7:30','12:00','16:30','21:00'])}</table>${shipBar()}<div class="mut" style="font-size:12.5px;margin-top:4px">양방향 동일 시간 · 출항 후 약 3분45초(실시간) 뒤 도착, 총 약 6분45초.<br>밀항 티켓: 셀라/콘누스에서 20:00~05:00 즉시 케안 이동(전 교역소 신용도 −20,000).</div>`}
 function renderWeek(){const c=C(),pl=plan(D.routes[0]);
  const all=[...routeGoods(D.routes[0]),...routeGoods(D.routes[1])];
  let dn=0,tot=0,buy=0,unk=0,rv=0,cost=0,anySale=false;
@@ -183,7 +183,7 @@ function renderLayer(){const el=$('#layer');if(!layer){el.innerHTML='';return}le
   <label>두카트→골드 <span><input class="n" id="drate" value="${S.drate||''}"> G</span></label>
   <label>캐릭터 <span><button class="sm" data-a="renChar">이름변경</button> <button class="sm" data-a="delChar">삭제</button></span></label>
   <label>데이터 <span><button class="sm" id="expBtn">내보내기</button> <button class="sm" id="impBtn">가져오기</button></span></label>
-  <div class="mut" style="font-size:12.5px;margin-top:6px">데이터 ${esc(D.source.fetched)} (Prilus) · 시세 ${SNAP&&SNAP.t?new Date(SNAP.t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST':'기본값'}</div></div>`}
+  <div class="mut" style="font-size:12.5px;margin-top:6px">시세 ${SNAP&&SNAP.t?new Date(SNAP.t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' KST':'기본값'}</div></div>`}
  if(layer.t==='pick6'){const six=D.goods.filter(g=>g.post===layer.p&&g.tier===6);h=`<div class="pop" style="top:${layer.y}px;left:${layer.x}px"><div class="mut" style="font-size:13.5px;margin-bottom:6px">${layer.p} 6티어 (이번 시즌)</div>${six.map(g=>`<div><button class="ghost ${S.active6[layer.p]===g.id?'pos':''}" data-a="set6" data-g="${g.id}">${g.name}</button></div>`).join('')}</div>`}
  el.innerHTML='<div class="mask" data-a="close"></div>'+h}
 function setLayer(l){layer=l;renderLayer()}
@@ -490,7 +490,7 @@ function invOpen(){let el=$('#invPop');if(!el){el=document.createElement('div');
   try{const out=await invRecognize(fl,st,()=>run===my&&!!$('#invList'));if(!out)return;const g={};
    for(const h of out.items){const r=g[h.nm]||(g[h.nm]={n:h.nm,q:0,ck:true,sure:true,sigs:[]});r.q+=h.q;r.sure=r.sure&&h.sure;r.sigs.push({sig:h.sig,cw:h.cw,ch:h.ch})}
    for(const r of Object.values(g)){r.ck=r.sure;const o=R.find(x=>x.n===r.n&&!x.sigs);if(o)Object.assign(o,r);else R.push(r)}
-   const e=$('#invSt');if(e)e.textContent=out.items.length?`아이콘 매칭으로 ${Object.keys(g).length}종(${out.items.length}칸) 찾음 — ?표시는 확인 필요. 이름·수량 확인 후 적용`:(out.why||'아이콘 매칭으로 찾은 재료가 없어요')+' — 아래에서 직접 추가해 주세요.';draw()}
+   const e=$('#invSt');if(e)e.textContent=out.items.length?`아이콘을 비교해서 ${Object.keys(g).length}종(${out.items.length}칸) 찾음 — ?표시는 확인 필요. 이름·수량 확인 후 적용`:(out.why||'아이콘을 비교해서 찾은 재료가 없어요')+' — 아래에서 직접 추가해 주세요.';draw()}
   catch(er){console.error(er);const e=$('#invSt');if(e)e.textContent='인식 실패 — 수동으로 추가해 주세요.'}};
  $('#invX').onclick=$('#invMask').onclick=()=>{run++;el.innerHTML=''};
  $('#invDrop').onclick=e=>{const ii=$('#invImg');if(!e.target.isConnected||(ii&&ii.childElementCount)||e.target.id==='invFile'||e.target.closest('#invImg,input,select,textarea,button,label,a,[data-tqu],[data-tqocr]'))return;$('#invFile').click()};$('#invFile').onchange=e=>img(e.target.files[0]);

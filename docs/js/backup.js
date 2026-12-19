@@ -14,7 +14,7 @@ function exp(){var ls={},n=0;KEYS.forEach(function(k){var v=localStorage.getItem
  idbAll().then(function(imgs){var o={app:'mabi-life',type:'backup',version:1,exportedAt:new Date().toISOString(),localStorage:ls,indexedDB:{'mabi-bunbae/img':imgs}};
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='mabi-life-backup-'+ymd()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);
  msg(n?('저장 항목 '+n+'개'+(imgs.length?' · 분배 원본 이미지 '+imgs.length+'장':'')+' 내보냈어요.'):'저장된 기록이 없어요. (빈 백업 파일을 받았어요)')})}
-function imp(file){var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){return msg('JSON 파일이 아니에요.')}
+function imp(file){var r=new FileReader();r.onload=function(){var o;try{o=JSON.parse(r.result)}catch(e){return msg('올바른 백업 파일이 아니에요.')}
  if(!o||o.app!=='mabi-life'||typeof o.localStorage!=='object')return msg('mabi-life 백업 파일이 아니에요.');
  var ls=o.localStorage,ok=Object.keys(ls).filter(function(k){return KEYS.indexOf(k)>=0&&typeof ls[k]==='string'}),bad=Object.keys(ls).length-ok.length,imgs=(o.indexedDB&&o.indexedDB['mabi-bunbae/img'])||[];
  if(!ok.length&&!imgs.length)return msg('가져올 항목이 없어요.');

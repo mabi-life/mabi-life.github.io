@@ -2,7 +2,7 @@
 
 export const CARRIERS = [
   { id: 'alpaca', name: '알파카 마차 (일반·크리스마스)', slots: 10, weight: 1100, verified: true, note: '나무위키·공식 커뮤니티 교차' },
-  { id: 'janmang_alpaca', name: '잔망루피 알파카', slots: 10, weight: 1200, verified: true, note: '공식 출시 안내 캡처(사용자 제공) · 그랜마 포함 11/1300' },
+  { id: 'janmang_alpaca', name: '잔망루피 알파카', slots: 10, weight: 1200, verified: true, note: '그랜마 포함 11칸·1,300' },
   { id: 'floatship', name: '부유선', slots: 8, weight: 1200, verified: true, note: '나무위키' },
   { id: 'elephant', name: '코끼리', slots: 7, weight: 1700, verified: true, note: '나무위키' },
   { id: 'camel', name: '낙타', slots: 7, weight: 1400, verified: true, note: '나무위키' },
@@ -163,10 +163,10 @@ export function recommendTrips({ routePosts, goods, mode = 'high_tier', capacity
     });
   }
   const note = mode === 'high_then_low'
-    ? '고등급 먼저 · 저티어 모아서(휴리스틱): 앞 회차에 T3+만 싣고, 남은 T2 이하는 교역소를 섞어 최소한의 뒷 회차로 몰아 담습니다. 최단·최적해를 보장하지 않습니다.'
+    ? '고등급 먼저 · 저티어 모아서: 앞 회차에는 T3 이상만 싣고, 남은 T2 이하는 교역소를 섞어 되도록 적은 뒷 회차에 몰아 담아요. 추천은 참고용이에요.'
     : mode === 'high_tier'
-      ? `고등급 우선 추천(휴리스틱): 여러 교역소의 고티어를 같은 회차에 섞을 수 있습니다.${minTier ? ` T${minTier} 미만은 추천에서 빼고 직접 추가할 수 있게 두었습니다.` : ''} 최단·최적해를 보장하지 않습니다.`
-      : '이동 최소화 추천(휴리스틱): 루트 앞 교역소를 먼저 채웁니다. 이동 거리 실측·최적해를 보장하지 않습니다.';
+      ? `고등급 우선 추천: 여러 교역소의 높은 티어를 같은 회차에 섞어 실어요.${minTier ? ` T${minTier} 미만은 추천에서 빼 두고, 직접 추가할 수 있어요.` : ''} 추천은 참고용이에요.`
+      : '이동 최소화 추천: 루트 앞쪽 교역소부터 차례로 채워서 이동을 줄여요. 추천은 참고용이에요.';
   return { mode, minTier, trips, note };
 }
 

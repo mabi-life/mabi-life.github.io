@@ -15,7 +15,7 @@ document.getElementById('hCat').addEventListener('click',function(e){var t=e.tar
 var T=document.createElement('div');T.id='hToast';document.body.appendChild(T);var tt;
 function toast(t){T.textContent=t;T.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){T.classList.remove('on')},1400)}
 L.addEventListener('click',function(e){var b=e.target.closest('.nm');if(!b)return;var n=b.dataset.n;
- var ok=function(){toast('「'+n+'」 복사했어요')},fb=function(){var a=document.createElement('textarea');a.value=n;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){toast('복사 실패 ㅠ')}a.remove()};
+ var ok=function(){toast('「'+n+'」 복사했어요')},fb=function(){var a=document.createElement('textarea');a.value=n;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(_){toast('복사에 실패했어요.')}a.remove()};
  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(n).then(ok,fb):fb()});
 function go(){var h=decodeURIComponent(location.hash.slice(1));if(!/^horn/.test(h))return;var s=h.split('-')[1];if(s&&/^(류트|만돌린|하프|울프)$/.test(s)){S=s;draw()}
  setTimeout(function(){document.getElementById("vHorn").scrollIntoView({behavior:'smooth',block:'start'})},60)}

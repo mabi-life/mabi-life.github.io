@@ -62,7 +62,7 @@ t('high_tier can mix posts in one trip', () => {
   assert.ok(rec.trips.length >= 1);
   const mixed = rec.trips.some(tr => new Set(tr.items.map(it => goodsById[it.goodsId].post)).size > 1);
   assert.ok(mixed, 'expected at least one cross-town high-tier trip');
-  assert.match(rec.note, /휴리스틱/);
+  assert.match(rec.note, /고등급 우선 추천/);
 });
 
 t('min_travel prefers earlier posts first', () => {

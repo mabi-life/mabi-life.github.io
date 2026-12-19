@@ -38,7 +38,7 @@ async function copyOrSavePng(blob){
  }
  if(imgOk){feeToast(txtOk?'✅ 결과 이미지+1인당 금액 복사됨 · 디스코드/수표에 Ctrl+V':'✅ 결과 이미지 복사됨 · 디스코드에 Ctrl+V');return}
  if(!txtOk&&navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);txtOk=true}catch(e){}}
- downloadPng(blob);feeToast(window.isSecureContext?(txtOk?'💾 PNG 저장됨 · 1인당 금액은 클립보드에 있음':'💾 PNG 저장됨 (클립보드 복사 실패)'):'💾 PNG 저장됨 (HTTP에선 이미지 복사 제한)')
+ downloadPng(blob);feeToast(window.isSecureContext?(txtOk?'💾 PNG 저장됨 · 1인당 금액은 클립보드에 있음':'💾 PNG 저장됨 (클립보드 복사 실패)'):'💾 이미지를 저장했어요.')
 }
 function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
 function drawShareCard(d){const W=640,H=560,S=2,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const x=cv.getContext('2d');x.scale(S,S);
