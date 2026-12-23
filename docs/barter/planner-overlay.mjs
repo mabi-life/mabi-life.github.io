@@ -29,15 +29,43 @@ const copyItems = items => (items || []).map(x => ({ goodsId: +x.goodsId, qty: +
 function freshRec(r) {
   return recommendTrips({ routePosts: r.posts, goods: routeGoods(r), mode: pv().mode, capacity: cap(), qtyMap: qtyMapOf(r), minTier: minTierNow(), maxRuns: 8 });
 }
+function remapT6List(items) {
+  let ch = false;
+  const out = [];
+  for (const x of (items || [])) {
+    const g = G[x.goodsId];
+    const nid = g && g.tier === 6 && S.active6[g.post] && G[S.active6[g.post]] ? S.active6[g.post] : +x.goodsId;
+    if (nid !== +x.goodsId) ch = true;
+    const ex = out.find(y => y.goodsId === nid);
+    if (ex) { ex.qty += +x.qty; ch = true; }
+    else out.push({ goodsId: nid, qty: +x.qty });
+  }
+  return ch ? out : null;
+}
+function syncActive6InPlan(P, f) {
+  if (!P) return;
+  let ch = false;
+  for (const t of (P.trips || [])) { const r = remapT6List(t.items); if (r) { t.items = r; ch = true; } }
+  for (const t of (P.rec || [])) { const r = remapT6List(t.items); if (r) { t.items = r; ch = true; } }
+  if (P.parked) { const r = remapT6List(P.parked); if (r) { P.parked = r; ch = true; } }
+  if (ch) {
+    try {
+      const oF = JSON.parse(P.fp || "{}"), nF = JSON.parse(f);
+      if (JSON.stringify(oF.c) === JSON.stringify(nF.c) && oF.m === nF.m && oF.t === nF.t) P.fp = f;
+    } catch (e) {}
+    saveSoon();
+  }
+}
 function ensurePlan(r) {
   const p = pv(), f = fpOf(r), P = p.plans[r.id];
   if (!P || (P.fp !== f && !P.trips.some(t => t.customized))) {
     const rec = freshRec(r);
-    const parked = P && P.parked ? P.parked : [];
+    const parked = P && P.parked ? (remapT6List(P.parked) || P.parked) : [];
     p.plans[r.id] = { fp: f, note: rec.note, parked, rec: rec.trips.map(t => ({ items: copyItems(t.items) })), trips: rec.trips.map(t => ({ items: copyItems(t.items), customized: false })) };
     if (P) saveSoon();
-  } else if (P && P.note && P.note !== freshRec(r).note) {
-    P.note = freshRec(r).note;
+  } else {
+    syncActive6InPlan(P, f);
+    if (P && P.note && P.note !== freshRec(r).note) P.note = freshRec(r).note;
   }
   return p.plans[r.id];
 }
