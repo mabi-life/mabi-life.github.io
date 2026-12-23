@@ -24,8 +24,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function weekKey(now=Date.now()){const k=new Date(now+9*3600e3);let d=k.getUTCDay(),h=k.getUTCHours();let back=(d-4+7)%7;if(back===0&&h<7)back=7;return new Date(Date.UTC(k.getUTCFullYear(),k.getUTCMonth(),k.getUTCDate()-back,7)-9*3600e3).toISOString()}
 function def(){const p={};const sp=SNAP&&SNAP.prices||{};for(const m of D.materials){if(sp[m]!=null)p[m]={p:sp[m],src:'snap'};else if(D.pricesFallback.prices[m]!=null)p[m]={p:D.pricesFallback.prices[m],src:'pril'}}
  const act={};for(const ps of D.posts){const c=D.goods.filter(g=>g.post===ps&&g.tier===6);if(c.length)act[ps]=(D.default6&&D.default6[ps]&&G[D.default6[ps]])?D.default6[ps]:c[0].id}
- return{v:2,chars:[{name:'캐릭터 1',done:{},owned:{}}],cur:0,route:'pk',routes:['pk','ko'],act6v:D.version,carrier:0,cw:1200,cs:11,drate:0,qty:{},active6:act,prices:p,sale:{},week:weekKey(),snapT:SNAP&&SNAP.t||null}}
-function migrate(o){const d=def();if(!o||!Array.isArray(o.chars))return d;o=Object.assign(d,o);for(const c of o.chars){c.done=c.done||{};c.owned=c.owned||{}}o.active6=o.act6v===D.version?Object.assign(d.active6,o.active6):d.active6;o.act6v=D.version;if(!Array.isArray(o.routes)||!o.routes.length)o.routes=[o.route==='ko'?'ko':'pk'];o.v=2;if(o.cur>=o.chars.length)o.cur=0;return o}
+ return{v:2,chars:[{name:'캐릭터 1',done:{},owned:{}}],cur:0,route:'pk',routes:['pk','ko'],act6v:act6Key(act),carrier:0,cw:1200,cs:11,drate:0,qty:{},active6:act,prices:p,sale:{},week:weekKey(),snapT:SNAP&&SNAP.t||null}}
+function act6Key(a){return D.posts.map(ps=>ps+':'+(a&&a[ps]||'')).join(',')}
+function migrate(o){const d=def();if(!o||!Array.isArray(o.chars))return d;o=Object.assign(d,o);for(const c of o.chars){c.done=c.done||{};c.owned=c.owned||{}}const k6=act6Key(d.active6);o.active6=o.act6v===k6?Object.assign(d.active6,o.active6):d.active6;o.act6v=k6;if(!Array.isArray(o.routes)||!o.routes.length)o.routes=[o.route==='ko'?'ko':'pk'];o.v=2;if(o.cur>=o.chars.length)o.cur=0;return o}
 let S;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}S=migrate(S);
 if(SNAP&&SNAP.t&&S.snapT!==SNAP.t){for(const[m,v]of Object.entries(SNAP.prices))if(!S.prices[m]||S.prices[m].src!=='manual')S.prices[m]={p:v,src:'snap'};S.snapT=SNAP.t}
 let open=null,layer=null,dOpen=null;const hist=[];
