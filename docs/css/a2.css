@@ -150,10 +150,44 @@ html[data-a2]:not([data-theme="light"]) .a2-tabs>.on{background:var(--a2-accent-
 .a2-alert.warn{border-color:transparent;background:var(--a2-warn-soft);color:var(--a2-warn)}
 .a2-alert.dg{border-color:transparent;background:var(--a2-danger-soft);color:var(--a2-danger)}
 /* 2단계 수정: 모바일 메뉴 그리드가 kit.css의 nav.siteNav>*{flex:0 0 auto!important} 때문에 내용 너비(약 189px)로 줄어 왼쪽에 몰리던 문제.
-   전체 너비 6칸 균등, 둘째 줄 5개는 12칸 그리드로 가운데 정렬. 누르는 높이 44px 이상 */
+   전체 너비 6칸 균등, 둘째 줄 5개도 같은 칸에 왼쪽부터 정렬. 누르는 높이 44px 이상 */
 @media (max-width:900px){
-  html[data-a2]:not(#_) nav.siteNav>.navTabs{flex:0 0 100%!important;width:100%!important;box-sizing:border-box;grid-template-columns:repeat(12,minmax(0,1fr))!important;justify-items:stretch}
-  html[data-a2]:not(#_) nav.siteNav>.navTabs>*{grid-column:span 2;align-items:center;justify-content:center;min-height:46px}
-  html[data-a2]:not(#_) nav.siteNav>.navTabs>:nth-child(7){grid-column:2/span 2}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs{flex:0 0 100%!important;width:100%!important;box-sizing:border-box;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-items:stretch}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs>*{grid-column:auto;align-items:center;justify-content:center;min-height:46px}
   html[data-a2]:not(#_) nav.siteNav>.navTabs .a2lb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* 미리보기 전용 배지: 헤더 브랜드 줄의 일반 흐름에 배치 */
+#a2Badge{display:inline-flex;align-items:center;justify-content:center;flex:none!important;box-sizing:border-box;margin:0;padding:2px 8px;border-radius:999px;background:#2f5bd3;color:#fff;font:600 11px/1.4 var(--a2-font,sans-serif);white-space:nowrap;letter-spacing:-.03em;pointer-events:none}
+html[data-a2]:not(#_) nav.siteNav>#a2Badge{order:0}
+@media (max-width:900px){
+ html[data-a2]:not(#_) nav.siteNav>div#a2Badge{order:0;padding:2px 7px;font-size:10.5px}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand{flex:0 1 auto!important}
+ html[data-a2]:not(#_) nav.siteNav>#a2Badge~a.navDiscord{margin-left:auto!important}
+}
+@media (max-width:389px){
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){column-gap:4px!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand{gap:6px;font-size:14px!important}
+ html[data-a2]:not(#_) nav.siteNav>div#a2Badge{padding:2px 5px;font-size:10px}
+}
+@media (max-width:339px){
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand i{display:none}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand{flex:0 1 auto!important;min-width:0}
+}
+@media (min-width:901px){
+ /* 좁은 PC 화면에서는 미리보기 배지가 들어갈 만큼만 메뉴 간격을 줄이고, 그래도 부족하면 헤더 안에서 줄을 바꿈 */
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){flex-wrap:wrap!important;row-gap:6px!important}
+}
+@media (min-width:901px) and (max-width:1399px){
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){column-gap:8px!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge) .navTabs .a2ico{display:none}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge) .navTabs>a,
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge) .navTabs>span{padding-left:5px!important;padding-right:5px!important;font-size:13px!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.navDiscord{font-size:0!important;padding:6px 8px!important;gap:0}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>button.navTheme .tl{display:none}
+}
+@media (min-width:901px) and (max-width:1000px){
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){padding:8px 0!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>.navTabs{order:3;flex:0 0 100%!important;justify-content:flex-start}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.navDiscord{margin-left:auto!important}
 }
