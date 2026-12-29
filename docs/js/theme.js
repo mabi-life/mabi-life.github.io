@@ -3,7 +3,8 @@
    변환은 원본에만 한 번 적용(재적용하면 다시 어두워짐). observer는 자기 쓰기·정규화된 값을 무시하고, 프레임당 상한을 둔다. */
 (function(){
 var KEY="mabi-theme",D=document,R=D.documentElement,LIGHT=false,done=new WeakSet(),cache=new Map();
-function stored(){try{return localStorage.getItem(KEY)==="light"?"light":"dark"}catch(e){return"dark"}}
+function stored(){try{return localStorage.getItem(KEY)==="dark"?"dark":"light"}catch(e){return"light"}} /* A2: 저장값이 없으면 화이트 */
+R.setAttribute("data-a2","");
 /* ---------- color math (OKLab) ---------- */
 function lin(c){c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}
 function dlin(c){c=c<=.0031308?12.92*c:1.055*Math.pow(c,1/2.4)-.055;return c*255}
@@ -208,16 +209,16 @@ function setTheme(t,save){LIGHT=t==="light";
  holdMo(function(){
   if(LIGHT){convertSheets();setGen(true);if(D.body)procTree(D.body)}else{setGen(false);revertAll()}
  });
- var mt=D.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",LIGHT?"#f3f4f7":"#14161b");
+ var mt=D.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute("content",LIGHT?"#f5f6f8":"#0f1115");
  try{window.dispatchEvent(new CustomEvent("mabi:themechange",{detail:{theme:t}}))}catch(e){}}
 window.mabiTheme={get:function(){return LIGHT?"light":"dark"},set:function(t){setTheme(t,true);var b=D.querySelector("button.navTheme");if(b)paintBtn(b)},map:function(v,kind){return LIGHT?mapValue(v,kind||"bg"):v}};
 /* ---------- boot ---------- */
 LIGHT=stored()==="light";
 /* 모바일: 탭 목록을 한 줄 스크롤 영역(.navTabs)으로 묶음 — PC에서는 display:contents라 배치 그대로 */
 function splitNav(){var nav=D.querySelector("nav.siteNav");if(!nav||nav.querySelector(":scope > .navTabs"))return;
- var tabs=D.createElement("div");tabs.className="navTabs";var kids=[].slice.call(nav.children).filter(function(e){return !e.classList.contains("navTheme")});
+ var tabs=D.createElement("div");tabs.className="navTabs";var keep=function(e){return e.classList.contains("navTheme")||e.classList.contains("a2Brand")||e.classList.contains("navDiscord")};var kids=[].slice.call(nav.children).filter(function(e){return !keep(e)});
  if(!kids.length)return;nav.insertBefore(tabs,kids[0]);kids.forEach(function(e){tabs.appendChild(e)});nav.classList.add("navSplit");
- new MutationObserver(function(){[].slice.call(nav.children).forEach(function(e){if(e!==tabs&&!e.classList.contains("navTheme"))tabs.appendChild(e)})}).observe(nav,{childList:true});
+ new MutationObserver(function(){[].slice.call(nav.children).forEach(function(e){if(e!==tabs&&!keep(e))tabs.appendChild(e)})}).observe(nav,{childList:true});
  var on=tabs.querySelector(".on");if(on&&matchMedia("(max-width:768px)").matches){var r=on.getBoundingClientRect(),t=tabs.getBoundingClientRect();if(r.right>t.right)tabs.scrollLeft+=r.right-t.right+12}}
 function ready(){holdMo(function(){convertSheets();if(LIGHT){setGen(true);procTree(D.body)}mountBtn();splitNav();R.classList.remove("theme-pending");R.style.removeProperty("background")})}
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",ready);else ready();

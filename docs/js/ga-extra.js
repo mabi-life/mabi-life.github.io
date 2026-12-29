@@ -26,6 +26,9 @@
   } catch (e) {}
   var off = false;
   try { off = localStorage.getItem(FLAG) === '1'; } catch (e) {}
+  /* 운영 주소가 아니면(리뉴얼 미리보기·로컬 등) GA를 끔. 운영에서는 그대로라 바꿔치기 때 수정 불필요 */
+  var prodHost = /^(www\.)?mabi-life\.com$/.test(location.hostname);
+  if (!prodHost) off = true;
   if (off) w['ga-disable-' + MID] = true;
 
   if (toastMsg) {
