@@ -185,3 +185,23 @@ html[data-a2]:not(#_) body.a2t-schedule :is(.scBtn.pri,.scBtn.on){color:#fff!imp
   html[data-a2]:not(#_) body.a2t-auction #pC .a2Cols:not(.all) .eT tr>:nth-child(6){display:none}
   html[data-a2]:not(#_) body.a2t-recipe .a2Cook.a2Box{padding:12px 10px}
 }
+
+/* ---------- 2단계 수정: 알바 ---------- */
+/* 「지금 수주」 줄과 NPC 칩은 PC·모바일 모두 숨김. 요소는 남겨 두어 app.js의 renderNowOpen이 그대로 채움 */
+html[data-a2]:not(#_) body.a2t-alba #nowOpen{display:none!important}
+/* PC: 오늘 요약과 버프·등급 상자 높이 맞춤 */
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.a2Strip{align-items:stretch}
+html[data-a2]:not(#_) body.a2t-alba .a2Strip>.a2Box{height:100%;box-sizing:border-box}
+/* 모바일: 보고 가능·곧 보고 타임라인을 한 줄 요약으로 접음 (a2-tool.js가 버튼을 넣음) */
+html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn{display:none}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;padding:10px 14px!important;box-sizing:border-box;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;background:var(--a2-surface)!important;background-image:none!important;box-shadow:none!important;color:var(--a2-text)!important;font:600 14px/1.4 var(--a2-font);text-align:left;cursor:pointer}
+  html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn:active{transform:none!important}
+  html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn .a2RailTx{flex:1 1 auto;min-width:0}
+  html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn .a2RailTx b{font-weight:700}
+  html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn .a2RailAr{flex:none;color:var(--a2-muted);font-size:13px;transition:transform .15s}
+  html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn[aria-expanded="true"] .a2RailAr{transform:rotate(180deg)}
+  html[data-a2]:not(#_) body.a2t-alba .albaGrid>.rail.a2RailFold{padding:0!important;border:0!important;background:transparent!important}
+  html[data-a2]:not(#_) body.a2t-alba .rail.a2RailFold>*:not(.a2RailBtn){display:none!important}
+  html[data-a2]:not(#_) body.a2t-alba .rail.a2RailOpen>.a2RailBtn{margin:0 0 8px}
+}

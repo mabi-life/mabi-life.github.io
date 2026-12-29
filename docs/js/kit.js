@@ -41,7 +41,7 @@ function applyToolBlog(path){
   p.innerHTML='<a href="'+url+'" target="_blank" rel="noopener">'+TOOL_BLOG_LABEL+"</a>";
 }
 /* 리뉴얼 미리보기 표시: 운영 주소(mabi-life.com)가 아니면 작은 배지를 띄움. 운영에서는 아무것도 안 함 */
-function badge(){var h=location.hostname;if(h==="mabi-life.com"||h==="www.mabi-life.com"||document.getElementById("a2Badge"))return;var e=document.createElement("div");e.id="a2Badge";e.textContent="리뉴얼 미리보기";e.setAttribute("role","note");e.style.cssText="position:fixed;left:10px;bottom:10px;z-index:3000;padding:4px 10px;border-radius:999px;background:#2f5bd3;color:#fff;font:600 12px/1.4 sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none;opacity:.92";document.body.appendChild(e)}
+function badge(){var h=location.hostname;if(h==="mabi-life.com"||h==="www.mabi-life.com"||document.getElementById("a2Badge"))return;var e=document.createElement("div");e.id="a2Badge";e.textContent="리뉴얼 미리보기";e.setAttribute("role","note");e.style.cssText="position:fixed;right:8px;bottom:8px;left:auto;z-index:3000;padding:2px 8px;border-radius:999px;background:#2f5bd3;color:#fff;font:600 11px/1.4 sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none;opacity:.92";document.body.appendChild(e)}
 function go(){badge();var path=location.pathname.replace(/index\.html$/,"");var pg=P[path]||P["/"];var b=document.body;
 b.style.setProperty("--kit",C[pg[0]]);var nav0=document.querySelector("nav.siteNav");if(!nav0){badge();return}
 document.querySelectorAll("nav.siteNav a,nav.siteNav span").forEach(function(e){var t=e.textContent.trim();if(!C[t])return;e.style.setProperty("--c",C[t]);e.innerHTML='<i class="a2ico">'+I[t]+'</i><b class="a2lb">'+t+"</b>"});

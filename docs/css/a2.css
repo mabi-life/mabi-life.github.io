@@ -149,3 +149,11 @@ html[data-a2]:not([data-theme="light"]) .a2-tabs>.on{background:var(--a2-accent-
 .a2-alert.ok{border-color:transparent;background:var(--a2-success-soft);color:var(--a2-success)}
 .a2-alert.warn{border-color:transparent;background:var(--a2-warn-soft);color:var(--a2-warn)}
 .a2-alert.dg{border-color:transparent;background:var(--a2-danger-soft);color:var(--a2-danger)}
+/* 2단계 수정: 모바일 메뉴 그리드가 kit.css의 nav.siteNav>*{flex:0 0 auto!important} 때문에 내용 너비(약 189px)로 줄어 왼쪽에 몰리던 문제.
+   전체 너비 6칸 균등, 둘째 줄 5개는 12칸 그리드로 가운데 정렬. 누르는 높이 44px 이상 */
+@media (max-width:900px){
+  html[data-a2]:not(#_) nav.siteNav>.navTabs{flex:0 0 100%!important;width:100%!important;box-sizing:border-box;grid-template-columns:repeat(12,minmax(0,1fr))!important;justify-items:stretch}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs>*{grid-column:span 2;align-items:center;justify-content:center;min-height:46px}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs>:nth-child(7){grid-column:2/span 2}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs .a2lb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}

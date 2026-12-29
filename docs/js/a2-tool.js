@@ -16,10 +16,31 @@ function mirror(){document.querySelectorAll("[data-a2-mirror]").forEach(function
   var src=document.getElementById(el.getAttribute("data-a2-mirror"));if(!src)return;
   var f=function(){el.hidden=src.hidden};f();new MutationObserver(f).observe(src,{attributes:true,attributeFilter:["hidden"]})
 })}
+/* 알바 모바일(≤800px): 「보고 가능 · 곧 보고」 타임라인(#rail)을 한 줄 요약 버튼으로 접음. 기본 접힘, 상태는 mabi-a2-alba-fold.v1에 저장. PC는 버튼 숨김·항상 펼침 */
+var FOLD_KEY="mabi-a2-alba-fold.v1";
+function albaRailFold(){
+  var rail=document.getElementById("rail");if(!rail||!document.body.classList.contains("a2t-alba"))return;
+  var mq=window.matchMedia("(max-width:800px)");
+  var open=false;try{open=localStorage.getItem(FOLD_KEY)==="open"}catch(e){}
+  var btn=document.createElement("button");btn.type="button";btn.className="a2RailBtn a2-plain";btn.setAttribute("aria-controls","rail");
+  btn.innerHTML='<span class="a2RailTx"></span><span class="a2RailAr" aria-hidden="true">▾</span>';
+  function counts(){
+    var ok=0,soon=0;
+    rail.querySelectorAll(".bl").forEach(function(b){var m=(b.querySelector(".cap")||{}).textContent||"";var n=parseInt((m.split("·")[1]||"").trim(),10)||0;if(b.classList.contains("ok"))ok+=n;else if(b.classList.contains("soon"))soon+=n});
+    var t=btn.querySelector(".a2RailTx"),h="보고 가능 <b>"+ok+"</b> · 곧 보고 <b>"+soon+"</b>";
+    if(t.innerHTML!==h)t.innerHTML=h;
+  }
+  function place(){if(rail.firstChild!==btn)rail.insertBefore(btn,rail.firstChild)}
+  function apply(){var mob=mq.matches;rail.classList.toggle("a2RailFold",mob&&!open);rail.classList.toggle("a2RailOpen",mob&&open);btn.setAttribute("aria-expanded",mob?(open?"true":"false"):"true");place();counts()}
+  btn.addEventListener("click",function(){open=!open;try{localStorage.setItem(FOLD_KEY,open?"open":"closed")}catch(e){}apply()});
+  new MutationObserver(function(){place();counts()}).observe(rail,{childList:true});
+  if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);
+  apply();
+}
 function go(){
   document.querySelectorAll("[data-a2-help]").forEach(function(b){b.addEventListener("click",openFaq)});
   if(location.hash==="#faq"||location.hash==="#guide")openFaq();
-  cols();mirror();
+  cols();mirror();albaRailFold();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
