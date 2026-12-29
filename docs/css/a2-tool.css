@@ -1,0 +1,187 @@
+/* mabi-life A2 도구형 틀 v1 — 알바·스케줄·분배·레시피·경매장 (body.a2t)
+   왼쪽 입력 칸 320px + 오른쪽 결과, 800px 이하에서는 1열. 제목 박스·자주 묻는 질문·전체 열 보기 공통.
+   a2.css 다음에 data-theme-skip으로 읽음. 색은 a2.css 토큰만 씀(블랙·화이트 공통). */
+html[data-a2]:not(#_) body.a2t .wrap{max-width:1280px!important;width:auto!important;margin:0 auto!important;padding:0 20px 28px!important;box-sizing:border-box}
+html[data-a2]:not(#_) body.a2t .a2Grid{display:grid;grid-template-columns:var(--a2-left,320px) minmax(0,1fr);gap:20px;align-items:start}
+html[data-a2]:not(#_) body.a2t :is(.a2L,.a2R){display:flex;flex-direction:column;gap:20px;min-width:0}
+html[data-a2]:not(#_) body.a2t .a2Box{background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;padding:18px 20px;box-shadow:none!important;color:var(--a2-text);min-width:0;box-sizing:border-box}
+html[data-a2]:not(#_) body.a2t .a2BoxH{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 14px!important;padding:0!important;font-size:16px!important;font-weight:700!important;color:var(--a2-text)!important;background:none!important;border:0!important;-webkit-text-fill-color:currentColor;letter-spacing:-.01em;text-align:left!important}
+html[data-a2]:not(#_) body.a2t .a2BoxH small{font-size:12.5px;font-weight:400;color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2t .a2BoxH .a2Push{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* 제목 박스: 아이콘 · 제목·한 줄 설명 · 오른쪽 끝 조작 버튼(맨 끝은 항상 「사용법」) */
+html[data-a2]:not(#_) body.a2t .a2Title{display:flex!important;align-items:center;flex-wrap:wrap;gap:12px 14px;margin:0 0 20px!important;padding:16px 20px!important;background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;box-shadow:none!important;text-align:left!important}
+html[data-a2]:not(#_) body.a2t .a2Title .ki{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:10px;background:var(--a2-accent-soft);color:var(--a2-accent);--ia:var(--a2-accent)}
+html[data-a2]:not(#_) body.a2t .a2Title .ki svg{width:24px;height:24px}
+html[data-a2]:not(#_) body.a2t .a2TT{flex:1 1 240px;min-width:0}
+html[data-a2]:not(#_) body.a2t .a2TT h1{margin:0!important;padding:0!important;font-size:22px!important;line-height:1.3!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--a2-text)!important;background:none!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;text-align:left!important}
+html[data-a2]:not(#_) body.a2t .a2TT p{margin:3px 0 0!important;font-size:14px!important;line-height:1.5;color:var(--a2-muted)!important;text-align:left!important}
+html[data-a2]:not(#_) body.a2t .a2Ctrl{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-left:auto;min-width:0}
+html[data-a2]:not(#_) body.a2t .a2Grp{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+html[data-a2]:not(#_) body.a2t .a2Grp+.a2Grp{padding-left:10px;border-left:1px solid var(--a2-border)}
+html[data-a2]:not(#_) body.a2t button.a2Help{flex:none}
+
+/* 자주 묻는 질문 (맨 아래, 접힘) */
+html[data-a2]:not(#_) body.a2t .a2Faq{margin:20px 0 0;grid-column:1/-1}
+html[data-a2]:not(#_) body.a2t .a2Faq>details{background:var(--a2-surface);border:1px solid var(--a2-border);border-radius:var(--a2-r-box);color:var(--a2-text)}
+html[data-a2]:not(#_) body.a2t .a2Faq summary{display:flex;align-items:center;gap:10px;padding:16px 20px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;color:var(--a2-text)}
+html[data-a2]:not(#_) body.a2t .a2Faq summary::-webkit-details-marker{display:none}
+html[data-a2]:not(#_) body.a2t .a2Faq summary small{font-size:12.5px;font-weight:400;color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2t .a2Faq summary::after{content:"펼치기";margin-left:auto;flex:none;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--a2-text-2);border:1px solid var(--a2-btn-line);border-radius:var(--a2-r-sm);background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot));box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 rgba(20,30,50,.18)}
+html[data-a2]:not(#_) body.a2t .a2Faq details[open]>summary::after{content:"접기"}
+html[data-a2]:not(#_) body.a2t .a2FaqBody{padding:4px 20px 18px;border-top:1px solid var(--a2-border)}
+html[data-a2]:not(#_) body.a2t .a2FaqBody dl{margin:0}
+html[data-a2]:not(#_) body.a2t .a2FaqBody dt{margin:14px 0 0;font-size:14.5px;font-weight:700;color:var(--a2-text)}
+html[data-a2]:not(#_) body.a2t .a2FaqBody dd{margin:4px 0 0;font-size:14px;line-height:1.65;color:var(--a2-text-2)}
+html[data-a2]:not(#_) body.a2t .a2FaqMore{margin:16px 0 0;font-size:13.5px;text-align:right}
+html[data-a2]:not(#_) body.a2t .a2FaqMore a{color:var(--a2-accent)!important;font-weight:600;text-decoration:none}
+html[data-a2]:not(#_) body.a2t .a2FaqMore a:hover{text-decoration:underline}
+html[data-a2]:not(#_) body.a2t .a2FaqBody .toolBlogLink{margin:8px 0 0;font-size:13.5px;text-align:right}
+#tutorial-slot[hidden]{display:none!important}
+
+/* 전체 열 보기 (모바일 표 전용). 데스크톱은 늘 모든 열 */
+html[data-a2]:not(#_) body.a2t .a2ColsBtn{display:none}
+html[data-a2]:not(#_) body.a2t .a2Scroll{position:relative;min-width:0}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t .a2ColsBtn{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;color:var(--a2-text-2);font:600 12.5px/1 var(--a2-font);cursor:pointer;transform:none!important}
+  html[data-a2]:not(#_) body.a2t .a2ColsBtn .a2-tg{width:34px;height:20px;pointer-events:none}
+  html[data-a2]:not(#_) body.a2t .a2ColsBtn .a2-tg::after{width:16px;height:16px}
+  html[data-a2]:not(#_) body.a2t .a2ColsBtn .a2-tg.on::after{left:16px}
+  html[data-a2]:not(#_) body.a2t .a2Cols.all .a2Scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+  html[data-a2]:not(#_) body.a2t .a2Cols.all .a2Scroll.end{-webkit-mask-image:none;mask-image:none}
+}
+
+/* 모바일: 왼쪽 칸이 위로, 1열 */
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t .wrap{padding:0 12px 24px!important}
+  html[data-a2]:not(#_) body.a2t .a2Grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  html[data-a2]:not(#_) body.a2t :is(.a2L,.a2R){gap:14px}
+  html[data-a2]:not(#_) body.a2t .a2Title{margin-bottom:14px!important;padding:14px 16px!important}
+  html[data-a2]:not(#_) body.a2t .a2Title .ki{width:38px;height:38px}
+  html[data-a2]:not(#_) body.a2t .a2TT h1{font-size:20px!important}
+  html[data-a2]:not(#_) body.a2t .a2Ctrl{flex:0 0 100%;margin-left:0;justify-content:flex-start}
+  html[data-a2]:not(#_) body.a2t .a2Grp{flex:0 0 100%}
+  html[data-a2]:not(#_) body.a2t .a2Grp+.a2Grp{padding-left:0;border-left:0}
+  html[data-a2]:not(#_) body.a2t .a2Box{padding:14px}
+  html[data-a2]:not(#_) body.a2t .a2Faq{margin-top:14px}
+  html[data-a2]:not(#_) body.a2t .a2Faq summary{padding:14px 16px}
+  html[data-a2]:not(#_) body.a2t .a2FaqBody{padding:2px 16px 16px}
+}
+
+/* ---------- 제목 박스 조작 버튼: 모든 도구형 페이지 같은 모양 ---------- */
+html[data-a2]:not(#_) body.a2t .a2Ctrl :is(button,label.scBtn){display:inline-flex!important;align-items:center;justify-content:center;gap:5px;height:32px!important;min-height:0!important;width:auto!important;min-width:0!important;padding:0 12px!important;margin:0!important;font:600 13px/1 var(--a2-font)!important;letter-spacing:0!important;color:var(--a2-text-2)!important;-webkit-text-fill-color:currentColor;border:1px solid var(--a2-btn-line)!important;border-radius:var(--a2-r-md)!important;background:linear-gradient(180deg,var(--a2-btn-top) 0%,var(--a2-btn-bot) 100%)!important;box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge),0 3px 5px var(--a2-btn-drop)!important;text-shadow:none!important;cursor:pointer;white-space:nowrap;opacity:1}
+html[data-a2]:not(#_) body.a2t .a2Ctrl :is(button,label.scBtn):hover{color:var(--a2-text)!important;filter:brightness(1.03)}
+html[data-a2]:not(#_) body.a2t .a2Ctrl :is(button.on,button[aria-pressed="true"],button.a2Pri){color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top) 0%,var(--a2-pri-bot) 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.25)!important}
+html[data-a2]:not(#_) body.a2t .a2Ctrl :is(button,label.scBtn):active{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(0,0,0,.22)!important}
+html[data-a2]:not(#_) body.a2t .a2Hint{margin:0 0 12px;font-size:13px;line-height:1.55;color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2t .a2ColsBar{display:none}
+@media (max-width:800px){html[data-a2]:not(#_) body.a2t .a2ColsBar{display:flex;justify-content:flex-end;margin:0 0 8px}}
+
+/* ---------- 알바 ---------- */
+html[data-a2]:not(#_) body.a2t-alba .albaGrid{grid-template-columns:320px minmax(0,1fr)!important;grid-template-areas:"top top" "strip strip" "rail main" "faq faq"!important;column-gap:20px!important;row-gap:20px!important}
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.a2Title{grid-area:top;margin:0!important}
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.a2Strip{grid-area:strip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-width:0}
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.rail{grid-area:rail;margin:0;background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;padding:12px 12px 14px!important}
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.mainBody{grid-area:main;padding:10px 12px 14px!important;overflow:visible!important}
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.a2Faq{grid-area:faq;margin:0}
+html[data-a2]:not(#_) body.a2t-alba .mainBody table{background:transparent!important}
+html[data-a2]:not(#_) body.a2t-alba .a2Sum .a2BoxH .clock{font-size:12.5px;font-weight:400;color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2t-alba .a2Sum .sum{display:flex!important;flex-wrap:wrap;gap:10px;margin:0!important;align-items:stretch}
+html[data-a2]:not(#_) body.a2t-alba .a2Sum .sum>div:not(.mu){flex:1 1 150px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:var(--a2-r-md);background:var(--a2-surface-2)}
+html[data-a2]:not(#_) body.a2t-alba .a2Sum .sum>div.mu{flex:1 1 100%;font-size:13px}
+html[data-a2]:not(#_) body.a2t-alba .a2Sum .sum .big{font-size:22px;line-height:1.2}
+html[data-a2]:not(#_) body.a2t-alba .a2Sum .nowOpen{margin:12px 0 0;flex-direction:row}
+html[data-a2]:not(#_) body.a2t-alba .a2Buff #buffs{flex-wrap:wrap}
+html[data-a2]:not(#_) body.a2t-alba .a2Buff #hint{margin:12px 0 0!important}
+@media (max-width:900px){
+  html[data-a2]:not(#_) body.a2t-alba .albaGrid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"top" "strip" "rail" "main" "faq"!important;row-gap:14px!important}
+  html[data-a2]:not(#_) body.a2t-alba .albaGrid>.a2Strip{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:nth-child(4){display:none}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols.all table{min-width:680px}
+  html[data-a2]:not(#_) body.a2t-alba .albaGrid>.mainBody{padding:10px 8px 12px!important}
+}
+
+/* ---------- 스케줄 ---------- */
+html[data-a2]:not(#_) body.a2t-schedule #sc{max-width:none;margin:0}
+html[data-a2]:not(#_) body.a2t-schedule .scPanel{background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;padding:18px 20px!important;margin:0!important;box-shadow:none!important}
+html[data-a2]:not(#_) body.a2t-schedule .scPanel>h2,html[data-a2]:not(#_) body.a2t-schedule .scWkHd h2{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:16px!important;font-weight:700;color:var(--a2-text)!important;margin:0 0 14px!important}
+html[data-a2]:not(#_) body.a2t-schedule .a2AddBox #scAdd{width:100%;justify-content:center}
+html[data-a2]:not(#_) body.a2t-schedule .scNext{margin:0 0 12px;min-height:40px;border-left-color:var(--a2-accent)!important;background:var(--a2-surface-2)!important;border-color:var(--a2-border)}
+html[data-a2]:not(#_) body.a2t-schedule .scNoti{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-schedule .scPanel{padding:14px!important}
+  html[data-a2]:not(#_) body.a2t-schedule .a2Cols:not(.all) .scAll li>div:nth-child(2){display:none}
+  html[data-a2]:not(#_) body.a2t-schedule .a2Cols.all .scAll{min-width:560px;grid-template-columns:minmax(0,1fr)}
+  html[data-a2]:not(#_) body.a2t-schedule .a2Cols.all .scAll li{flex-direction:row;align-items:center;gap:12px;white-space:nowrap}
+  html[data-a2]:not(#_) body.a2t-schedule .a2Cols.all .scAll li .r{flex:1 1 auto}
+  html[data-a2]:not(#_) body.a2t-schedule .a2Cols .a2ColsBtn{margin-left:auto}
+}
+
+/* ---------- 분배 (예외: 수수료 계산기는 입력과 결과를 한 박스에) ---------- */
+html[data-a2]:not(#_) body.a2t-bunbae .cols.a2Grid{grid-template-columns:320px minmax(0,1fr)!important;gap:20px!important}
+html[data-a2]:not(#_) body.a2t-bunbae .cols .fg{grid-template-columns:1fr!important}
+html[data-a2]:not(#_) body.a2t-bunbae #feeRes{grid-template-columns:1fr 1fr!important}
+html[data-a2]:not(#_) body.a2t-bunbae #feeRes>.big{grid-column:1/-1;order:-1}
+html[data-a2]:not(#_) body.a2t-bunbae .feeHead .ttl{color:var(--a2-text)!important;font-size:16px!important;font-weight:700!important}
+html[data-a2]:not(#_) body.a2t-bunbae .a2Rec .bar{margin:0 0 14px!important;gap:6px}
+html[data-a2]:not(#_) body.a2t-bunbae .a2Rec .bar .a2BoxH{margin:0!important}
+html[data-a2]:not(#_) body.a2t-bunbae .a2Rec .bar .btn{height:30px;padding:0 12px!important;font-size:13px!important}
+html[data-a2]:not(#_) body.a2t-bunbae .a2Rec .bar .btn.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important}
+html[data-a2]:not(#_) body.a2t-bunbae .a2Rec .list{border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+@media (max-width:900px){html[data-a2]:not(#_) body.a2t-bunbae .cols.a2Grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ---------- 레시피 (요리창 오른쪽. 재료 넣기·비율 게이지의 비율은 라이브 그대로, 색만) ---------- */
+html[data-a2]:not(#_) body.a2t-recipe .a2Find .toolbar{margin:0!important}
+html[data-a2]:not(#_) body.a2t-recipe .a2Find .chips{flex-wrap:wrap!important}
+html[data-a2]:not(#_) body.a2t-recipe :is(#methods,#fxGroups,#fxStats,#sortSeg) button.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important}
+html[data-a2]:not(#_) body.a2t-recipe .a2SortRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:14px 0 0}
+html[data-a2]:not(#_) body.a2t-recipe .a2Lb{font-size:13px;font-weight:600;color:var(--a2-text-2)}
+html[data-a2]:not(#_) body.a2t-recipe .a2Cook .cook{background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;box-shadow:none!important}
+html[data-a2]:not(#_) body.a2t-recipe .a2RList .listBar{margin:0 0 10px}
+html[data-a2]:not(#_) body.a2t-recipe .a2RList .chipRow button.on{border-color:var(--a2-accent)!important;background:var(--a2-accent-soft)!important;color:var(--a2-accent)!important}
+
+/* ---------- 경매장 ---------- */
+html[data-a2]:not(#_) body.a2t-auction .hotDeal,html[data-a2]:not(#_) body.a2t-auction .aucPanel{margin:0!important;padding:18px 20px!important;background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;box-shadow:none!important}
+html[data-a2]:not(#_) body.a2t-auction .hotDeal h2{color:var(--a2-text)!important;font-size:16px!important;font-weight:700!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Tabs .subTab{display:flex;flex-wrap:wrap;gap:6px;margin:0!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Tabs .subTab a{padding:6px 13px!important;font-size:13.5px!important;font-weight:600;color:var(--a2-text-2)!important;border:1px solid var(--a2-btn-line)!important;border-radius:var(--a2-pill)!important;background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge)}
+html[data-a2]:not(#_) body.a2t-auction .a2Tabs .subTab a.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eBar{margin:0!important;padding:0!important;background:none!important;border:0!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eBar :is(input:not([type=checkbox]),select){background:var(--a2-input)!important;border:1px solid var(--a2-border-strong)!important;color:var(--a2-text)!important;border-radius:var(--a2-r-sm)!important;max-width:100%;box-sizing:border-box}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eBar input:not([type=checkbox]){flex:1 1 100%}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .bar{flex-wrap:wrap;gap:6px}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter #chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important;margin:8px 0 0!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter #chips .chip{min-width:0}
+html[data-a2]:not(#_) body.a2t-auction .aucPanel .head{margin:0 0 12px!important}
+html[data-a2]:not(#_) body.a2t-auction .aucPanel .head :is(h2,h3){font-size:16px!important;font-weight:700!important;letter-spacing:-.01em!important;color:var(--a2-text)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+html[data-a2]:not(#_) body.a2t-auction .aucPanel .head p{font-size:13px!important;color:var(--a2-muted)!important}
+html[data-a2]:not(#_) body.a2t-auction .eT th{background:var(--a2-head)!important;color:var(--a2-text-2)!important;border-bottom:1px solid var(--a2-border)!important}
+html[data-a2]:not(#_) body.a2t-auction .eT td{border-bottom:1px solid var(--a2-border)!important}
+html[data-a2]:not(#_) body.a2t-auction .eT tr.r:hover td{background:var(--a2-surface-2)!important}
+html[data-a2]:not(#_) body.a2t-auction .a2R .list3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){html[data-a2]:not(#_) body.a2t-auction .a2R .list3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-auction .hotDeal,html[data-a2]:not(#_) body.a2t-auction .aucPanel{padding:14px!important}
+  html[data-a2]:not(#_) body.a2t-auction .a2Filter #chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html[data-a2]:not(#_) body.a2t-auction .a2R .list3{grid-template-columns:minmax(0,1fr)}
+  html[data-a2]:not(#_) body.a2t-auction .a2Cols.all .eT{min-width:640px}
+  html[data-a2]:not(#_) body.a2t-auction .a2Cols.all .eT .hm{display:table-cell!important}
+}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t .a2Scroll{overflow-x:auto}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:nth-child(2){display:none}
+  html[data-a2]:not(#_) body.a2t .a2Ctrl :is(button,label.scBtn){height:30px!important;padding:0 10px!important;font-size:12.5px!important}
+}
+html[data-a2]:not(#_) body.a2t-auction .fvSec{margin:0!important;background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;box-shadow:none!important;color:var(--a2-text-2)}
+html[data-a2]:not(#_) body.a2t-auction .hotCard{background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;box-shadow:none!important}
+html[data-a2]:not(#_) body.a2t-auction .murSec{background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;box-shadow:none!important}
+html[data-a2]:not(#_) body.a2t-auction .murSec h3{color:var(--a2-text)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+@media (min-width:801px){html[data-a2]:not(#_) body.a2t-auction .a2R .list3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[data-a2]:not(#_) body.a2t-schedule :is(.scBtn.pri,.scBtn.on){color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-auction #pE .a2Cols:not(.all) .eT tr>:is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(7)){display:none}
+  html[data-a2]:not(#_) body.a2t-auction #pC .a2Cols:not(.all) .eT tr>:nth-child(6){display:none}
+  html[data-a2]:not(#_) body.a2t-recipe .a2Cook.a2Box{padding:12px 10px}
+}

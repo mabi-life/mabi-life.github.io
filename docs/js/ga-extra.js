@@ -123,8 +123,8 @@
       ['click', '#tC', 'tab', 'echo'],
       ['click', '#tT', 'tab', 'totem'],
       ['input', '#eq,#cq,#tq', 'search'],
-      ['click', '#chips .chip,#pE button,#pC button,#pT button', 'filter'],
-      ['change', '#has,#pE select,#pE input[type=checkbox],#pC select,#pC input[type=checkbox],#pT select,#pT input[type=checkbox]', 'filter'],
+      ['click', '#chips .chip,#pE button,#pC button,#pT button,#fE button,#fC button,#fT button', 'filter'],
+      ['change', '#has,#pE select,#pE input[type=checkbox],#pC select,#pC input[type=checkbox],#pT select,#pT input[type=checkbox],#fE select,#fE input[type=checkbox],#fC select,#fC input[type=checkbox],#fT select,#fT input[type=checkbox]', 'filter'],
       ['click', 'tr.r,#list .lv button', 'detail'],
       ['click', '.hotCard', 'hotdeal']
     ],
