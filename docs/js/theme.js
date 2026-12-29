@@ -3,7 +3,7 @@
    변환은 원본에만 한 번 적용(재적용하면 다시 어두워짐). observer는 자기 쓰기·정규화된 값을 무시하고, 프레임당 상한을 둔다. */
 (function(){
 var KEY="mabi-theme",D=document,R=D.documentElement,LIGHT=false,done=new WeakSet(),cache=new Map();
-function stored(){try{return localStorage.getItem(KEY)==="dark"?"dark":"light"}catch(e){return"light"}} /* A2: 저장값이 없으면 화이트 */
+function stored(){try{return localStorage.getItem(KEY)==="light"?"light":"dark"}catch(e){return"dark"}} /* A2: 저장값이 없으면 블랙 */
 R.setAttribute("data-a2","");
 /* ---------- color math (OKLab) ---------- */
 function lin(c){c/=255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)}
