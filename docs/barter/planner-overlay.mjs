@@ -88,9 +88,9 @@ let VIEW = null;
 
 /* ---- 프리셋: 설정 조합만 저장(품목 목록은 저장 안 함). 선택 상태는 저장하지 않고 지금 설정과 비교해서 정함 */
 const PRESETS = [
-  { id: 'base', name: '기본 알파카', who: '처음이거나 무난하게', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'high_tier', minTier: 0, scope: 'route' } },
-  { id: 'two', name: '두 번만 돌기', who: '수익 좋은 품목만 빠르게', cfg: { carrierId: 'alpaca', gm: true, cover: true, mode: 'high_tier', minTier: 3, scope: 'route' } },
-  { id: 'sweep', name: '전부 털기', who: '저티어까지 다 팔고 싶을 때', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'min_travel', minTier: 0, scope: 'route' } }
+  { id: 'base', name: '기본 알파카', who: '1티어까지 전부, 고등급부터 차례로 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'high_tier', minTier: 0, scope: 'route' } },
+  { id: 'two', name: '두 번만 돌기', who: '3티어 이상만, 덮개로 루트당 한 번에', cfg: { carrierId: 'alpaca', gm: true, cover: true, mode: 'high_tier', minTier: 3, scope: 'route' } },
+  { id: 'sweep', name: '전부 털기', who: '1티어까지 전부, 들르는 교역소 수를 줄여요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'min_travel', minTier: 0, scope: 'route' } }
 ];
 const UPK = 'mabiBarter.presets.v1', UP_MAX = 3;
 let UP = []; try { UP = JSON.parse(localStorage.getItem(UPK)) || []; if (!Array.isArray(UP)) UP = []; } catch (e) { UP = []; }
@@ -106,7 +106,7 @@ const carName = id => { const c = PC.find(x => x.id === id); return c ? c.name.r
 function cfgDesc(c) {
   const a = [c.carrierId === 'custom' ? `직접 입력 ${c.customSlots}칸·${fmt(c.customWeight)}` : carName(c.carrierId)];
   if (c.gm) a.push('그랜마'); if (c.cover) a.push('덮개');
-  if (c.mode === 'high_tier') a.push(c.minTier ? `T${c.minTier} 이상` : '고등급부터');
+  if (c.mode === 'high_tier') a.push(c.minTier ? `T${c.minTier} 이상` : '1티어까지 · 고등급부터');
   else if (c.mode === 'min_travel') a.push('1티어까지', '이동 최소화');
   else a.push('고등급 먼저 · 저티어 모아서');
   if (c.scope === 'all') a.push('4개 교역소 전체 순회');
@@ -116,23 +116,26 @@ const capOf = c => capacity({ carrierId: c.carrierId, customSlots: c.customSlots
 /* 이번 주 실시간 계산: 남은 수량(주간수량 − 완료 − 방치)으로 실제 추천 엔진을 돌림 */
 function estimate(c) {
   const capc = capOf(c), rs = c.scope === 'all' ? [ALLR] : D.routes.filter(r => ROUTE_IDS.includes(r.id));
-  let n = 0, cost = 0, rv = 0, sale = false, unk = 0; const per = [];
+  let n = 0, cost = 0, rv = 0, sale = false, unk = 0, stops = 0; const per = [];
   for (const r of rs) {
     const pk = parkOf(r.id);
     const qm = Object.fromEntries(routeGoods(r).map(g => [g.id, Math.max(0, remOf(g) - (pk[g.id] || 0))]));
     const rec = recommendTrips({ routePosts: r.posts, goods: routeGoods(r), mode: c.mode, capacity: capc, qtyMap: qm, minTier: c.mode === 'high_tier' ? (+c.minTier || 0) : 0, maxRuns: 8 });
     const tr = rec.trips.filter(t => t.items.some(x => +x.qty > 0));
     per.push(tr.length); n += tr.length;
+    for (const t of tr) stops += new Set(t.items.filter(x => +x.qty > 0).map(x => (G[x.goodsId] || {}).post)).size;
     for (const t of tr) for (const it of t.items) { const g = G[it.goodsId], q = +it.qty || 0; if (!g || !q) continue; const u = unitCost(g); cost += u.s * q; unk += u.u; rv += rev(g, q); if (hasSale(g)) sale = true; }
   }
-  return { n, per, cost, rv, sale, unk };
+  return { n, per, cost, rv, sale, unk, stops };
 }
-const estTxt = e => !e.n ? '남은 교환 없음' : `${e.n}회차 · ${e.sale ? `예상 수익 약 ${e.rv - e.cost >= 0 ? '+' : ''}${gk(e.rv - e.cost)} 골드` : `재료비 약 ${gk(e.cost)} 골드${e.unk ? '+?' : ''}`}`;
+const estMoney = e => e.sale ? `예상 수익 약 ${e.rv - e.cost >= 0 ? '+' : ''}${gk(e.rv - e.cost)} 골드` : `재료비 약 ${gk(e.cost)} 골드${e.unk ? '+?' : ''}`;
+const estRun = e => `${e.n}회차 · 교역소 ${e.stops}번 들름`;
+const estTxt = e => !e.n ? '남은 교환 없음' : `${estRun(e)} · ${estMoney(e)}`;
 function howLine(c, e) {
   const rs = D.routes.filter(r => ROUTE_IDS.includes(r.id)).map(r => r.name).join(', ');
   const once = e && e.per.length && e.per.every(x => x === 1);
   const go = c.scope === 'all' ? `${ALLR.name}를 한 번에 돌며` : `${rs}를 ${once ? '한 번씩 돌며' : '루트별로 돌면서'}`;
-  const load = c.mode === 'min_travel' ? '1티어까지 모두 싣고 이동은 줄여요' : c.mode === 'high_then_low' ? '앞 회차엔 3티어 이상, 남은 저티어는 모아서 실어요' : (c.minTier ? `${c.minTier}티어 이상만 실어요` : '고등급부터 실어요');
+  const load = c.mode === 'min_travel' ? '1티어까지 모두 싣되 한 회차에 들르는 교역소를 줄여요' : c.mode === 'high_then_low' ? '앞 회차엔 3티어 이상, 남은 저티어는 모아서 실어요' : (c.minTier ? `${c.minTier}티어 이상만 실어요` : '1티어까지 모두 싣고 고등급부터 차례로 실어요');
   return (c.cover ? '덮개를 쓰고 ' : '') + go + ', ' + load + '.';
 }
 function presetsHtml() {
@@ -141,9 +144,9 @@ function presetsHtml() {
     const on = cur && cur.id === x.id, e = estimate(cfgOf(x.cfg));
     return `<div class="pCard${on ? ' on' : ''}${user ? ' user' : ''}" data-pv="preset" data-k="${esc(x.id)}" role="button" tabindex="0" aria-pressed="${on ? 'true' : 'false'}">
       <div class="pTop"><b class="pN">${esc(x.name)}</b>${on ? '<span class="pSel">선택됨</span>' : ''}${user ? `<button type="button" class="pDel ghost sm" data-pv="pdel" data-k="${esc(x.id)}" aria-label="${esc(x.name)} 삭제" title="삭제">✕</button>` : ''}</div>
-      <div class="pL">이런 분께</div><div class="pV">${esc(x.who || '내가 저장한 설정')}</div>
-      <div class="pL">설정</div><div class="pV">${esc(cfgDesc(cfgOf(x.cfg)))}</div>
-      <div class="pWk"><div class="pL">이번 주</div><b>${estTxt(e)}</b></div></div>`;
+      <div class="pV">${esc(x.who || '내가 저장한 설정')}</div>
+      <div class="pC">${esc(cfgDesc(cfgOf(x.cfg)))}</div>
+      <div class="pWk"><span class="pL">이번 주</span>${e.n ? `<b>${estRun(e)}</b><span>${estMoney(e)}</span>` : '<b>남은 교환 없음</b>'}</div></div>`;
   };
   const add = UP.length < UP_MAX ? `<button type="button" class="pCard pAdd" data-pv="psave"><b>＋ 내 설정 저장</b><small>${cur ? '세부 설정을 바꾼 뒤 저장할 수 있어요' : '지금 고른 세부 설정을 카드로 남겨요'}</small></button>` : '';
   const e = estimate(me);
