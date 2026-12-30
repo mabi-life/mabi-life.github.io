@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}th,td{bor
 <link rel="stylesheet" href="/css/site-chrome.css?v=1">
 <link rel="stylesheet" href="/css/kit.css?v=21">
 <script src="/js/kit.js?v=23" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "마비노기 던전 보상·입장 비용 기록하는 법", "inLanguage": "ko", "datePublished": "2026-11-16", "dateModified": "2026-11-16", "author": {"@type": "Person", "name": "위즈니"}, "publisher": {"@type": "Organization", "name": "위즈니의 마비노기 생활도우미", "url": "https://mabi-life.com/"}, "mainEntityOfPage": "https://mabi-life.com/guide/dungeon/", "image": ["https://mabi-life.com/guide/dungeon/img/dungeon-board.webp", "https://mabi-life.com/guide/dungeon/img/dungeon-keys.webp", "https://mabi-life.com/guide/dungeon/img/dungeon-frag.webp"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "마비노기 던전 보상·입장 비용 기록하는 법", "inLanguage": "ko", "datePublished": "2026-11-16", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "위즈니"}, "publisher": {"@type": "Organization", "name": "위즈니의 마비노기 생활도우미", "url": "https://mabi-life.com/"}, "mainEntityOfPage": "https://mabi-life.com/guide/dungeon/", "image": ["https://mabi-life.com/guide/dungeon/img/dungeon-board.webp", "https://mabi-life.com/guide/dungeon/img/dungeon-keys.webp", "https://mabi-life.com/guide/dungeon/img/dungeon-frag.webp"]}</script>
 <style>
 .doc figure{margin:18px 0}.doc figure img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(224,194,127,.3);display:block}
 .doc figcaption{font-size:13px;opacity:.75;margin-top:6px;text-align:center}.doc h3{font-size:16px;margin:16px 0 4px}
@@ -35,12 +35,12 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}th,td{bor
 html[data-theme=light] .gcard{background:#fff;border-color:#d8dbe2}html[data-theme=light] .gcard .gt{color:#7a5a12}html[data-theme=light] .gcard .gd{color:#4a5060}html[data-theme=light] .doc figure img{border-color:#d8dbe2}
 </style>
 <link rel="stylesheet" href="/css/a2.css?v=5" data-theme-skip>
-<link rel="stylesheet" href="/css/a2-list.css?v=2" data-theme-skip></head><body class="a2l a2l-guide a2l-guideart"><main class="doc">
+<link rel="stylesheet" href="/css/a2-list.css?v=3" data-theme-skip></head><body class="a2l a2l-guide a2l-guideart"><main class="doc">
 <nav class="siteNav" aria-label="도우미 이동"><a id="homeLink" href="/">홈</a><a href="/alba/">알바</a><a href="/barter/">물교</a><a href="/dungeon/">던전</a><a href="/schedule/">스케줄</a><a href="/bunbae/">분배</a><a href="/craft/">제작</a><a href="/recipe/">레시피</a><a href="/auction/">경매장</a><a href="/horn/">뿔피리</a><a href="/guide/" aria-current="true">가이드</a></nav>
 
 <p class="crumb"><a href="/guide/">가이드</a> › 던전 도우미</p>
 <h1>마비노기 던전 보상·입장 비용 기록하는 법</h1>
-<p class="date">최종 수정: 2026년 11월 16일 · 대상 도구: <a href="/dungeon/">던전 도우미</a></p>
+<p class="date">최종 수정: 2026년 12월 30일 · 대상 도구: <a href="/dungeon/">던전 도우미</a></p>
 <div class="box">던전 도우미는 마비노기 던전 입장·클리어 현황과 쓴 골드, 손익, 전재산을 캐릭터별로 기록하는 도구예요. 크롬바스·크롬바스 심연·글렌베르나·브리레흐·브리레흐 4관(믿음의 균열)·탈라가흐 여섯 곳을 다루고, 기본 보상과 입장 비용을 비교하며 균열의 편린 시세도 확인할 수 있어요. 브리레흐 4관 헤일로 알람은 직접 시작·보정하는 브라우저 타이머예요.</div>
 
 <h2>1. 언제 쓰면 좋나요?</h2>
@@ -75,6 +75,13 @@ html[data-theme=light] .gcard{background:#fff;border-color:#d8dbe2}html[data-the
 </ol>
 <p>숫자로 보면, 브리레흐를 기본값으로 계산했을 때 1~5번째 키는 10만·20만·40만·70만·100만 골드이고 보상은 회당 130만 골드라 다섯 번 모두 이득이에요(보상 650만 − 키 240만 = +410만). 6번째 키는 200만 골드라 보상 130만보다 70만 비싸요. 화면에 「다음 6회째 200만 → −70만」처럼 다음 키 값과 손익이 같이 나와요.</p>
 
+<h2>7. 칸 누르는 규칙 자세히, 되돌리기와 자동 백업</h2>
+<p>기본키·편린 칸(크롬바스·글렌 기본키·4관)은 빈 칸을 누르면 그 칸까지 채워져요. 마지막 칸을 다시 누르면 하나가 취소되고, 앞쪽 칸을 누르면 그 칸까지만 남아요.</p>
+<p>구매 던전(심연·브리레흐·탈라가흐·글렌 추가키)은 누를 때마다 빈칸 → 구매(테두리, 🔑 보유) → 사용(채움) 순서로 바뀌어요. 빈 칸을 누르면 그 칸까지 구매로, 테두리 칸을 누르면 그 칸까지 사용으로 바뀌고, 마지막 사용 칸을 누르면 다시 빈칸이 되면서 구매가 취소돼요. 앞쪽 사용 칸을 누르면 그 칸까지로 한 번에 정리돼요. 판의 상자(노란 칸)는 누를 때마다 사용과 미사용이 바뀌어요.</p>
+<p>잘못 눌렀다면 ↶ 되돌리기나 Ctrl+Z(맥은 ⌘Z)로 최근 30번까지 되돌릴 수 있어요. 줄 끝의 ↺는 그 던전의 이번 주 기록만 지워요. 던전 이름을 누르면 그 줄을 접거나 펼 수 있고, 카드의 「모두 접기」로 한 번에 접을 수도 있어요. 접은 상태는 이 브라우저에 저장돼요.</p>
+<p>전재산 칸을 비우고 Enter를 누르면 입력한 전재산이 지워져요. 전재산은 주간 초기화 때 지워지지 않아요. 예전 던전 도우미에서 쓰던 기록은 설정 · 데이터의 「예전 던전 기록 가져오기」로 가져올 수 있어요.</p>
+<p>기록은 이 브라우저에만 저장돼요. 기록이 바뀔 때마다(10분 안의 연속 변경은 하나로 묶어요) 그리고 하루 한 번 자동 백업이 남고, 최근 7개만 보관해요. 캐릭터가 비어 있으면 「백업에서 복구」 버튼이 뜨고, 저장된 기록이 통째로 사라졌으면 자동으로 복구돼요. 브라우저 데이터를 지우면 백업도 함께 지워지니 중요한 기록은 내보내기도 해 두세요.</p>
+
 <h2>자주 묻는 질문</h2>
 <!--excerpt:start id=dungeon-faq-->
 <h3>기록은 언제 초기화되나요?</h3>
@@ -90,6 +97,12 @@ html[data-theme=light] .gcard{background:#fff;border-color:#d8dbe2}html[data-the
 <p>전체 15분 잔여 시계 기준이에요. 기본 등장 시각은 잔여 14:53부터 13:50, 12:47처럼 63초 간격으로 00:11까지이고, 간격과 첫 등장(경과 초)은 설정에서 바꿀 수 있어요. 어긋나면 보정으로 맞추면 돼요.</p>
 <h3>헤일로 알람은 탭을 꺼도 오나요?</h3>
 <p>아니요. 이 탭이 열려 있어야 타이머와 소리가 동작하고, 백그라운드 탭에서는 소리가 늦을 수 있어요.</p>
+<h3>칸을 잘못 눌렀을 때는 어떻게 하나요?</h3>
+<p>↶ 되돌리기나 Ctrl+Z(맥은 ⌘Z)로 최근 30번까지 되돌릴 수 있어요. 줄 끝의 ↺는 그 던전의 이번 주 기록만 지워요.</p>
+<h3>던전 줄을 접을 수 있나요?</h3>
+<p>던전 이름을 누르면 그 줄을 접거나 펼 수 있어요. 카드의 「모두 접기」로 한 번에 접을 수도 있고, 접은 상태는 이 브라우저에 저장돼요.</p>
+<h3>자동 백업은 어떻게 되나요?</h3>
+<p>기록이 바뀔 때마다(10분 안의 연속 변경은 하나로 묶어요) 그리고 하루 한 번 이 브라우저에 백업이 남고, 최근 7개만 보관해요. 브라우저 데이터를 지우면 백업도 함께 지워지니 중요한 기록은 내보내기도 해 두세요.</p>
 <!--excerpt:end-->
 
 <p class="cta"><a href="/dungeon/">던전 도우미 바로 가기 →</a></p>

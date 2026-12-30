@@ -294,3 +294,32 @@ html[data-a2]:not(#_) body.a2l-dungeon #halo4 :is(b,span){color:var(--a2-text-2)
 html[data-a2]:not(#_) body.a2l-dungeon .pt b{color:var(--a2-text)!important}
 html[data-a2]:not(#_) body.a2l-dungeon small{color:var(--a2-muted)!important}
 html[data-a2]:not(#_) body.a2l-dungeon small.cost{color:var(--a2-danger)!important}
+
+/* ================= 4단계: 소개 · 개인정보처리방침 · 이용약관 (가이드 글과 같은 문서 틀) ================= */
+html[data-a2]:not(#_) body.a2l-doc .doc{max-width:920px!important}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2l-doc .doc{padding:20px 16px 16px!important}
+  html[data-a2]:not(#_) body.a2l-doc .doc h1{font-size:24px!important}
+  html[data-a2]:not(#_) body.a2l-doc .doc table{font-size:14px!important}
+  html[data-a2]:not(#_) body.a2l-doc .doc :is(th,td){padding:7px 8px!important;word-break:keep-all;overflow-wrap:anywhere}
+}
+
+/* ================= 4단계: 제작 ================= */
+/* 목표 카드의 「경매장 2,200만」(인라인 금색) → A2 글자색 */
+html[data-a2]:not(#_) body.a2l-craft .goal small[title="경매장 최저가"]{color:var(--a2-text-2)!important}
+/* 모바일 「총 재료」 표: 재료 이름이 세로로 눌리던 것 → 이름은 한 줄 전체, 아래에 숫자 칸 */
+@media (max-width:600px){
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats{padding:14px!important}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats table,html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody{display:block;width:100%}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats thead{display:none}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px 4px;padding:10px 0;border-bottom:1px solid var(--a2-border)}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td{display:block;border:0!important;padding:0 2px!important;text-align:center!important;font-size:13.5px;min-width:0}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:first-child{grid-column:1/-1;text-align:left!important;font-weight:600;font-size:14.5px;word-break:keep-all;overflow-wrap:break-word;padding:0 2px 2px!important}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:not(:first-child)::before{display:block;font-size:11.5px;font-weight:600;color:var(--a2-muted);margin-bottom:2px}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:nth-child(2)::before{content:"필요"}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:nth-child(3)::before{content:"보유"}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:nth-child(4)::before{content:"부족"}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:nth-child(5)::before{content:"구매처"}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td:nth-child(6)::before{content:"필요분 값"}
+  html[data-a2]:not(#_) body.a2l-craft #combinedMats tbody td input[type=number]{width:100%!important;max-width:64px;box-sizing:border-box}
+}
