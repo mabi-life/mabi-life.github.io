@@ -458,3 +458,10 @@ html[data-a2]:not(#_) body.a2l-dungeon .toast{background:var(--a2-surface)!impor
   html[data-a2]:not(#_) body.a2l-dungeon #halo4{margin-bottom:14px!important}
   html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcHd .sub{font-size:12.5px}
 }
+/* step4d: 화이트 테마에서는 theme.js가 그래프 갈색을 #745a00으로 바꿔 칠하므로 라이트 값도 A2 파랑으로 */
+html[data-a2][data-theme="light"]:not(#_) body.a2l-dungeon #pcSvg path[stroke="#745a00"]{stroke:var(--a2-accent)!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2l-dungeon #pcSvg path[fill="rgba(116,90,0,0.1)"]{fill:var(--a2-accent)!important;fill-opacity:.12!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2l-dungeon #pcSvg circle[fill="#745a00"]{fill:var(--a2-accent)!important}
+/* step4d: 알바 가이드 루트 프리셋 앵커가 고정 헤더에 가리지 않게 */
+#route-presets,#route-13,#route-9{scroll-margin-top:76px}
+@media (max-width:800px){#route-presets,#route-13,#route-9{scroll-margin-top:184px}}
