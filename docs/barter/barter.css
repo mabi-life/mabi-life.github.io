@@ -389,8 +389,8 @@ html[data-a2]:not(#_) body.a2l-barter .dbox{z-index:1101;box-sizing:border-box}
  html[data-a2]:not(#_) body.a2l-barter .dbox .rt{min-width:1180px}html[data-a2]:not(#_) body.a2l-barter .dbox .gnm{min-width:130px}}
 html[data-a2]:not(#_) body.a2l-barter .pSel{white-space:nowrap;flex:none}
 html[data-a2]:not(#_) body.a2l-barter .tqcard.b1:not(.sel) .tqN{color:var(--a2-muted)}
-/* step5e: 서버 선택 — 6티어 카드 네 칸과 같은 칸 맞춤(시즌 박스 안쪽 여백 20px+테두리 1px) */
-html[data-a2]:not(#_) body.a2l-barter .bSrv{margin:0 0 16px;padding:0 21px}
+/* step5e: 서버 선택 — 바깥 좌우 끝을 제목 상자·6티어 상자 바깥 끝과 맞춤 */
+html[data-a2]:not(#_) body.a2l-barter .bSrv{margin:0 0 16px;padding:0}
 html[data-a2]:not(#_) body.a2l-barter .srvG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 html[data-a2]:not(#_) body.a2l-barter button.srvB{height:50px!important;padding:0 12px!important;font-size:16px!important;font-weight:700;border-radius:10px;border:1px solid var(--a2-border)!important;background:var(--a2-surface)!important;color:var(--a2-text-2)!important;box-shadow:0 1px 0 var(--a2-border);cursor:pointer;min-width:0}
 html[data-a2]:not(#_) body.a2l-barter button.srvB:hover{border-color:var(--a2-border-strong)!important;color:var(--a2-text)!important}
