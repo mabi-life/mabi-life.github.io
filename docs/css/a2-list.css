@@ -401,3 +401,4 @@ html[data-a2]:not([data-theme="light"]) body.a2l-dungeon .legend i.oh{border-col
   html[data-a2]:not(#_) body.a2l-horn #hMain{width:100%;min-width:0;box-sizing:border-box}
   html[data-a2]:not(#_) body.a2l-horn #hList{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 }
+html[data-a2]:not(#_) body.a2l-horn #hUpd{word-break:keep-all;line-height:1.5}
