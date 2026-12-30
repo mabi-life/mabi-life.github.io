@@ -15,7 +15,7 @@ P={"/":["홈","00",""],"/alba/":["알바","01"],"/barter/":["물교","02"],"/dun
 /* 도구별 블로그 사용기 주소. 값을 채우면 사용법 안내 끝에 링크가 보여요. 비우면 숨깁니다. */
 var TOOL_BLOG={
   alba:"",
-  barter:"https://blog.naver.com/forgetwulf/224479329911",
+  barter:"",
   dungeon:"",
   schedule:"",
   bunbae:"",
