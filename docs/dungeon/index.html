@@ -325,16 +325,17 @@ button.r1:hover .fi{color:#f7d98b}
     var y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
     if (y1 === y0) { y0 -= 1e5; y1 += 1e5; }
     var padY = (y1 - y0) * 0.08; y0 -= padY; y1 += padY;
-    function X(v) { return L + (W - L - 8) * (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0)); }
+    var RP = 36; /* step4e: 오른쪽 끝 가운데 정렬 날짜가 잘리지 않게 */
+    function X(v) { return L + (W - L - RP) * (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0)); }
     function Y(v) { return T + (H - T - B) * (1 - (v - y0) / (y1 - y0)); }
     var baseY = H - B + 2;
 
     for (var i = 0; i <= 3; i++) {
       var v = y0 + (y1 - y0) * i / 3;
-      s.appendChild(el('line', { x1: L, x2: W, y1: Y(v), y2: Y(v), stroke: 'rgba(255,255,255,.08)' }));
+      s.appendChild(el('line', { x1: L, x2: W - RP, y1: Y(v), y2: Y(v), stroke: 'rgba(255,255,255,.08)' }));
       s.appendChild(el('text', { class: 'ax', x: 4, y: Y(v) + 3.5 }, f(v)));
     }
-    s.appendChild(el('line', { x1: L, x2: W, y1: baseY, y2: baseY, stroke: 'rgba(255,255,255,.14)' }));
+    s.appendChild(el('line', { x1: L, x2: W - RP, y1: baseY, y2: baseY, stroke: 'rgba(255,255,255,.14)' }));
 
     var d = a.map(function (p, i) {
       return (i ? 'L' : 'M') + X(xs[i]).toFixed(1) + ' ' + Y(p.min).toFixed(1);
