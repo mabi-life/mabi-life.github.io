@@ -55,6 +55,24 @@ def season_block(D, icons):
             f'<span class="mut s6d">{kd(s["start"])} ~ {kd(s["end"])}</span><span class="sp"></span>'
             f'<button class="sm" data-a="s6ed">바꾸기</button></div><div class="s6g">{cards}</div><!--season6:end-->')
 
+def goods_block(D):
+    """1~5티어 교역품·재료 표(가이드 FAQ용). 물교 데이터에서 그대로 만든다."""
+    e = html.escape
+    posts = [p for p in D['posts'] if any(g.get('post') == p and g.get('tier') for g in D['goods'])]
+    rows = []; ex = None
+    for p in posts:
+        for g in sorted([g for g in D['goods'] if g.get('post') == p and g.get('tier') and g['tier'] <= 5], key=lambda g: (g['tier'], g['name'])):
+            mats = '·'.join(f'{e(m[0])} {m[1]}' for m in g.get('mats') or [])
+            if ex is None and g['tier'] == 1: ex = (p, g, mats)
+            rows.append(f'<tr><td>{e(p)}</td><td>{g["tier"]}</td><td>{e(g["name"])}</td><td>{mats}</td><td>{g.get("limit") or ""}</td></tr>')
+    p0, g0, m0 = ex
+    m0s = ', '.join(f'{e(m[0])} {m[1]}개' for m in g0.get('mats') or [])
+    return ('<!--goods:start-->\n<h3>마비노기 물교 재료는 무엇이 필요한가요?</h3>\n'
+            f'<p>마비노기 물교(이리아 물물교환) 재료는 교역품마다 정해져 있고, 티어가 높을수록 재료 종류와 개수가 늘어납니다. '
+            f'예를 들어 {e(p0)} 1티어 {e(g0["name"])}에는 {m0s}가 필요합니다. 1~5티어 교역품과 재료, 주간 교환 한도는 아래 표와 같고, 6티어는 달마다 바뀝니다.</p>\n'
+            '<div class="tw"><table class="gt"><thead><tr><th>교역소</th><th>티어</th><th>교역품</th><th>재료(개수)</th><th>주간 한도</th></tr></thead><tbody>'
+            + ''.join(rows) + '</tbody></table></div>\n<!--goods:end-->')
+
 def run(root, check=False, log=print):
     docs = os.path.join(root.rstrip('/'), 'docs')
     bp = os.path.join(docs, 'barter/index.html'); gp = os.path.join(docs, 'guide/barter/index.html')
@@ -65,6 +83,9 @@ def run(root, check=False, log=print):
     rx = re.compile(r'<!--season6:start-->.*?<!--season6:end-->', re.S)
     assert len(rx.findall(gt)) == 1 and len(rx.findall(bt)) == 1, 'season6 표시가 가이드·물교 페이지에 하나씩 있어야 합니다'
     ng = rx.sub(lambda m: guide_block(D), gt); nb = rx.sub(lambda m: season_block(D, icons), bt)
+    gx = re.compile(r'<!--goods:start-->.*?<!--goods:end-->', re.S)
+    assert len(gx.findall(gt)) <= 1, 'goods 표시는 가이드에 하나만'
+    ng = gx.sub(lambda m: goods_block(D), ng)
     changed = []
     today = datetime.datetime.now(KST).date()
     if ng != gt:
