@@ -151,7 +151,7 @@ html[data-a2]:not(#_) body.a2l-barter .pvCap{margin-left:auto}
 html[data-a2]:not(#_) body.a2l-barter .pvRow select{max-width:100%;min-width:0}
 html[data-a2]:not(#_) body.a2l-barter .pvMeta{font-size:12.5px;padding-top:8px;border-top:1px solid var(--a2-border)}
 /* 루트 카드 */
-html[data-a2]:not(#_) body.a2l-barter .rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+html[data-a2]:not(#_) body.a2l-barter .rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
 html[data-a2]:not(#_) body.a2l-barter .rcards.one{grid-template-columns:minmax(0,1fr)}
 html[data-a2]:not(#_) body.a2l-barter .rcard{display:flex;flex-direction:column;min-width:0;padding:14px 16px 12px;border:1px solid var(--a2-border-strong);border-radius:12px;background:var(--a2-surface)}
 html[data-a2]:not(#_) body.a2l-barter .rcard.ed{border-color:var(--a2-accent-line);box-shadow:0 0 0 3px var(--a2-accent-soft)}
