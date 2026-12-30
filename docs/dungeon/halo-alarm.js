@@ -26,11 +26,11 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 const el=document.createElement('section');el.id='halo4';
 el.innerHTML=`<div class="hd"><h2>🔔 4관 신벌 헤일로</h2><div class="n" id="h4n">대기 중 · 전체 15분 잔여 시계</div><div class="t" id="h4t">15:00</div></div>
 <div class="bar" id="h4bar" title="15분 제한 진행"><i></i><b id="h4mk"></b></div>
-<div class="row"><button class="btn gold" id="h4go">▶ 시작</button><button class="btn" id="h4sync" title="지금 헤일로가 떴다면 눌러서 타이머 재정렬">⟳ 보정</button><button class="btn" id="h4m">+1</button><button class="btn" id="h4p">−1</button><button class="btn danger" id="h4x">■</button><span class="sp"></span><button class="btn" id="h4mute">${cfg.mute?'🔇':'🔈'}</button><button class="btn" id="h4test" title="테스트">🔊</button></div>
+<div class="row"><button class="btn gold" id="h4go">▶ 시작</button><span class="h4grp"><button class="btn" id="h4sync" title="지금 헤일로가 떴다면 눌러서 타이머 재정렬">지금 떴음</button><button class="btn" id="h4p" title="남은 시간을 1초 줄여요">1초 빨리</button><button class="btn" id="h4m" title="남은 시간을 1초 늘려요">1초 늦게</button></span><button class="btn danger" id="h4x">정지</button><span class="sp"></span><span class="h4grp"><button class="btn" id="h4mute">${cfg.mute?'소리 켜기':'음소거'}</button><button class="btn" id="h4test" title="알림 소리 미리 듣기">소리 테스트</button></span></div>
 <details open><summary>등장 시각표 · 설정</summary>
 <div class="tbl" id="h4tbl"></div>
 <div class="row"><label>간격<input type="number" id="h4i" min="10" max="300" value="${cfg.interval}">초</label><label>첫 등장(경과)<input type="number" id="h4f" min="0" max="120" value="${cfg.first}">초</label><label>미리<input type="number" id="h4pre" min="0" max="30" value="${cfg.pre}">초 전</label><label>볼륨<input type="range" id="h4v" min="0" max="1" step=".05" value="${cfg.vol}"></label><label><input type="checkbox" id="h4voice" ${cfg.voice?'checked':''}>음성</label></div>
-<div class="s" style="margin-top:4px">전투 시작에 [시작]. <b>전체 15분 잔여 시계</b>를 두고, 표의 잔여 시각(기본 14:53부터 ${cfg.interval}초마다)에 맞춰 알립니다. 어긋나면 [보정]. 백그라운드 탭에선 소리가 늦을 수 있어요.</div></details>`;
+<div class="s" style="margin-top:4px">전투 시작에 [시작]. <b>전체 15분 잔여 시계</b>를 두고, 표의 잔여 시각(기본 14:53부터 ${cfg.interval}초마다)에 맞춰 알립니다. 어긋나면 [지금 떴음]. 백그라운드 탭에선 소리가 늦을 수 있어요.</div></details>`;
 const anchor=document.querySelector('.toolbar')||document.querySelector('header');
 el.style.maxWidth='none';el.style.margin='10px 0 14px';anchor?anchor.after(el):document.body.prepend(el);
 const $=id=>el.querySelector('#'+id);
@@ -52,7 +52,7 @@ if(until<=cfg.pre&&k>0&&!beeped[idx+':'+k]){beeped[idx+':'+k]=1;if(k==cfg.pre)(k
 if(until<=0){alarm();count=idx+1;$('h4n').textContent=count+'회차 등장! 다음 '+((idx+1<sched.length)?fmt(remAt(sched[idx+1])):'끝')+' · 제한 '+fmt(left);idx++;paintTbl();beeped={}}
 else{$('h4n').textContent=(idx+1)+'회차까지 '+Math.max(0,k)+'초 (잔여 '+fmt(remAt(sched[idx]))+') · 제한 '+fmt(left)}}
 function begin(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();clearInterval(timer);beeped={};running=true;timer=setInterval(loop,100);loop()}
-function refreshHelp(){const s=el.querySelector('details .s');if(s)s.innerHTML='전투 시작에 [시작]. <b>전체 15분 잔여 시계</b>를 두고, 표의 잔여 시각(기본 '+fmt(remAt(cfg.first))+'부터 '+cfg.interval+'초마다)에 맞춰 알립니다. 어긋나면 [보정]. 백그라운드 탭에선 소리가 늦을 수 있어요.'}
+function refreshHelp(){const s=el.querySelector('details .s');if(s)s.innerHTML='전투 시작에 [시작]. <b>전체 15분 잔여 시계</b>를 두고, 표의 잔여 시각(기본 '+fmt(remAt(cfg.first))+'부터 '+cfg.interval+'초마다)에 맞춰 알립니다. 어긋나면 [지금 떴음]. 백그라운드 탭에선 소리가 늦을 수 있어요.'}
 $('h4go').onclick=()=>{sched=buildSched();idx=0;count=0;t0=Date.now();paintTbl();$('h4n').textContent='시작 · 다음 '+fmt(remAt(sched[0]))+' ('+sched.length+'회/15분)';begin()};
 $('h4sync').onclick=()=>{if(!sched.length)sched=buildSched();const i=Math.min(Math.max(0,idx),sched.length-1);const at=sched[i];t0=Date.now()-at*1000;count=i+1;idx=Math.min(i+1,sched.length);beeped={};paintTbl();$('h4n').textContent=count+'회차 기준 재정렬';begin()};
 $('h4m').onclick=()=>{if(!running)return;t0+=1000};$('h4p').onclick=()=>{if(!running)return;t0-=1000};
@@ -60,7 +60,7 @@ $('h4x').onclick=()=>stop('정지됨 · 전체 15분 잔여 시계');
 function rebuildIdle(){sched=buildSched();paintTbl();refreshHelp();if(!running)$('h4t').textContent='15:00'}
 $('h4i').onchange=e=>{cfg.interval=Math.max(10,+e.target.value||63);save();rebuildIdle()};$('h4f').onchange=e=>{cfg.first=Math.max(0,+e.target.value||0);save();rebuildIdle()};$('h4pre').onchange=e=>{cfg.pre=Math.max(0,+e.target.value||0);save()};
 $('h4v').oninput=e=>{cfg.vol=+e.target.value;save()};$('h4voice').onchange=e=>{cfg.voice=e.target.checked;save()};
-$('h4mute').onclick=e=>{cfg.mute=!cfg.mute;save();e.target.textContent=cfg.mute?'🔇':'🔈';if(cfg.mute&&window.speechSynthesis)speechSynthesis.cancel()};$('h4test').onclick=()=>{alarm();setTimeout(()=>cfg.pre==10?voice10():say('헤일로 '+cfg.pre+'초 전'),700)};
+$('h4mute').onclick=e=>{cfg.mute=!cfg.mute;save();$('h4mute').textContent=cfg.mute?'소리 켜기':'음소거';if(cfg.mute&&window.speechSynthesis)speechSynthesis.cancel()};$('h4test').onclick=()=>{alarm();setTimeout(()=>cfg.pre==10?voice10():say('헤일로 '+cfg.pre+'초 전'),700)};
 document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='h'||e.key=='H')$('h4sync').click()});
 sched=buildSched();paintTbl();refreshHelp();
 })();
