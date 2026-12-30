@@ -88,9 +88,9 @@ let VIEW = null;
 
 /* ---- 프리셋: 설정 조합만 저장(품목 목록은 저장 안 함). 선택 상태는 저장하지 않고 지금 설정과 비교해서 정함 */
 const PRESETS = [
-  { id: 'base', name: '기본 알파카', who: '1티어까지 전부, 고등급부터 차례로 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'high_tier', minTier: 0, scope: 'route' } },
+  { id: 'base', name: '고등급 먼저', who: '1티어까지 전부 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'high_tier', minTier: 0, scope: 'route' } },
   { id: 'two', name: '두 번만 돌기', who: '3티어 이상만, 덮개로 루트당 한 번에', cfg: { carrierId: 'alpaca', gm: true, cover: true, mode: 'high_tier', minTier: 3, scope: 'route' } },
-  { id: 'sweep', name: '전부 털기', who: '1티어까지 전부, 들르는 교역소 수를 줄여요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'min_travel', minTier: 0, scope: 'route' } }
+  { id: 'sweep', name: '덜 돌아다니기', who: '1티어까지 전부 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'min_travel', minTier: 0, scope: 'route' } }
 ];
 const UPK = 'mabiBarter.presets.v1', UP_MAX = 3;
 let UP = []; try { UP = JSON.parse(localStorage.getItem(UPK)) || []; if (!Array.isArray(UP)) UP = []; } catch (e) { UP = []; }
