@@ -140,6 +140,19 @@ html[data-a2]:not(#_) body.a2t-recipe .a2SortRow{display:flex;align-items:center
 html[data-a2]:not(#_) body.a2t-recipe .a2Lb{font-size:13px;font-weight:600;color:var(--a2-text-2)}
 html[data-a2]:not(#_) body.a2t-recipe .a2Cook .cook{background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;box-shadow:none!important}
 html[data-a2]:not(#_) body.a2t-recipe .a2RList .listBar{margin:0 0 10px}
+html[data-a2]:not(#_) body.a2t-recipe .a2ListHead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 12px}
+html[data-a2]:not(#_) body.a2t-recipe .a2ListHead .a2BoxH{margin:0!important;white-space:nowrap}
+html[data-a2]:not(#_) body.a2t-recipe .a2RList .a2ListHead .listBar{margin:0}
+html[data-a2]:not(#_) body.a2t-recipe .a2ListHead .a2SortRow{margin:0 0 0 auto;max-width:100%}
+@media (max-width:800px){
+ html[data-a2]:not(#_) body.a2t-recipe .a2RList .a2ListHead .listBar{flex:1 0 auto}
+ html[data-a2]:not(#_) body.a2t-recipe .a2ListHead .a2SortRow{margin-left:0}
+}
+@media (max-width:350px){
+ html[data-a2]:not(#_) body.a2t-recipe .a2ListHead .a2SortRow{width:100%;gap:6px 8px}
+ html[data-a2]:not(#_) body.a2t-recipe .a2ListHead .sortSeg{flex:1 1 100%;width:100%}
+ html[data-a2]:not(#_) body.a2t-recipe .a2ListHead .sortSeg button{flex:1 1 auto;padding-left:4px;padding-right:4px;white-space:nowrap}
+}
 html[data-a2]:not(#_) body.a2t-recipe .a2RList .chipRow button.on{border-color:var(--a2-accent)!important;background:var(--a2-accent-soft)!important;color:var(--a2-accent)!important}
 
 /* ---------- 경매장 ---------- */
