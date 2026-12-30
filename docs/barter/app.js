@@ -186,7 +186,7 @@ function renderX(){const f={sk:xSk};
  $('#xtra').innerHTML=SECS.map(([k,n,d])=>`<section class="bx xs${UI[k]?' open':''}" id="x-${k}"><div class="xsH" data-a="sec" data-s="${k}"><button type="button" class="bxFold" aria-expanded="${UI[k]?'true':'false'}" aria-label="${n} 펼치기·접기"><span class="chev" aria-hidden="true"></span></button><h2 class="bxT">${n}</h2><span class="mut">${k==='sk'?skProg():d}</span></div>${UI[k]?`<div class="xb">${f[k]()}</div>`:''}</section>`).join('')}
 function render(){checkReset();const c=C();
  $('#chars').innerHTML=S.chars.map((x,i)=>`<button class="${i===S.cur?'on':''}" data-a="char" data-i="${i}" title="우클릭/더블클릭: 이름 변경">${esc(x.name)}${S.chars.length>1?`<i class="cx" data-a="delChar" data-i="${i}" title="삭제">✕</i>`:''}</button>`).join('');
-  renderSeason();
+  renderSrv();renderSeason();
  renderDash();
  renderX();renderLayer();renderDetail();tickShip();updMatsBar()}
 // ---- 팝오버/모달
@@ -225,6 +225,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='matFold'){const bb=e.target.closest('button');if(bb&&bb!==b&&!bb.classList.contains('bxFold'))return;setMatFold(!UI.matFold);return}
   if(a==='s6ed'){UI.s6ed=!UI.s6ed;renderSeason();return}
  if(a==='inv'){invOpen();return}
+ if(a==='srv'){srvSet(b.dataset.v);return}
  if(a==='skf'){UI.skf=b.dataset.k;try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(x){}renderMats();return}
  if(a==='sec'){if(e.target.closest('a,input,select'))return;const k=b.dataset.s;UI[k]=!UI[k];try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(x){}renderX();return}
  if(a==='rtab'){const id=b.dataset.r,cur=selRoutes().map(x=>x.id);if(cur.includes(id)&&cur.length<2)return toast('최소 한 루트는 켜져 있어야 합니다');mut(()=>{S.routes=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id];S.route=S.routes[0]});return}
@@ -568,5 +569,25 @@ const feedTime=u=>{const d=new Date(u);return isNaN(d)?'?':d.toLocaleString('ko-
 async function loadPrices(){const ms0=Object.keys(need([...routeGoods(D.routes[0]),...routeGoods(D.routes[1])],false));
  try{const j=await loadFeed();const res={};for(const m of ms0){const e=j.prices[m];if(e&&e.min!=null)res[m]={p:e.min,count:e.count,volume:e.volume,volume24:e.volume24,trades:e.trades,trades24:e.trades24}}if(!Object.keys(res).length)throw new Error('empty');const t=Date.parse(j.updated)||Date.now();if(j.hotMinVolume!=null)feedHotMin=j.hotMinVolume;
   return mut(()=>{for(const[m,v]of Object.entries(res))S.prices[m]={p:v.p,src:'feed',t,count:v.count,volume:v.volume,volume24:v.volume24,trades:v.trades,trades24:v.trades24}},`공유 시세 ${Object.keys(res).length}종 (${feedTime(j.updated)} 기준)`)}catch(x){return toast('공유 시세를 불러오지 못했습니다 · 잠시 후 다시 시도하세요')}}
+// ---- 서버 선택(이 브라우저에만 저장, 서버로 보내지 않음). 시세(TQ 가격·판매 마을)·판매가(S.sale)·두카트 환산(S.drate)은 서버별로 따로.
+// 지금 서버 값은 늘 원래 자리(TQ·S)에 있고, 다른 서버 값은 SRVBK에 보관. 서버를 안 골랐을 때 입력한 값은 처음 고른 서버로 그대로 넘어감.
+// 고른 서버는 'mabi.server'에 서버 이름 그대로(류트/만돌린/하프/울프) 저장 — 나중에 다른 도구·자발적 시세 모으기에서 그대로 쓰면 됨.
+var SERVERS=['류트','만돌린','하프','울프'],SRVK='mabi.server',SRVBK='mabiBarter.srv.v1',TQ_SHARED=['_u','_r','_n','_w','_t'];
+var SRV=null;try{const v=localStorage.getItem(SRVK);if(SERVERS.includes(v))SRV=v}catch(e){}
+function srvBuckets(){try{return JSON.parse(localStorage.getItem(SRVBK))||{}}catch(e){return{}}}
+function srvTake(){const tq={};for(const k in TQ)if(!TQ_SHARED.includes(k))tq[k]=TQ[k];return{tq,sale:S.sale||{},drate:+S.drate||0}}
+function srvHasData(){return Object.keys(TQ).some(k=>!TQ_SHARED.includes(k)&&k!=='_sell')||Object.values(S.sale||{}).some(x=>x&&(+x.d||+x.g))||(+S.drate||0)>0}
+function srvLoad(n){for(const k of Object.keys(TQ))if(!TQ_SHARED.includes(k))delete TQ[k];Object.assign(TQ,(n&&n.tq)||{});S.sale=(n&&n.sale)||{};S.drate=+(n&&n.drate)||0}
+function srvSet(v){if(!SERVERS.includes(v)||v===SRV)return;const B=srvBuckets(),first=!SRV,had=srvHasData();
+ if(SRV)B[SRV]=srvTake();
+ if(!first||(B[v]&&!had))srvLoad(B[v]);
+ delete B[v];SRV=v;hist.length=0;
+ try{localStorage.setItem(SRVK,v);localStorage.setItem(SRVBK,JSON.stringify(B))}catch(e){}
+ tqSave();save();render();const tb=$('#tqBody');if(tb)tb.innerHTML=tqBody();
+ toast(first&&had?v+' 서버로 지금까지 입력한 시세·판매가를 옮겼어요':v+' 서버 시세·판매가로 바꿨어요');
+ document.dispatchEvent(new CustomEvent('mabi:server',{detail:{server:v}}))}
+function renderSrv(){const el=$('#srv');if(!el)return;
+ el.innerHTML=`<div class="srvG" role="group" aria-label="서버">${SERVERS.map(x=>`<button type="button" class="srvB${x===SRV?' on':''}" data-a="srv" data-v="${x}" aria-pressed="${x===SRV}">${x}</button>`).join('')}</div>${SRV?'':`<p class="srvHint">서버를 고르면 시세·판매가를 서버별로 따로 저장해요.${srvHasData()?' 지금 입력해 둔 값은 처음 고른 서버로 옮겨져요.':''}</p>`}`}
+window.mabiServer=()=>SRV;
 window.__barter={get S(){return S},plan,weekKey,render,exchange,parsePaste,migrate,setOpen:id=>{open=id;render()},setLayer,route,get UI(){return UI},HOT_MIN,get feedHotMin(){return feedHotMin},hotIcon,hotMat,hotMetric,invRecognize,invOpen};
 render();
