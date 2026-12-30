@@ -474,3 +474,8 @@ html[data-a2]:not(#_) body.a2l-dungeon #halo4 .t.warn{color:var(--a2-danger,#d64
 /* step4e: 헤일로 버튼 묶음 — 모바일에서 묶음 단위로 줄바꿈 */
 html[data-a2]:not(#_) body.a2l-dungeon #halo4 .row .h4grp{display:inline-flex;gap:5px;align-items:center;flex-wrap:nowrap}
 html[data-a2]:not(#_) body.a2l-dungeon #halo4 .row .btn{white-space:nowrap}
+
+/* 홈: 제목 상자 없이 설명 한 줄, 검색용 H1은 화면에서 숨김 */
+html[data-a2]:not(#_) body.a2l .a2Vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+html[data-a2]:not(#_) body.a2l-home .a2HomeLead{margin:2px 2px 16px!important;padding:0!important;font-size:14px!important;line-height:1.6!important;color:var(--a2-text-2)!important;background:none!important;border:0!important}
+@media (max-width:800px){html[data-a2]:not(#_) body.a2l-home .a2HomeLead{font-size:13.5px!important;margin:0 2px 12px!important}}
