@@ -26,15 +26,15 @@ def alba_block(docs):
     RE = '23:00'  # 공식 아카이빙 센터: 모든 알바 보고 마감 에린 23:00
     rows = ''.join(
         f'<tr><td>{reg(a["village"])}</td><td>{e(a["village"])}</td><td>{e(a["npc"])}</td><td>{e(shop.get(a["type"], "—"))}</td>'
-        f'<td>{a["start"]}~{a["end"]}</td><td>{a["report"]}~{RE}</td><td>{e(a.get("note") or "")}</td></tr>' for a in A)
+        f'<td>{a["start"]}~{a["end"]}</td><td>{a["report"]}부터</td><td>{e(a.get("note") or "")}</td></tr>' for a in A)
     nu = sum(1 for a in A if reg(a['village']) == '울라')
     return ('<!--albatime:start-->\n<h3>마비노기 알바 시간표는 어떻게 되나요?</h3>\n'
             f'<p>마비노기 알바는 NPC마다 정해진 모집 시간 안에 받고, 보고 시작 시각부터 에린 {RE}까지 보고합니다. 보고 마감은 모든 알바가 에린 {RE}로 같고, 이 시각을 넘기면 알바가 실패합니다. '
             f'예를 들어 {e(ex["village"])} {e(ex["npc"])}({e(shop.get(ex["type"], "—"))}) 알바는 에린 {ex["start"]}~{ex["end"]}에 받고 {ex["report"]}부터 {RE}까지 보고합니다. '
             f'알바 도우미가 다루는 {len(A)}곳(울라 {nu}곳)의 시간은 아래 표와 같습니다.</p>\n'
-            '<div class="tw"><table class="gt"><thead><tr><th>대륙</th><th>마을</th><th>NPC</th><th>업종</th><th>모집 시간</th><th>보고 시간</th><th>비고</th></tr></thead><tbody>'
+            '<p><b>모든 알바는 에린 23:00에 보고 마감됩니다.</b> 표의 보고 시간은 보고를 시작할 수 있는 시각입니다.</p>\n<div class="tw"><table class="gt"><thead><tr><th>대륙</th><th>마을</th><th>NPC</th><th>업종</th><th>모집 시간</th><th>보고 시간</th><th>비고</th></tr></thead><tbody>'
             + rows + '</tbody></table></div>\n'
-            '<p class="src">출처: 보고 마감은 <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4890806&amp;num=21" target="_blank" rel="noopener">마비노기 아카이빙 센터 아르바이트 안내</a> 기준이고, NPC별 모집·보고 시작 시각은 2023년 7월 PROCEED 개편 이후 자료와 대조했습니다. 게임 안 아르바이트 게시판 시간이 다르면 게시판을 따라 주세요.</p>\n'
+            '<p class="src">출처: 보고 마감은 <a href="https://mabinogi.nexon.com/page/archive/guide_view.asp?id=4890806&amp;num=21" target="_blank" rel="noopener">마비노기 아카이빙 센터 아르바이트 안내</a> 기준이고, NPC별 모집·보고 시작 시각은 게임 안 아르바이트 게시판과 대조하고 있습니다. 게임 안 아르바이트 게시판 시간이 다르면 게시판을 따라 주세요.</p>\n'
             '<!--albatime:end-->')
 
 def _recipes(docs):
