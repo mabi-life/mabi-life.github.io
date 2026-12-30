@@ -191,3 +191,106 @@ html[data-a2]:not(#_) nav.siteNav>#a2Badge{order:0}
  html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>.navTabs{order:3;flex:0 0 100%!important;justify-content:flex-start}
  html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.navDiscord{margin-left:auto!important}
 }
+
+/* 2단계 수정: 아이콘만 있는 토글·닫기·줄 안 조작은 상자 없이 표시 */
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star,html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr],html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx,html[data-a2]:not(#_):not(#__) body button.cookClose,html[data-a2]:not(#_):not(#__) body button.rmGoal,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"],html[data-a2]:not(#_):not(#__) body button#invX,html[data-a2]:not(#_):not(#__) body button#tqX,html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"],html[data-a2]:not(#_):not(#__) body button.pvPkX,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"],html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"],html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"],html[data-a2]:not(#_):not(#__) body button.ib,html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"],html[data-a2]:not(#_):not(#__) body button.wx{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;transform:none!important;color:var(--a2-muted)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;filter:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.cookClose:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.rmGoal:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button#invX:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button#tqX:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.pvPkX:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ib:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.wx:hover:not(:disabled){background:transparent!important;box-shadow:none!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:active,html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr]:active,html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx:active,html[data-a2]:not(#_):not(#__) body button.cookClose:active,html[data-a2]:not(#_):not(#__) body button.rmGoal:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"]:active,html[data-a2]:not(#_):not(#__) body button#invX:active,html[data-a2]:not(#_):not(#__) body button#tqX:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"]:active,html[data-a2]:not(#_):not(#__) body button.pvPkX:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"]:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"]:active,html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"]:active,html[data-a2]:not(#_):not(#__) body button.ib:active,html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"]:active,html[data-a2]:not(#_):not(#__) body button.wx:active{background:transparent!important;box-shadow:none!important;transform:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:disabled,html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr]:disabled,html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx:disabled,html[data-a2]:not(#_):not(#__) body button.cookClose:disabled,html[data-a2]:not(#_):not(#__) body button.rmGoal:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"]:disabled,html[data-a2]:not(#_):not(#__) body button#invX:disabled,html[data-a2]:not(#_):not(#__) body button#tqX:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"]:disabled,html[data-a2]:not(#_):not(#__) body button.pvPkX:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"]:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"]:disabled,html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"]:disabled,html[data-a2]:not(#_):not(#__) body button.ib:disabled,html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"]:disabled,html[data-a2]:not(#_):not(#__) body button.wx:disabled{opacity:.4!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:22px!important;min-width:22px!important;height:20px!important;min-height:0!important;margin:0 4px 0 2px!important;padding:0!important;border-radius:0!important;font-size:18px!important;line-height:20px!important;vertical-align:middle!important;position:relative;top:-1px;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star{--a2-star:#e5b52e}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body.a2t-alba button.star{--a2-star:#f7c948}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on,html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover,html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:hover{color:var(--a2-star)!important;}
+html[data-a2]:not(#_):not(#__) body span.fs{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--a2-muted)!important;-webkit-text-fill-color:currentColor!important;transform:none!important;}
+html[data-a2]:not(#_):not(#__) body span.fs.on,html[data-a2]:not(#_):not(#__) body span.fs:hover{color:#c28f0a!important;}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body span.fs:is(.on,:hover){color:#f7c948!important}
+html[data-a2]:not(#_):not(#__) body span.fs:focus-visible{outline:2px solid var(--a2-accent)!important;outline-offset:2px;}
+
+/* 알바 완료 체크: 눌린 네모 칸, 체크하면 강조색 */
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;border:1px solid var(--a2-border-strong)!important;border-radius:5px!important;background:var(--a2-input)!important;box-shadow:var(--a2-inset)!important;color:#fff!important;font-size:14px!important;font-weight:700!important;line-height:1!important;vertical-align:middle!important;transform:none!important;filter:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba tr.thin button.chk{width:20px!important;height:20px!important;min-width:20px!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk:hover{border-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk.on,html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk.on:hover{background:var(--a2-pri-bot)!important;border-color:var(--a2-pri-line)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba tr.grp .ga{color:var(--a2-muted)!important;}
+
+/* 스케줄: 이전 청록색을 A2 파랑으로 통일 */
+html[data-a2]:not(#_):not(#__) body.a2t-schedule{--ac:var(--a2-accent)!important;--gd:var(--a2-text-2)!important}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scNext{flex-wrap:wrap;min-height:40px;margin:0 0 12px!important;padding:9px 12px!important;background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-md)!important;box-shadow:none!important;color:var(--a2-text-2)!important;line-height:1.5;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scNext .mu{color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scNext b{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #scUp > li.em{display:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay{background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-md)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay.today,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay.today{border:1px solid var(--a2-accent)!important;background:linear-gradient(var(--a2-accent-soft),var(--a2-accent-soft)),var(--a2-surface)!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay:not(.today):hover{border-color:var(--a2-accent-line)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay h3{color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay h3 b{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay.today h3 b{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay.today h3 span{color:var(--a2-accent)!important;font-weight:700;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay.today .d{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay .badge{background:var(--a2-pri-bot)!important;color:#fff!important;}
+@media(max-width:560px){html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay .badge{display:none!important}}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn:not(.pri):not(.on):not(.dan){background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border:1px solid var(--a2-btn-line)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn:not(.pri):not(.on):not(.dan):hover{border-color:var(--a2-accent)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.pri,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.on{background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;border-color:var(--a2-pri-line)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.25)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.pri:hover{filter:brightness(1.04);}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.dan,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.on.no{background:var(--a2-danger-soft)!important;border:1px solid var(--a2-danger)!important;color:var(--a2-danger)!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scViewToggle{border:1px solid var(--a2-border)!important;background:var(--a2-surface-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scViewToggle .scBtn:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule select,html[data-a2]:not(#_):not(#__) body.a2t-schedule input:not([type=checkbox]):not([type=radio]),html[data-a2]:not(#_):not(#__) body.a2t-schedule textarea{background:var(--a2-input)!important;border-color:var(--a2-border-strong)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule select:focus,html[data-a2]:not(#_):not(#__) body.a2t-schedule input:focus,html[data-a2]:not(#_):not(#__) body.a2t-schedule textarea:focus{border-color:var(--a2-accent)!important;outline:2px solid var(--a2-accent);outline-offset:1px;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule input[type=checkbox],html[data-a2]:not(#_):not(#__) body.a2t-schedule input[type=radio]{accent-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scGrid fieldset{border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #fDays label{border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #fDays label:has(input:checked){border-color:var(--a2-accent)!important;background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scUp li:not(.em):not(.more),html[data-a2]:not(#_):not(#__) body.a2t-schedule .scAll li:not(.em){background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-md)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scUp li .left{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .tag{background:var(--a2-surface)!important;border:1px solid var(--a2-border-strong)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .tag.fix{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important;color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv{background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-sm)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv i{color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv.one{background:var(--a2-surface)!important;border-color:var(--a2-border-strong)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv.skip{border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #scToast{background:var(--a2-text)!important;color:var(--a2-surface)!important;}
+
+/* 분배·레시피·경매장에 남은 이전 강조색: 일반 UI만 A2로 통일 */
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),html[data-a2]:not(#_):not(#__) body.a2t-bunbae select,html[data-a2]:not(#_):not(#__) body.a2t-bunbae textarea{background:var(--a2-input)!important;border-color:var(--a2-border-strong)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae input:focus,html[data-a2]:not(#_):not(#__) body.a2t-bunbae select:focus,html[data-a2]:not(#_):not(#__) body.a2t-bunbae textarea:focus{border-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn:not(.on):not(.gold):not(#delBtn){background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border:1px solid var(--a2-btn-line)!important;color:var(--a2-text-2)!important;box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge),0 3px 5px var(--a2-btn-drop)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn:not(.on):not(.gold):not(#delBtn):hover{border-color:var(--a2-accent)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn.on,html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn.gold{background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;border-color:var(--a2-pri-line)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.25)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .res div{background:var(--a2-surface-2)!important;border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .res .big{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .res .big b{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae #pick{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .cp td,html[data-a2]:not(#_):not(#__) body.a2t-bunbae .cp th{border-bottom-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae tr.best td{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae tr.sel td{background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .chip.sel{background:var(--a2-pri-bot)!important;border-color:var(--a2-pri-line)!important;color:#fff!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .chip.sel .x{color:#fff!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .chip.it.on{border-color:var(--a2-accent)!important;color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .cookHd{border-bottom-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .cookHd b{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .chips button:not(.on){background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border-color:var(--a2-btn-line)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .chips button:not(.on):hover{border-color:var(--a2-accent)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .chips button.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg{border-color:var(--a2-border-strong)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg button:not(:last-child){border-right-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg button:not(.on){color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg button:not(.on):hover{background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .pCell.main{border-color:var(--a2-accent-line)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .feeBtn{color:var(--a2-accent)!important;border-color:var(--a2-accent-line)!important;background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction button.chip{background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border-color:var(--a2-btn-line)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction button.chip:hover{border-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction button.chip.on{background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;border-color:var(--a2-pri-line)!important;color:#fff!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .blk h4{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction #info > b{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .full{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .hotKind{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important;color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .lv button{background:var(--a2-surface-2)!important;color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .lv button:hover{background:var(--a2-surface-3)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .lv button.top{outline:1px solid var(--a2-accent)!important;background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction #mod .box{background:var(--a2-surface)!important;border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction #mod h5{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .eHot{padding:9px 12px!important;background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-md)!important;color:var(--a2-text-2)!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .eHot small{color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:is(.on,:hover,:active),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:not(:disabled){color:var(--a2-star)!important}
