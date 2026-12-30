@@ -99,3 +99,5 @@ html[data-theme="light"] input[type="time"]::-webkit-calendar-picker-indicator,
 html[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator{
   opacity:1
 }
+/* 일정 추가 폼이 왼쪽 좁은 칸에 열릴 때 한 줄씩 */
+.a2L .scGrid{grid-template-columns:1fr}.a2L .scGrid>*{min-width:0;grid-column:1/-1}.a2L #fDays{display:flex;flex-wrap:wrap;gap:6px}

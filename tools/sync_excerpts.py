@@ -42,6 +42,8 @@ def ld(items):
     o={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":plain(q),"acceptedAnswer":{"@type":"Answer","text":plain(a)}} for q,a in items]}
     return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+'</script>'
 changed=season6.run(REPO,check=CHECK)
+import guide_tables
+changed+=guide_tables.run(REPO,check=CHECK)
 for tool,g in MAP.items():
     gp=ROOT+'guide/'+g+'/index.html'; tp=ROOT+tool+'/index.html'
     items=pairs(open(gp,encoding='utf-8').read(),tool)
