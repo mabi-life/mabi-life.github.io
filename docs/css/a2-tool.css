@@ -276,3 +276,48 @@ html[data-a2]:not(#_) body.a2t-auction .hotGrid{grid-template-columns:repeat(aut
 html[data-a2]:not(#_) body.a2t-auction .hotCard{min-width:0;max-width:100%}
 /* 요약 줄 숫자 금색 → A2 파랑 */
 html[data-a2]:not(#_) body.a2t-auction .aucPanel .info b{color:var(--a2-accent)!important}
+
+/* ===== 4단계 수정 (step4c): 알바 보고 가능 → ★ 즐겨찾기만 짧은 띠, 루트 프리셋 ===== */
+html[data-a2]:not(#_) body.a2t-alba .albaGrid{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"top" "strip" "rail" "main" "faq"!important}
+html[data-a2]:not(#_) body.a2t-alba .albaGrid>.rail{grid-area:rail;position:static!important;padding:10px 14px!important;overflow:visible!important}
+html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn{display:none!important}
+html[data-a2]:not(#_) body.a2t-alba .rail .rh{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--a2-text)}
+html[data-a2]:not(#_) body.a2t-alba .rail .rh b{font-weight:600;color:var(--a2-muted);font-variant-numeric:tabular-nums}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvWrap{display:flex;flex-wrap:wrap;gap:6px 22px}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvGrp{display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1 1 320px}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvLb{flex:none;font-size:13px;font-weight:700;line-height:26px;white-space:nowrap}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvGrp.ok .fvLb{color:var(--a2-success)}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvGrp.soon .fvLb{color:var(--a2-warn)}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvList{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvChip{display:inline-flex;align-items:baseline;gap:5px;max-width:100%;padding:2px 9px;border-radius:var(--a2-r-sm);border:1px solid var(--a2-border);background:var(--a2-surface-2);font-size:13px;line-height:20px;color:var(--a2-text);white-space:nowrap}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvChip.ok{border-color:rgba(47,140,80,.45)}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvChip.soon{border-color:rgba(190,140,30,.5)}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvChip b{font-weight:700}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvChip i{font-style:normal;color:var(--a2-muted);font-size:12px}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvChip em{font-style:normal;color:var(--a2-text-2);font-variant-numeric:tabular-nums;font-size:12.5px}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvNone{line-height:26px;color:var(--a2-muted);font-size:13px}
+html[data-a2]:not(#_) body.a2t-alba .rail :is(.fvEmpty,.fvNote){margin:0;font-size:13px;color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2t-alba .rail .fvNote{margin-top:6px;font-size:12.5px}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-alba .albaGrid>.rail{padding:10px 12px!important}
+  html[data-a2]:not(#_) body.a2t-alba .rail .fvGrp{flex-basis:100%}
+}
+/* 프리셋 팝업 */
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetList{display:flex;flex-direction:column;gap:8px}
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetRow{display:flex;align-items:center;gap:10px}
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetBtn{flex:1 1 auto;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:center;gap:2px;height:auto!important;min-height:52px;padding:8px 14px!important;text-align:left;cursor:pointer}
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetBtn b{font-size:14.5px;color:var(--a2-text)}
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetBtn span{font-size:12.5px;font-weight:500;color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetLink{flex:none;font-size:13px;color:var(--a2-accent)!important;text-decoration:none;white-space:nowrap}
+html[data-a2]:not(#_) body.a2t-alba #pCombo .presetLink:hover{text-decoration:underline}
+@media (max-width:480px){
+  html[data-a2]:not(#_) body.a2t-alba #pCombo .presetRow{flex-wrap:wrap;gap:4px 10px}
+  html[data-a2]:not(#_) body.a2t-alba #pCombo .presetBtn{flex-basis:100%}
+}
+@media (max-width:480px){
+  html[data-a2]:not(#_) body.a2t-alba #pCombo{left:12px!important;right:12px!important;width:auto!important;max-width:none!important}
+}
+/* 모바일: 팝업 top 60px가 두 줄 상단 메뉴(약 155px, z-index 1000) 밑에 깔려 제목이 가려짐 → 프리셋 팝업만 메뉴 아래로 */
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-alba #pCombo{top:164px!important;z-index:1001!important;max-height:calc(100vh - 176px)!important}
+}

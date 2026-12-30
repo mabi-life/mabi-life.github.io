@@ -113,19 +113,22 @@ function seqPlan(c,B,maxN=60){const now=erinAbs();let t=now;const used=new Set()
 function inWin(j,n){if(!j.start||!j.end)return false;const a=toM(j.start),e=toM(j.end);return e>a?n>=a&&n<e:(n>=a||n<e)}
 function miniBar(j){if(!j.start||!j.end)return'';const n=erinMin(),a=toM(j.start),e=toM(j.end),P=v=>(v/1440*100).toFixed(2)+'%';const sg=e>a?`<span class="seg" style="left:${P(a)};width:${P(e-a)}"></span>`:`<span class="seg" style="left:${P(a)};width:${P(1440-a)}"></span><span class="seg" style="left:0;width:${P(e)}"></span>`;return `<div class="miniBar${inWin(j,n)?' on':''}" title="수주 ${j.start}–${j.end} · 지금 에린 ${hm(n)}">${sg}<span class="needle" style="left:${P(n)}"></span></div>`}
 function renderRail(c){const el=$('#rail');if(!el)return;const n=erinMin(),SOON=120,dd=(a,b)=>((b-a)%1440+1440)%1440;
- const base=S.jobs.filter(j=>!j.avoid&&!c.done.includes(j.id)&&(S.seqAll||isUla(j))&&(!S.favOnly||j.fav));const it=[];
+ /*step4c: 즐겨찾기(★)한 알바만, 00~24 축·안쪽 스크롤 없이 짧은 띠로. 보고 가능/곧 보고 판정은 예전 타임라인과 같음*/
+ const favs=S.jobs.filter(j=>j.fav);
+ const base=favs.filter(j=>!j.avoid&&!c.done.includes(j.id)&&(S.seqAll||isUla(j)));const it=[];
  base.forEach(j=>{const p=repOf(j);if(!p)return;const a=toM(p.r);if(a==null)return;const b=toM(p.e);const on=b==null?n>=a:(a<=b?n>=a&&n<b:n>=a||n<b);
   let k=null;if(on)k='ok';else if(dd(n,a)>0&&dd(n,a)<=SOON)k='soon';if(!k)return;
-  const s0=on?n-dd(a,n):n+dd(n,a),e0=b==null?s0+1440-a:s0+dd(a,b);it.push({j,k,a,s:s0,e:e0,p})});
- const mk=k=>{const L=it.filter(x=>x.k===k).sort((x,y)=>x.s-y.s),G=[];L.forEach(x=>{const g=G[G.length-1];if(g&&x.s<g.e){g.L.push(x);g.e=Math.max(g.e,x.e)}else G.push({k,L:[x],s:x.s,e:x.e,a:x.a})});return G};
- const G=[...mk('ok'),...mk('soon')];let h='<div class="rh"><span>보고 가능</span><b>에린 '+hm(n)+'</b></div><div class="ax">';
- for(let t=0;t<=24;t+=3)h+=`<div class="tk" style="top:${t/24*100}%">${String(t).padStart(2,'0')}</div>`;
- h+=`<div class="nl" style="top:${n/1440*100}%"><span>${hm(n)}</span></div>`;
- if(!G.length)h+='<div class="emp" style="position:absolute;top:'+(n/1440*100)+'%;left:8px;margin-top:6px">지금 보고 가능한 알바 없음</div>';
- G.forEach((g,gi)=>{const by={};g.L.forEach(x=>{(by[x.a]=by[x.a]||[]).push(x)});const ks=Object.keys(by).map(Number).sort((x,y)=>dd(g.a,x)-dd(g.a,y));
-  h+=`<div class="bl ${g.k}" data-a="${g.a}" data-d="${g.e-g.s}"><div class="cap">${g.k==='ok'?'보고 가능':'곧 보고'} · ${g.L.length}</div><div class="slots">`+ks.map(a=>`<div class="slot"><div class="st">${hm(a)}~</div>`+by[a].map(x=>`<div class="it" title="${x.j.village} ${x.j.npc} · 보고 ${x.p.r}~${x.p.e||''}">${shopOf(x.j)||x.j.npc} <i>${x.j.village}${x.p.e?' ~'+x.p.e:''}</i></div>`).join('')+'</div>').join('')+'</div></div>'});
- const sc={};el.querySelectorAll('.bl').forEach(b=>{const q=b.querySelector('.slots');if(q&&q.scrollTop)sc[b.className+'@'+b.dataset.a]=q.scrollTop});el.innerHTML=h+'</div>';const ax=el.querySelector('.ax');if(matchMedia('(max-width:900px)').matches)return;const H=ax.clientHeight;let y=-1e9;
- const ln=[];[...ax.querySelectorAll('.bl')].map(b=>{const a=+b.dataset.a,d=Math.min(+b.dataset.d||0,1440-a);return{b,t:a/1440*H,h:d/1440*H}}).sort((p,q)=>p.t-q.t).forEach(o=>{const ch=Math.min(o.b.querySelector('.cap').offsetHeight+44,H);let t=Math.min(o.t,Math.max(0,H-ch));const hh=Math.min(H-t,Math.max(o.h-(t-o.t),ch));let L=ln.findIndex(e=>e<=t+1);if(L<0){L=ln.length;ln.push(0)}ln[L]=t+hh;o.b.style.top=(t/H*100)+'%';o.b.style.height=(hh/H*100)+'%';o.L=L;o.b._L=L});const nL=ln.length;if(nL>1)ax.querySelectorAll('.bl').forEach(b=>{b.style.left='calc(8px + '+(b._L*(100/nL))+'%)';b.style.right=((nL-1-b._L)*(100/nL))+'%'});el.querySelectorAll('.bl').forEach(b=>{const v=sc[b.className+'@'+b.dataset.a],q=b.querySelector('.slots');if(v&&q)q.scrollTop=v})}
+  const s0=on?n-dd(a,n):n+dd(n,a);it.push({j,k,a,s:s0,p})});
+ const seq=S.manualSeq||[];const ord=x=>{const i=seq.indexOf(x.j.id);return i<0?1e6:i};
+ const pick=k=>it.filter(x=>x.k===k).sort((x,y)=>seq.length?(ord(x)-ord(y)||x.s-y.s):x.s-y.s);
+ const chip=(x,k)=>`<span class="fvChip ${k}" title="${x.j.village} ${x.j.npc} · 보고 ${x.p.r}~${x.p.e||''}"><b>${x.j.npc}</b><i>${x.j.village}</i><em>${k==='ok'?(x.p.e?'~'+x.p.e+' 마감':'보고 가능'):x.p.r+'부터'}</em></span>`;
+ let h=`<div class="rh"><span>★ 즐겨찾기 보고</span><b>에린 ${hm(n)}</b></div>`;
+ if(!favs.length)h+='<p class="fvEmpty">★를 누른 알바만 여기에 모여요. 자주 하는 알바의 ☆를 눌러 두거나, 「프리셋」에서 루트를 골라 보세요.</p>';
+ else{const ok=pick('ok'),soon=pick('soon');
+  const grp=(k,L,lb)=>`<div class="fvGrp ${k}"><span class="fvLb">${lb} <b>${L.length}</b></span><span class="fvList">${L.length?L.map(x=>chip(x,k)).join(''):'<span class="fvNone">없음</span>'}</span></div>`;
+  h+=`<div class="fvWrap">${grp('ok',ok,'보고 가능')}${grp('soon',soon,'곧 보고')}</div>`;
+  const rest=favs.length-base.length;if(rest>0)h+=`<p class="fvNote">완료했거나 안 함으로 둔 즐겨찾기 ${rest}개는 빠졌어요.</p>`}
+ el.innerHTML=h}
 function renderNowOpen(c){const n=erinMin(),L=[...new Set(S.jobs.filter(j=>!j.avoid&&!c.done.includes(j.id)&&(S.seqAll||isUla(j))&&(!S.favOnly||j.fav)&&inWin(j,n)).map(shopOf).filter(Boolean))];$('#nowOpen').innerHTML='<span class="lb">지금 수주</span>'+(L.length?L.map(x=>`<span class="chip">${x}</span>`).join(''):'<span>지금 수주 가능한 알바 없음</span>')}
 function render(){const B=budget(),c=ch(),ids=expandedSet(B),f=focus(c,ids);
  {const i=bIdx(),fa=isFriAuto(),fo=S.friOv&&S.friOv.d===kstKey();$('#buffs').innerHTML=`<span class="chip on" title="${BUFFFULL[i]} · 등급별 240/360/600 × 배율">생활 ×${S.set.mult[i]}</span><button class="chip${isFri()?' on':''}" data-fri="1" title="KST ${S.set.reset||'07:00'} 기준 자동 감지 · 클릭=오늘만 수동 전환">금요일 ${fo?'(수동)':'(자동)'}</button><button class="chip${paeaOn()?' on':''}" data-paea="1" title="서버 게이지 100% 후 7일 — 캐릭터창 아르바이트 탭 확인">파에아${paeaOn()?' D-'+paeaLeft():' 활성'}</button>`}
@@ -147,8 +150,18 @@ function render(){const B=budget(),c=ch(),ids=expandedSet(B),f=focus(c,ids);
  fold('hid','안 함',hid);
  $('#list').innerHTML=html;$('#editBar').classList.toggle('hid',!edit);
  if(!$('#pSet').classList.contains('hid'))renderSet();if(!$('#pPrice').classList.contains('hid'))renderPrice();if(!$('#pCombo').classList.contains('hid'))renderCombo()}
-function renderCombo(){const B=budget();const rows=S.jobs.map(j=>({j,b:best(j,B),m:mixOf(j,B)})).filter(x=>x.b&&x.m.gold>x.b.g).sort((a,b)=>b.m.gold-a.m.gold);
- $('#pCombo').innerHTML=`<b>조합 계산 · 등급별 P ×${mul()}</b><div class="mu" style="font-size:13.5px;margin:4px 0 10px">한 NPC 보상을 섞어 포인트를 다 쓸 때 (단일 최고보다 나은 것만)</div>${rows.map(x=>`<div class="row combo"><label>${x.j.npc}</label><span style="flex:1;font-size:14px">${x.m.pick.map(([r,n])=>r.item+'×'+n).join(' + ')}</span><span class="gold">+${fmt(x.m.gold)}</span><span class="mu">${jb(x.j)}P · 남음 ${x.m.left}</span></div>`).join('')||'<div class="mu">없음</div>'}`}
+/*step4c: 조합 계산 → 루트 프리셋. 블로그 글의 루트 순서대로 ★와 수동 순서를 맞춤 (공유 링크 적용과 같은 change() 경로, 안 함·완료·등급은 그대로)*/
+const PRESETS=[
+ {id:'r13',name:'13개 마을 루트',desc:'13곳 · 기본 알바 루트',url:'https://blog.naver.com/forgetwulf/224508464009',ids:['Deian','Ferghus','Dilys','Hans','Del','Eavan','Simon','Glenis','Aeira','Nerys','Eabha','Sion','Ascon']},
+ {id:'r9',name:'9개 루트 (물교 재료용)',desc:'9곳 · 물교 재료 보상 위주',url:'https://blog.naver.com/forgetwulf/224534726527',ids:['Tracy','Dilys','Ferghus','Simon','Glenis','Aeira','Lery','Eabha','Sion']}];
+function renderCombo(){const cur=S.jobs.filter(j=>j.fav);
+ $('#pCombo').innerHTML=`<b>루트 프리셋</b><div class="mu" style="font-size:13.5px;margin:4px 0 10px">고르면 ★ 즐겨찾기가 그 루트의 알바로 바뀌고, 목록도 루트 순서로 정렬돼요.</div><div class="presetList">${PRESETS.map(p=>`<div class="presetRow"><button type="button" class="presetBtn" data-preset="${p.id}"><b>${p.name}</b><span>${p.desc}</span></button><a class="presetLink" href="${p.url}" target="_blank" rel="noopener">루트 설명 보기</a></div>`).join('')}</div><div class="mu presetCur" style="font-size:13px;margin-top:10px">지금 ★ ${cur.length}개${S.manualSeq&&S.manualSeq.length?' · 수동 순서 사용 중':' · 자동 순서'} · 바꾼 뒤 Ctrl+Z로 되돌릴 수 있어요.</div>`}
+function presetApply(id){const p=PRESETS.find(x=>x.id===id);if(!p)return;const ids=p.ids.filter(i=>S.jobs.some(j=>j.id===i));
+ if(ids.length!==p.ids.length)console.warn('preset missing',p.id,p.ids.filter(i=>!ids.includes(i)));
+ const cur=S.jobs.filter(j=>j.fav);
+ if(cur.length&&!confirm(`지금 ★ 즐겨찾기 ${cur.length}개를 「${p.name}」 ${ids.length}개로 바꿀까요?\n목록 순서도 이 루트 순서가 돼요. (Ctrl+Z로 되돌리기)`))return;
+ const F=new Set(ids);change(()=>{S.jobs.forEach(j=>{j.fav=F.has(j.id)});S.manualSeq=ids.slice()},`「${p.name}」 적용 · ★ ${ids.length}개 (Ctrl+Z 되돌리기)`);
+}
 function renderSet(){const s=S.set;$('#pSet').innerHTML=`<b>⚙ 설정</b>
  <div class="row"><label>기본 포인트</label><span class="mu" style="font-size:13.5px">등급이 한도를 정함 (초급240·중급360·고급600)</span></div>
  ${s.names.map((n,i)=>`<div class="row"><label>${n} 배율</label><input data-mult="${i}" type="number" step="0.05" value="${s.mult[i]}" style="width:90px"><span class="mu">= ${Math.round(s.base*s.mult[i])}P</span></div>`).join('')}
@@ -302,6 +315,7 @@ function routeApply(r){const H=new Set(r.hid),F=new Set(r.fav);
 const routeURL=()=>location.origin+'/a/#'+routeCode();
 function routeShare(){const u=routeURL();const done=()=>toast('나만의 알바 링크 복사됨');if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt('나만의 알바 공유 링크',u));else prompt('나만의 알바 공유 링크',u)}
 function routeImport(){const v=prompt('받은 나만의 알바 링크 또는 코드를 붙여 넣으세요\n(접기·★·순서만 바뀜, 완료 체크·등급·설정은 그대로)');if(!v)return;const r=routeParse(v);if(!r)return toast('나만의 알바 코드를 읽을 수 없음');routeApply(r)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-preset]');if(!t)return;presetApply(t.dataset.preset)});
 document.addEventListener('click',e=>{const t=e.target.closest('#bRShare,#bRImp');if(!t)return;t.id==='bRShare'?routeShare():routeImport()});
 (()=>{const r=routeParse(location.hash)||routeParse(location.href);if(!r)return;history.replaceState(null,'',location.pathname+location.search);
  if(confirm(`공유받은 나만의 알바를 적용할까요?\n접기 ${r.hid.length} · ★ ${r.fav.length} · 순서 ${r.seq.length}개\n(접기·즐겨찾기·순서만 바뀜 · Ctrl+Z로 되돌리기)`))routeApply(r)})();

@@ -20,6 +20,7 @@ function mirror(){document.querySelectorAll("[data-a2-mirror]").forEach(function
 var FOLD_KEY="mabi-a2-alba-fold.v1";
 function albaRailFold(){
   var rail=document.getElementById("rail");if(!rail||!document.body.classList.contains("a2t-alba"))return;
+  return;/*step4c: 보고 가능 띠가 ★ 즐겨찾기만 짧게 보여 주므로 모바일 접기 버튼은 쓰지 않음*/
   var mq=window.matchMedia("(max-width:800px)");
   var open=false;try{open=localStorage.getItem(FOLD_KEY)==="open"}catch(e){}
   var btn=document.createElement("button");btn.type="button";btn.className="a2RailBtn a2-plain";btn.setAttribute("aria-controls","rail");

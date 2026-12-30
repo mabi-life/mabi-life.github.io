@@ -402,3 +402,14 @@ html[data-a2]:not([data-theme="light"]) body.a2l-dungeon .legend i.oh{border-col
   html[data-a2]:not(#_) body.a2l-horn #hList{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 }
 html[data-a2]:not(#_) body.a2l-horn #hUpd{word-break:keep-all;line-height:1.5}
+
+/* ===== 4단계 수정 (step4c): 홈 업데이트 내역을 왼쪽 「도우미 바로 열기」 아래로, 별자리 순위 이름 잘림 수정 ===== */
+html[data-a2]:not(#_) body.a2l-home .a2HomeMain>.upd{max-width:none!important;margin:0!important;padding:16px 18px!important;background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;color:var(--a2-text-2)!important}
+/* 320px 오른쪽 칸에서 3칸이면 다섯 글자 별자리(물고기자리·쌍둥이자리)가 칸 밖으로 나감 → 2칸씩 6줄 */
+html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:column!important;grid-template-rows:repeat(6,auto)!important;gap:4px 8px!important}
+html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank li{grid-template-columns:18px minmax(0,1fr)!important;gap:6px!important;padding:3px 8px!important;min-width:0}
+html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank .sg{white-space:nowrap;overflow:visible;min-width:0}
+html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank .it{display:none!important}
+@media (max-width:359px){
+  html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank li{padding:3px 6px!important;gap:4px!important;font-size:12px}
+}
