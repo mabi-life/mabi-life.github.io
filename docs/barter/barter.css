@@ -386,4 +386,5 @@ html[data-a2]:not(#_) body.a2l-barter .dhd .dSell select{max-width:260px;height:
 html[data-a2]:not(#_) body.a2l-barter .dbk{z-index:1100}
 html[data-a2]:not(#_) body.a2l-barter .dbox{z-index:1101;box-sizing:border-box}
 @media (max-width:800px){html[data-a2]:not(#_) body.a2l-barter .dbox{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 24px)}
- html[data-a2]:not(#_) body.a2l-barter .dbox .rt{min-width:880px}html[data-a2]:not(#_) body.a2l-barter .dbox .gnm{min-width:130px}}
+ html[data-a2]:not(#_) body.a2l-barter .dbox .rt{min-width:1180px}html[data-a2]:not(#_) body.a2l-barter .dbox .gnm{min-width:130px}}
+html[data-a2]:not(#_) body.a2l-barter .pSel{white-space:nowrap;flex:none}
