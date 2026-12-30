@@ -205,3 +205,19 @@ html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn{display:none}
   html[data-a2]:not(#_) body.a2t-alba .rail.a2RailFold>*:not(.a2RailBtn){display:none!important}
   html[data-a2]:not(#_) body.a2t-alba .rail.a2RailOpen>.a2RailBtn{margin:0 0 8px}
 }
+
+/* 3단계: 모바일 알바 표 — 시간 칸이 좁아 06:00–15:00이 끊기고 오른쪽 완료 체크가 잘리던 것 */
+@media (max-width:600px){
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) .a2Scroll table{table-layout:fixed!important;width:100%!important}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:is(td,th){padding-left:6px!important;padding-right:6px!important}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:first-child{width:41%}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:nth-child(3){width:34%}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:nth-child(5){width:25%}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) :is(thead tr,tr.job)>:nth-child(6){width:30px}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.tm{padding-left:4px!important;white-space:nowrap!important}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.tm .rp{white-space:normal}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.tm :is(.sq,.miniBar,.rp){white-space:normal!important}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.tm .sq{display:block}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.ac{padding-right:6px!important;padding-left:2px!important}
+  html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.tm button.star{padding-right:3px!important;margin-left:-2px}
+}

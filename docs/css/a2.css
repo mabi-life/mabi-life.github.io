@@ -294,3 +294,7 @@ html[data-a2]:not(#_):not(#__) body.a2t-auction #mod h5{color:var(--a2-text)!imp
 html[data-a2]:not(#_):not(#__) body.a2t-auction .eHot{padding:9px 12px!important;background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-md)!important;color:var(--a2-text-2)!important;box-shadow:none!important;}
 html[data-a2]:not(#_):not(#__) body.a2t-auction .eHot small{color:var(--a2-muted)!important;}
 html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:is(.on,:hover,:active),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:not(:disabled){color:var(--a2-star)!important}
+
+/* 3단계: 숫자 폭을 고정(가격·골드·수량·개수·타이머·숫자 입력칸). 글꼴은 Pretendard 그대로 */
+html[data-a2]:not(#_) body{font-variant-numeric:tabular-nums}
+html[data-a2]:not(#_) body :is(input,select,textarea,button,table,svg text){font-variant-numeric:tabular-nums}
