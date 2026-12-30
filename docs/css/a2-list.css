@@ -335,3 +335,69 @@ html[data-a2]:not(#_) body.a2l-home .fortune .ftRank li:hover{border-color:var(-
 html[data-a2]:not(#_) body.a2l-home .fortune .ftRank li.r1{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important}
 html[data-a2]:not(#_) body.a2l-home .fortune .ftRank li.r1 .no{color:var(--a2-accent)!important}
 html[data-a2]:not(#_) body.a2l-home .fortune .ftRank li.me{border-color:var(--a2-accent)!important;outline-color:var(--a2-accent)!important}
+
+/* ===== 4단계 수정 (step4b): 던전 칸 채움 구분 ===== */
+/* 빈 칸(남음): 입력칸처럼 움푹 들어간 모양 */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s{
+  background:var(--a2-input)!important;background-image:none!important;
+  border:1px solid var(--a2-border-strong)!important;
+  box-shadow:inset 0 2px 3px rgba(20,30,50,.14),inset 0 0 0 1px rgba(20,30,50,.02)!important;
+}
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s:hover{background:var(--a2-surface-3)!important;border-color:var(--a2-accent)!important}
+/* 사용: 꽉 찬 A2 파랑 + 위쪽 살짝 밝은 3D */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.on,
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.on:hover{
+  background:#2f5bd3!important;background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%)!important;
+  border:1px solid #2449b3!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(35,67,159,.30)!important;color:#fff!important;
+}
+/* 판의 상자 사용: 범례 노랑 그대로 꽉 채움 */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.y,
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.y:hover{
+  background:#f0b429!important;background-image:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,0) 55%)!important;
+  border:1px solid #c48a0c!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 1px 2px rgba(150,100,0,.25)!important;
+}
+/* 판의 상자 안 씀: 빈 칸 + 노랑 테두리 */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.ye{border:2px solid #e0a526!important}
+/* 브리레흐 4관 사용: 범례 보라(균열의 편린) 그대로 꽉 채움 */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar.lb .s.on,
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar.lb .s.on:hover{
+  background:#7a5ae0!important;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)!important;
+  border:1px solid #5b3fc0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(80,50,170,.30)!important;color:#fff!important;
+}
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar.lb .s{color:var(--a2-muted)!important}
+/* 구매·보유(아직 안 씀): 범례대로 테두리만, 안은 빈 칸처럼 */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.oh,
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.oh:hover{
+  background:var(--a2-input)!important;background-image:none!important;
+  border:2px solid #2f5bd3!important;box-shadow:inset 0 2px 3px rgba(20,30,50,.12)!important;color:#2f5bd3!important;
+}
+/* 글렌 추가키 글자 */
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.xk::after{color:var(--a2-muted)!important}
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.xk.on::after{color:#fff!important}
+html[data-a2]:not(#_):not(#__) body.a2l-dungeon .bar .s.xk.oh::after{color:#2f5bd3!important}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body.a2l-dungeon .bar .s{box-shadow:inset 0 2px 4px rgba(0,0,0,.55)!important;border-color:#3a404b!important}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body.a2l-dungeon .bar .s.oh{border-color:#6d8dff!important;color:#93abff!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.5)!important}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body.a2l-dungeon .bar .s.xk.oh::after{color:#93abff!important}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body.a2l-dungeon .bar .s.ye{border-color:#e0a526!important}
+/* 범례 견본을 칸과 같게 */
+html[data-a2]:not(#_) body.a2l-dungeon .legend i{height:12px!important;border-radius:4px!important;box-sizing:border-box}
+html[data-a2]:not(#_) body.a2l-dungeon .legend i.on{background:#2f5bd3!important;background-image:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%)!important;border:1px solid #2449b3}
+html[data-a2]:not(#_) body.a2l-dungeon .legend i.oh{background:var(--a2-input)!important;border:2px solid #2f5bd3!important;box-shadow:none!important}
+html[data-a2]:not(#_) body.a2l-dungeon .legend i.y{background:#f0b429!important;background-image:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,0) 55%)!important;border:1px solid #c48a0c}
+html[data-a2]:not(#_) body.a2l-dungeon .legend i.pu{background:#7a5ae0!important;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%)!important;border:1px solid #5b3fc0}
+html[data-a2]:not(#_) body.a2l-dungeon .legend i.e{background:var(--a2-input)!important;border:1px solid var(--a2-border-strong)!important;box-shadow:inset 0 2px 3px rgba(20,30,50,.14)!important}
+html[data-a2]:not([data-theme="light"]) body.a2l-dungeon .legend i.oh{border-color:#6d8dff!important}
+
+/* ===== 4단계 수정 (step4b): 뿔피리 왼쪽 필터 + 오른쪽 목록 ===== */
+@media (min-width:801px){
+  html[data-a2]:not(#_) body.a2l-horn #vHorn{display:grid!important;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+  html[data-a2]:not(#_) body.a2l-horn #hSide{position:sticky!important;top:76px;display:flex!important;flex-direction:column;align-items:stretch;gap:0;padding:18px 20px!important}
+  html[data-a2]:not(#_) body.a2l-horn #hSide>.sep{display:block;height:1px;margin:14px 0;background:var(--a2-border)}
+  html[data-a2]:not(#_) body.a2l-horn #hSrv{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html[data-a2]:not(#_) body.a2l-horn #hCat{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  html[data-a2]:not(#_) body.a2l-horn #hSide .chips button{width:100%;padding:0 8px!important}
+  html[data-a2]:not(#_) body.a2l-horn #hQ{width:100%;box-sizing:border-box}
+  html[data-a2]:not(#_) body.a2l-horn #hCnt{display:block;margin-top:8px}
+  html[data-a2]:not(#_) body.a2l-horn #hMain{width:100%;min-width:0;box-sizing:border-box}
+  html[data-a2]:not(#_) body.a2l-horn #hList{max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+}

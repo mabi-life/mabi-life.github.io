@@ -245,3 +245,34 @@ html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg text[st
 /* 4단계 전체 점검: 레시피 재료 시세의 최저가 금색 글자와 비율 바·재료 시세 상자의 금갈색 테두리 → A2 (비율·크기는 그대로) */
 html[data-a2]:not(#_) body.a2t-recipe .cRow .bst{color:var(--a2-accent)!important}
 html[data-a2]:not(#_) body.a2t-recipe :is(.gauge,.costList){border-color:var(--a2-border)!important}
+
+/* ===== 4단계 수정 (step4b): 경매장 왼쪽 필터가 상자를 넘어가던 것 ===== */
+html[data-a2]:not(#_) body.a2t-auction .a2Filter :is(.a2Fil,.eBar,.eRow,.eSeg,.eDg,.tRk,#tTotemFilters,#tCoinFilters){min-width:0!important;max-width:100%!important;box-sizing:border-box}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eBar{width:100%}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eRow{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%;gap:6px!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eLb{flex:none!important;width:auto!important;color:var(--a2-text-2)!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eRow>.eSeg{flex:none!important;width:100%;min-width:0!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eSeg button{flex:0 0 auto!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;word-break:keep-all}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eRow>select{width:100%;max-width:100%}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eSrch{flex-wrap:wrap!important;gap:6px!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eSrch input:not([type=checkbox]){flex:1 1 100%!important;width:100%!important;min-width:0!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eSrch .eChk{align-self:flex-start;max-width:100%}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .tRk{width:100%}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .tRk select{max-width:100%;min-width:0}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eDg{display:flex;flex-wrap:wrap;gap:6px}
+/* 유물 탭 필터 줄 */
+html[data-a2]:not(#_) body.a2t-auction .a2Filter #fR .bar{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+/* 고른 칩: 금색 → A2 파랑 */
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eSeg button.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.25)!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eSeg button.on small{opacity:.85}
+/* 드랍 던전 브리·글렌: 색 테두리 → A2 체크 칩, 뜻은 작은 색 점으로 */
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eDg button{border:1px solid var(--a2-btn-line)!important;border-radius:var(--a2-pill)!important;background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;color:var(--a2-text-2)!important;font-weight:600!important;padding:5px 12px!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eDg button.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eDg i{width:9px!important;height:9px!important;border-radius:50%!important;border:0!important;background:#c2415d!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eDg .dG i{background:#2f7fc1!important}
+html[data-a2]:not(#_) body.a2t-auction .a2Filter .eDg button.on i{box-shadow:0 0 0 2px #fff}
+/* 핫딜 카드: 상자 안에서 줄바꿈 */
+html[data-a2]:not(#_) body.a2t-auction .hotGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important;min-width:0}
+html[data-a2]:not(#_) body.a2t-auction .hotCard{min-width:0;max-width:100%}
+/* 요약 줄 숫자 금색 → A2 파랑 */
+html[data-a2]:not(#_) body.a2t-auction .aucPanel .info b{color:var(--a2-accent)!important}
