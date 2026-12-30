@@ -298,3 +298,6 @@ html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:is(.on,:hover,:active),
 /* 3단계: 숫자 폭을 고정(가격·골드·수량·개수·타이머·숫자 입력칸). 글꼴은 Pretendard 그대로 */
 html[data-a2]:not(#_) body{font-variant-numeric:tabular-nums}
 html[data-a2]:not(#_) body :is(input,select,textarea,button,table,svg text){font-variant-numeric:tabular-nums}
+
+/* step5b: 좁은 화면(≤420, 아이폰 미니 375 등)에서 헤더 첫 줄(이름·배지·디스코드·테마)이 한 줄에 들어가게 */
+@media (max-width:420px){html[data-a2]:not(#_) .kitBar{padding:0 8px!important}html[data-a2]:not(#_) .kitBar>nav.siteNav{gap:6px!important}html[data-a2]:not(#_) nav.siteNav button.navTheme{padding:5px 9px!important}html[data-a2]:not(#_) nav.siteNav a.navDiscord{padding:5px 8px!important}}
