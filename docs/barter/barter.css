@@ -388,3 +388,4 @@ html[data-a2]:not(#_) body.a2l-barter .dbox{z-index:1101;box-sizing:border-box}
 @media (max-width:800px){html[data-a2]:not(#_) body.a2l-barter .dbox{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 24px)}
  html[data-a2]:not(#_) body.a2l-barter .dbox .rt{min-width:1180px}html[data-a2]:not(#_) body.a2l-barter .dbox .gnm{min-width:130px}}
 html[data-a2]:not(#_) body.a2l-barter .pSel{white-space:nowrap;flex:none}
+html[data-a2]:not(#_) body.a2l-barter .tqcard.b1:not(.sel) .tqN{color:var(--a2-muted)}
