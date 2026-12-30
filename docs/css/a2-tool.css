@@ -221,3 +221,17 @@ html[data-a2]:not(#_) body.a2t-alba .rail>.a2RailBtn{display:none}
   html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.ac{padding-right:6px!important;padding-left:2px!important}
   html[data-a2]:not(#_) body.a2t-alba .a2Cols:not(.all) tr.job>td.tm button.star{padding-right:3px!important;margin-left:-2px}
 }
+
+/* 4단계 전체 점검: 경매장 「무리아스의 유물(이데아) 시세」에 남아 있던 보라 바탕·금색 숫자와 그래프 → A2 */
+html[data-a2]:not(#_) body.a2t-auction .murSec :is(.murHead p,.murHead small){color:var(--a2-muted)!important}
+html[data-a2]:not(#_) body.a2t-auction :is(.murStat,.murChart){background:var(--a2-surface)!important;border-color:var(--a2-border)!important}
+html[data-a2]:not(#_) body.a2t-auction .murStat span{color:var(--a2-muted)!important}
+html[data-a2]:not(#_) body.a2t-auction .murStat b{color:var(--a2-text)!important}
+html[data-a2]:not(#_) body.a2t-auction :is(.murNote,p.fvHint){color:var(--a2-muted)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart .empty{color:var(--a2-muted)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart svg [stroke="#f7d98b"]{stroke:var(--a2-accent)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart svg [fill="#f7d98b"]{fill:var(--a2-accent)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart svg [stroke="#120e28"]{stroke:var(--a2-surface)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart svg stop[stop-color="#f7d98b"]{stop-color:var(--a2-accent)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart svg :is([fill="#8a85b0"],[fill="#9a94c0"]){fill:var(--a2-muted)!important}
+html[data-a2]:not(#_) body.a2t-auction .murChart svg :is([stroke="#3a2f66"],[stroke="#2a2350"]){stroke:var(--a2-border-strong)!important}
