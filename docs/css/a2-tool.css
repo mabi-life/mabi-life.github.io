@@ -235,3 +235,13 @@ html[data-a2]:not(#_) body.a2t-auction .murChart svg [stroke="#120e28"]{stroke:v
 html[data-a2]:not(#_) body.a2t-auction .murChart svg stop[stop-color="#f7d98b"]{stop-color:var(--a2-accent)!important}
 html[data-a2]:not(#_) body.a2t-auction .murChart svg :is([fill="#8a85b0"],[fill="#9a94c0"]){fill:var(--a2-muted)!important}
 html[data-a2]:not(#_) body.a2t-auction .murChart svg :is([stroke="#3a2f66"],[stroke="#2a2350"]){stroke:var(--a2-border-strong)!important}
+/* 화이트 테마에서는 theme.js가 그래프 색을 바꿔 칠하므로(#745a00 등) 라이트 색도 같이 잡음 */
+html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg [stroke="#745a00"]{stroke:var(--a2-accent)!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg [fill="#745a00"]{fill:var(--a2-accent)!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg stop[stop-color="#745a00"]{stop-color:var(--a2-accent)!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg [fill="#5f5a82"]{fill:var(--a2-muted)!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg :is([stroke="#b5acee"],[stroke="#c4c1f9"]){stroke:var(--a2-border-strong)!important}
+html[data-a2][data-theme="light"]:not(#_) body.a2t-auction .murChart svg text[stroke="#e7e7ff"]{stroke:var(--a2-surface)!important}
+/* 4단계 전체 점검: 레시피 재료 시세의 최저가 금색 글자와 비율 바·재료 시세 상자의 금갈색 테두리 → A2 (비율·크기는 그대로) */
+html[data-a2]:not(#_) body.a2t-recipe .cRow .bst{color:var(--a2-accent)!important}
+html[data-a2]:not(#_) body.a2t-recipe :is(.gauge,.costList){border-color:var(--a2-border)!important}
