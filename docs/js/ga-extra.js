@@ -26,6 +26,9 @@
   } catch (e) {}
   var off = false;
   try { off = localStorage.getItem(FLAG) === '1'; } catch (e) {}
+  /* 운영 주소가 아니면(리뉴얼 미리보기·로컬 등) GA를 끔. 운영에서는 그대로라 바꿔치기 때 수정 불필요 */
+  var prodHost = /^(www\.)?mabi-life\.com$/.test(location.hostname);
+  if (!prodHost) off = true;
   if (off) w['ga-disable-' + MID] = true;
 
   if (toastMsg) {
@@ -120,8 +123,8 @@
       ['click', '#tC', 'tab', 'echo'],
       ['click', '#tT', 'tab', 'totem'],
       ['input', '#eq,#cq,#tq', 'search'],
-      ['click', '#chips .chip,#pE button,#pC button,#pT button', 'filter'],
-      ['change', '#has,#pE select,#pE input[type=checkbox],#pC select,#pC input[type=checkbox],#pT select,#pT input[type=checkbox]', 'filter'],
+      ['click', '#chips .chip,#pE button,#pC button,#pT button,#fE button,#fC button,#fT button', 'filter'],
+      ['change', '#has,#pE select,#pE input[type=checkbox],#pC select,#pC input[type=checkbox],#pT select,#pT input[type=checkbox],#fE select,#fE input[type=checkbox],#fC select,#fC input[type=checkbox],#fT select,#fT input[type=checkbox]', 'filter'],
       ['click', 'tr.r,#list .lv button', 'detail'],
       ['click', '.hotCard', 'hotdeal']
     ],

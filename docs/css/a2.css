@@ -1,0 +1,303 @@
+/* mabi-life A2 design layer v1 — 클린 라이트 + 누르는 요소만 살짝 입체.
+   모든 페이지에서 site-chrome.css 다음에 data-theme-skip으로 읽음(theme.js 색 변환 대상 아님).
+   라이트/다크 색은 여기서 직접 두 벌로 정의. 페이지별 배치는 건드리지 않음. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* ---------- tokens ---------- */
+html[data-a2]{
+  --a2-font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --a2-r-sm:6px;--a2-r-md:8px;--a2-r-box:12px;--a2-pill:999px;
+  --a2-bg:#f5f6f8;--a2-header:#ffffff;--a2-surface:#ffffff;--a2-surface-2:#f2f4f7;--a2-surface-3:#e9ecf1;
+  --a2-border:#e3e6eb;--a2-border-strong:#cfd4dc;
+  --a2-text:#1a1d23;--a2-text-2:#3d4350;--a2-muted:#6b7280;--a2-faint:#9aa1ad;
+  --a2-accent:#2f5bd3;--a2-accent-strong:#2249b8;--a2-accent-soft:#eef2fd;--a2-accent-line:#c9d6fb;--a2-on-accent:#fff;
+  --a2-success:#1f9d61;--a2-success-soft:#e8f6ee;--a2-danger:#d64545;--a2-danger-soft:#fdecec;--a2-warn:#b7740c;--a2-warn-soft:#fdf4e3;
+  --a2-head:#f2f4f7;--a2-input:#fcfcfd;
+  --a2-shadow-1:0 1px 2px rgba(16,24,40,.05);--a2-focus:0 0 0 3px rgba(47,91,211,.22);
+  /* 입체 버튼 */
+  --a2-btn-top:#ffffff;--a2-btn-bot:#f1f3f7;--a2-btn-line:#c3c9d3;--a2-btn-edge:#c9ced7;--a2-btn-hi:#ffffff;--a2-btn-drop:rgba(20,30,50,.07);
+  --a2-pri-top:#4a74e6;--a2-pri-bot:#2f5bd3;--a2-pri-line:#2449b3;--a2-pri-edge:#23439f;
+  --a2-dg-top:#e35c5c;--a2-dg-bot:#d64545;--a2-dg-line:#b93636;--a2-dg-edge:#b03232;
+  --a2-gloss:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 60%);
+  --a2-inset:inset 0 1.5px 2px rgba(20,30,50,.07);
+  color-scheme:light;
+}
+html[data-a2]:not([data-theme="light"]){
+  --a2-bg:#0f1115;--a2-header:#13161b;--a2-surface:#171a20;--a2-surface-2:#1e222a;--a2-surface-3:#262b34;
+  --a2-border:#2a2f38;--a2-border-strong:#3a404b;
+  --a2-text:#e6e8ec;--a2-text-2:#c2c7cf;--a2-muted:#8b93a1;--a2-faint:#5f6673;
+  --a2-accent:#6d8dff;--a2-accent-strong:#93abff;--a2-accent-soft:rgba(109,141,255,.12);--a2-accent-line:rgba(109,141,255,.38);--a2-on-accent:#0b1230;
+  --a2-success:#4cc38a;--a2-success-soft:rgba(76,195,138,.12);--a2-danger:#ef6b6b;--a2-danger-soft:rgba(239,107,107,.12);--a2-warn:#e0a340;--a2-warn-soft:rgba(224,163,64,.12);
+  --a2-head:#1e222a;--a2-input:#12151a;
+  --a2-shadow-1:0 1px 2px rgba(0,0,0,.3);--a2-focus:0 0 0 3px rgba(109,141,255,.3);
+  --a2-btn-top:#2a2f38;--a2-btn-bot:#20242c;--a2-btn-line:#3a404b;--a2-btn-edge:#0b0d10;--a2-btn-hi:rgba(255,255,255,.08);--a2-btn-drop:rgba(0,0,0,.35);
+  --a2-pri-top:#5a78e8;--a2-pri-bot:#3d5fd6;--a2-pri-line:#2f4fb8;--a2-pri-edge:#1d347f;
+  --a2-gloss:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 60%);
+  --a2-inset:inset 0 1.5px 2px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+/* 페이지 공용 변수(홈·알바: --bg/--p/--ln/--tx/--mu, 분배·레시피·경매장·뿔피리: --card/--line/--tx/--mu)를 A2 값으로 */
+html[data-a2]{--bg:var(--a2-bg)!important;--p:var(--a2-surface)!important;--p2:var(--a2-surface-2)!important;--ln:var(--a2-border)!important;--tx:var(--a2-text)!important;--mu:var(--a2-muted)!important;--card:var(--a2-surface)!important;--line:var(--a2-border)!important}
+
+/* ---------- base ---------- */
+html[data-a2]:not(#_){background:var(--a2-bg)!important}
+html[data-a2]:not(#_) body{background:var(--a2-bg)!important;color:var(--a2-text);font-family:var(--a2-font)!important;-webkit-font-smoothing:antialiased}
+html[data-a2]:not(#_) body :is(button,input,select,textarea){font-family:var(--a2-font)}
+html[data-a2]:not(#_) body :is(h1,h2,h3,h4){letter-spacing:-.01em}
+html[data-a2]:not(#_) body a{text-underline-offset:2px}
+html[data-a2]:not(#_) body :focus-visible{outline:2px solid var(--a2-accent);outline-offset:2px}
+
+/* ---------- header ---------- */
+html[data-a2]:not(#_) .kitBar{background:var(--a2-header)!important;border-bottom:1px solid var(--a2-border);padding:0 20px!important;margin-bottom:20px!important;box-shadow:var(--a2-shadow-1)}
+html[data-a2]:not(#_) .kitBar>nav.siteNav{display:flex!important;align-items:center!important;max-width:1280px;min-height:60px;margin:0 auto!important;padding:0!important;gap:16px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;flex-wrap:nowrap!important;overflow:visible;font:14px/1.3 var(--a2-font)!important}
+html[data-a2]:not(#_) nav.siteNav:before{content:none!important;display:none!important}
+html[data-a2]:not(#_) nav.siteNav a.a2Brand{display:flex!important;align-items:center;gap:9px;padding:0!important;border:0!important;background:none!important;color:var(--a2-text)!important;font-weight:800!important;font-size:16px!important;letter-spacing:-.01em;flex:none;white-space:nowrap}
+html[data-a2]:not(#_) nav.siteNav a.a2Brand i{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;color:#fff;background:linear-gradient(180deg,#4a74e6 0%,#2f5bd3 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1.5px 0 #23439f}
+html[data-a2]:not(#_) nav.siteNav a.a2Brand i svg{width:17px;height:17px}
+html[data-a2]:not(#_) nav.siteNav a.a2Brand:hover{background:none!important;color:var(--a2-text)!important}
+html[data-a2]:not(#_) nav.siteNav>.navTabs{display:flex!important;flex:1 1 auto;justify-content:flex-end;gap:2px;min-width:0;overflow:visible!important;padding:0!important;margin:0!important;border:0!important;background:none!important}
+html[data-a2]:not(#_) nav.siteNav .navTabs>a,html[data-a2]:not(#_) nav.siteNav .navTabs>span{display:flex!important;align-items:center;gap:5px;padding:6px 8px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--a2-text-2)!important;font-size:13.5px!important;font-weight:500!important;white-space:nowrap;box-shadow:none!important;line-height:1.3!important}
+html[data-a2]:not(#_) nav.siteNav .navTabs .a2ico{display:inline-flex;font-style:normal;color:var(--a2-muted);--ia:var(--a2-accent)}
+html[data-a2]:not(#_) nav.siteNav .navTabs .a2lb{font-weight:inherit}
+html[data-a2]:not(#_) nav.siteNav .navTabs>a:hover{background:var(--a2-surface-2)!important;color:var(--a2-text)!important}
+html[data-a2]:not(#_) nav.siteNav .navTabs>.on{color:var(--a2-accent)!important;font-weight:700!important;background:linear-gradient(180deg,#f8faff 0%,#e2e9fc 100%)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #d6e0fa,0 2px 0 #c3d1f5,0 2px 4px rgba(47,91,211,.12)!important}
+html[data-a2]:not(#_):not([data-theme="light"]) nav.siteNav .navTabs>.on{background:linear-gradient(180deg,rgba(109,141,255,.2),rgba(109,141,255,.1))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(109,141,255,.35),0 2px 0 #0b0d10!important}
+html[data-a2]:not(#_) nav.siteNav .navTabs>.on .a2ico{color:var(--a2-accent)}
+html[data-a2]:not(#_) nav.siteNav a.navDiscord{display:inline-flex!important;align-items:center;gap:5px;flex:none;margin:0!important;padding:5px 10px!important;border:1px solid var(--a2-btn-line)!important;border-radius:var(--a2-pill)!important;background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;color:var(--a2-text-2)!important;font-size:12.5px!important;font-weight:600!important;box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 1.5px 0 var(--a2-btn-edge)!important}
+html[data-a2]:not(#_) nav.siteNav button.navTheme{flex:none;margin:0!important;padding:5px 11px!important;border:1px solid var(--a2-btn-line)!important;border-radius:var(--a2-pill)!important;background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;color:var(--a2-text-2)!important;font-size:12.5px!important;font-weight:600!important;box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 1.5px 0 var(--a2-btn-edge)!important}
+html[data-a2]:not(#_) nav.siteNav :is(a.navDiscord,button.navTheme):hover{color:var(--a2-text)!important}
+html[data-a2]:not(#_) nav.siteNav :is(a.navDiscord,button.navTheme):active{transform:translateY(1px);box-shadow:inset 0 2px 3px rgba(20,30,50,.16)!important}
+@media (max-width:1240px){
+  html[data-a2]:not(#_) nav.siteNav .navTabs>a,html[data-a2]:not(#_) nav.siteNav .navTabs>span{padding:6px 6px!important;font-size:13px!important}
+  html[data-a2]:not(#_) nav.siteNav a.navDiscord{font-size:0!important;padding:6px 8px!important;gap:0}
+  html[data-a2]:not(#_) nav.siteNav button.navTheme .tl{display:none}
+}
+@media (max-width:1080px){html[data-a2]:not(#_) nav.siteNav .navTabs .a2ico{display:none}}
+/* 모바일·좁은 화면: 첫 줄 로고+디스코드+테마, 둘째 줄 메뉴 6+5 그리드(아이콘 위, 글자 아래). 가로 스크롤 없음 */
+@media (max-width:900px){
+  html[data-a2]:not(#_) .kitBar{padding:0 10px!important;margin-bottom:14px!important}
+  html[data-a2]:not(#_) .kitBar>nav.siteNav{flex-wrap:wrap!important;gap:8px!important;padding-top:10px!important;min-height:0}
+  html[data-a2]:not(#_) nav.siteNav a.a2Brand{flex:1 1 auto;font-size:15px!important;min-width:0}
+  html[data-a2]:not(#_) nav.siteNav a.a2Brand b{overflow:hidden;text-overflow:ellipsis}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs{order:3;flex:0 0 100%;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:0 0 8px!important;overflow:visible!important}
+  html[data-a2]:not(#_) nav.siteNav .navTabs>a,html[data-a2]:not(#_) nav.siteNav .navTabs>span{flex-direction:column;justify-content:flex-start;gap:3px;padding:6px 0 5px!important;font-size:11.5px!important;min-width:0;text-align:center}
+  html[data-a2]:not(#_) nav.siteNav .navTabs .a2ico{display:inline-flex}
+  html[data-a2]:not(#_) nav.siteNav .navTabs .a2ico svg{width:20px;height:20px}
+  html[data-a2]:not(#_) nav.siteNav a.navDiscord{order:1;flex:none!important;width:auto!important}
+  html[data-a2]:not(#_) nav.siteNav button.navTheme{order:2}
+}
+
+/* ---------- page title box (kit.js .kitHd) ---------- */
+html[data-a2]:not(#_) .kitHd{background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;padding:16px 20px!important;box-shadow:none!important;gap:14px}
+html[data-a2]:not(#_) .kitHd:before{display:none!important}
+html[data-a2]:not(#_) .kitHd .ki{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:10px;background:var(--a2-accent-soft);color:var(--a2-accent);--ia:var(--a2-accent);font-size:0}
+html[data-a2]:not(#_) .kitHd .ki svg{width:24px;height:24px}
+html[data-a2]:not(#_) .kitHd b{color:var(--a2-text)!important;font-size:22px!important;font-weight:800;letter-spacing:-.02em}
+html[data-a2]:not(#_) .kitHd .kp{color:var(--a2-muted)!important;font-size:14px!important;margin-top:3px}
+
+/* ---------- boxes: 평평한 흰 상자 ---------- */
+html[data-a2]:not(#_) :is(.card,.list,.blk,.totals){background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;box-shadow:none!important}
+html[data-a2]:not(#_) .toolAbout{background:var(--a2-surface)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-box)!important;color:var(--a2-text-2)!important}
+html[data-a2]:not(#_) .toolAbout :is(h2){color:var(--a2-text)!important}
+html[data-a2]:not(#_) .toolAbout :is(h3){color:var(--a2-accent)!important}
+html[data-a2]:not(#_) .toolAbout a,html[data-a2]:not(#_) .toolAbout a:visited{color:var(--a2-accent)!important}
+html[data-a2]:not(#_) footer.siteFoot{border-top:1px solid var(--a2-border)!important;color:var(--a2-muted)!important;font-family:var(--a2-font)!important}
+html[data-a2]:not(#_) footer.siteFoot .gold{display:none!important}
+html[data-a2]:not(#_) footer.siteFoot a{color:var(--a2-text-2)!important}
+html[data-a2]:not(#_) footer.siteFoot a:hover{color:var(--a2-accent)!important}
+
+/* ---------- 기존 버튼·입력칸에 A2 질감만 (색·크기·위치는 페이지 그대로) ---------- */
+html[data-a2]:not(#_) body button:not(.navTheme):not([class*="seg"]):not(.a2-plain){background-image:var(--a2-gloss);box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 rgba(20,30,50,.18),0 3px 5px var(--a2-btn-drop);border-radius:var(--a2-r-md)}
+html[data-a2]:not(#_) body button:not(.navTheme):not([class*="seg"]):not(.a2-plain):not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(0,0,0,.22)}
+html[data-a2]:not(#_) body button:disabled{box-shadow:none;background-image:none}
+html[data-a2]:not(#_) body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]),select,textarea){box-shadow:var(--a2-inset);border-radius:var(--a2-r-sm)}
+html[data-a2]:not(#_) body :is(input,select,textarea):focus{box-shadow:var(--a2-inset),var(--a2-focus)}
+html[data-a2]:not(#_) body input[type=checkbox],html[data-a2]:not(#_) body input[type=radio]{accent-color:var(--a2-accent)}
+html[data-a2]:not(#_) body table th{font-weight:600}
+
+/* ---------- A2 컴포넌트 (다음 단계에서 페이지별로 씀) ---------- */
+.a2-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:var(--a2-r-md);font:600 14px/1 var(--a2-font);cursor:pointer;white-space:nowrap;border:1px solid var(--a2-btn-line);color:var(--a2-text);background:linear-gradient(180deg,var(--a2-btn-top) 0%,var(--a2-btn-bot) 100%);box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge),0 3px 5px var(--a2-btn-drop);text-decoration:none}
+.a2-btn:hover{filter:brightness(1.02)}
+.a2-btn.pri{color:#fff;border-color:var(--a2-pri-line);background:linear-gradient(180deg,var(--a2-pri-top) 0%,var(--a2-pri-bot) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.22)}
+.a2-btn.dg{color:#fff;border-color:var(--a2-dg-line);background:linear-gradient(180deg,var(--a2-dg-top) 0%,var(--a2-dg-bot) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 var(--a2-dg-edge),0 3px 5px rgba(176,50,50,.2)}
+.a2-btn.sm{height:28px;padding:0 10px;font-size:12.5px;border-radius:var(--a2-r-sm)}
+.a2-btn:active,.a2-btn.pr{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(0,0,0,.22)}
+.a2-btn.pri:active,.a2-btn.pri.pr{background:#294fb8}
+.a2-btn:disabled{opacity:.5;cursor:default;transform:none}
+.a2-chip{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:var(--a2-pill);border:1px solid var(--a2-btn-line);background:linear-gradient(180deg,var(--a2-btn-top) 0%,var(--a2-btn-bot) 100%);box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge),0 2px 3px var(--a2-btn-drop);font:500 13px/1 var(--a2-font);color:var(--a2-text-2);cursor:pointer}
+.a2-chip.on{color:#fff;border-color:var(--a2-pri-line);background:linear-gradient(180deg,var(--a2-pri-top) 0%,var(--a2-pri-bot) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.2)}
+.a2-tg{position:relative;display:inline-block;width:38px;height:22px;border-radius:var(--a2-pill);background:var(--a2-surface-3);box-shadow:inset 0 1.5px 2px rgba(0,0,0,.16);cursor:pointer;vertical-align:middle}
+.a2-tg::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#fff 0%,#eef0f4 100%);box-shadow:0 1px 0 #c9ced7,0 1.5px 3px rgba(0,0,0,.28),inset 0 1px 0 #fff;transition:left .15s}
+.a2-tg.on{background:linear-gradient(180deg,#274fb8 0%,#3a66dc 100%);box-shadow:inset 0 1.5px 2px rgba(0,0,0,.2)}
+.a2-tg.on::after{left:18px}
+.a2-seg{display:inline-flex;border:1px solid var(--a2-btn-line);border-radius:var(--a2-r-md);overflow:hidden;background:linear-gradient(180deg,var(--a2-btn-top) 0%,var(--a2-btn-bot) 100%);box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge),0 3px 5px var(--a2-btn-drop)}
+.a2-seg>*{padding:7px 13px;font:500 13px/1 var(--a2-font);color:var(--a2-text-2);background:none;border:0;cursor:pointer}
+.a2-seg>*+*{border-left:1px solid var(--a2-border)}
+.a2-seg>.on{color:#fff;background:linear-gradient(180deg,var(--a2-pri-top) 0%,var(--a2-pri-bot) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -2px 0 rgba(0,0,0,.14)}
+.a2-tabs{display:flex;gap:2px;border-bottom:1px solid var(--a2-border)}
+.a2-tabs>*{padding:9px 14px;font:500 14px/1 var(--a2-font);color:var(--a2-muted);background:none;border:0;cursor:pointer}
+.a2-tabs>.on{color:var(--a2-accent);font-weight:700;background:linear-gradient(180deg,#f8faff 0%,#e6ecfc 100%);border-radius:7px 7px 0 0;box-shadow:inset 0 1px 0 #fff,inset 1px 0 0 #dbe3f8,inset -1px 0 0 #dbe3f8,inset 0 -2px 0 var(--a2-accent)}
+html[data-a2]:not([data-theme="light"]) .a2-tabs>.on{background:var(--a2-accent-soft);box-shadow:inset 0 -2px 0 var(--a2-accent)}
+.a2-inp{height:36px;padding:0 11px;border:1px solid var(--a2-border-strong);border-radius:var(--a2-r-sm);background:var(--a2-input);color:var(--a2-text);font:14px var(--a2-font);box-shadow:var(--a2-inset)}
+.a2-inp:focus{outline:0;border-color:var(--a2-accent);box-shadow:var(--a2-inset),var(--a2-focus)}
+.a2-box{background:var(--a2-surface);border:1px solid var(--a2-border);border-radius:var(--a2-r-box);padding:20px}
+.a2-table{width:100%;border-collapse:collapse;font-size:14px}
+.a2-table th{background:var(--a2-head);color:var(--a2-text);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--a2-border)}
+.a2-table td{padding:9px 10px;border-bottom:1px solid var(--a2-border)}
+.a2-table .num{text-align:right;font-variant-numeric:tabular-nums}
+.a2-alert{padding:11px 14px;border-radius:var(--a2-r-md);border:1px solid var(--a2-accent-line);background:var(--a2-accent-soft);color:var(--a2-text-2);font-size:14px}
+.a2-alert.ok{border-color:transparent;background:var(--a2-success-soft);color:var(--a2-success)}
+.a2-alert.warn{border-color:transparent;background:var(--a2-warn-soft);color:var(--a2-warn)}
+.a2-alert.dg{border-color:transparent;background:var(--a2-danger-soft);color:var(--a2-danger)}
+/* 2단계 수정: 모바일 메뉴 그리드가 kit.css의 nav.siteNav>*{flex:0 0 auto!important} 때문에 내용 너비(약 189px)로 줄어 왼쪽에 몰리던 문제.
+   전체 너비 6칸 균등, 둘째 줄 5개도 같은 칸에 왼쪽부터 정렬. 누르는 높이 44px 이상 */
+@media (max-width:900px){
+  html[data-a2]:not(#_) nav.siteNav>.navTabs{flex:0 0 100%!important;width:100%!important;box-sizing:border-box;grid-template-columns:repeat(6,minmax(0,1fr))!important;justify-items:stretch}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs>*{grid-column:auto;align-items:center;justify-content:center;min-height:46px}
+  html[data-a2]:not(#_) nav.siteNav>.navTabs .a2lb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* 미리보기 전용 배지: 헤더 브랜드 줄의 일반 흐름에 배치 */
+#a2Badge{display:inline-flex;align-items:center;justify-content:center;flex:none!important;box-sizing:border-box;margin:0;padding:2px 8px;border-radius:999px;background:#2f5bd3;color:#fff;font:600 11px/1.4 var(--a2-font,sans-serif);white-space:nowrap;letter-spacing:-.03em;pointer-events:none}
+html[data-a2]:not(#_) nav.siteNav>#a2Badge{order:0}
+@media (max-width:900px){
+ html[data-a2]:not(#_) nav.siteNav>div#a2Badge{order:0;padding:2px 7px;font-size:10.5px}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand{flex:0 1 auto!important}
+ html[data-a2]:not(#_) nav.siteNav>#a2Badge~a.navDiscord{margin-left:auto!important}
+}
+@media (max-width:389px){
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){column-gap:4px!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand{gap:6px;font-size:14px!important}
+ html[data-a2]:not(#_) nav.siteNav>div#a2Badge{padding:2px 5px;font-size:10px}
+}
+@media (max-width:339px){
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand i{display:none}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.a2Brand{flex:0 1 auto!important;min-width:0}
+}
+@media (min-width:901px){
+ /* 좁은 PC 화면에서는 미리보기 배지가 들어갈 만큼만 메뉴 간격을 줄이고, 그래도 부족하면 헤더 안에서 줄을 바꿈 */
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){flex-wrap:wrap!important;row-gap:6px!important}
+}
+@media (min-width:901px) and (max-width:1399px){
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){column-gap:8px!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge) .navTabs .a2ico{display:none}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge) .navTabs>a,
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge) .navTabs>span{padding-left:5px!important;padding-right:5px!important;font-size:13px!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.navDiscord{font-size:0!important;padding:6px 8px!important;gap:0}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>button.navTheme .tl{display:none}
+}
+@media (min-width:901px) and (max-width:1000px){
+ html[data-a2]:not(#_) .kitBar>nav.siteNav:has(>#a2Badge){padding:8px 0!important}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>.navTabs{order:3;flex:0 0 100%!important;justify-content:flex-start}
+ html[data-a2]:not(#_) nav.siteNav:has(>#a2Badge)>a.navDiscord{margin-left:auto!important}
+}
+
+/* 2단계 수정: 아이콘만 있는 토글·닫기·줄 안 조작은 상자 없이 표시 */
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star,html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr],html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx,html[data-a2]:not(#_):not(#__) body button.cookClose,html[data-a2]:not(#_):not(#__) body button.rmGoal,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"],html[data-a2]:not(#_):not(#__) body button#invX,html[data-a2]:not(#_):not(#__) body button#tqX,html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"],html[data-a2]:not(#_):not(#__) body button.pvPkX,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"],html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"],html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"],html[data-a2]:not(#_):not(#__) body button.ib,html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"],html[data-a2]:not(#_):not(#__) body button.wx{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;transform:none!important;color:var(--a2-muted)!important;-webkit-text-fill-color:currentColor!important;text-shadow:none!important;filter:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.cookClose:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.rmGoal:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button#invX:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button#tqX:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.pvPkX:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.ib:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"]:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body button.wx:hover:not(:disabled){background:transparent!important;box-shadow:none!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:active,html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr]:active,html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx:active,html[data-a2]:not(#_):not(#__) body button.cookClose:active,html[data-a2]:not(#_):not(#__) body button.rmGoal:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"]:active,html[data-a2]:not(#_):not(#__) body button#invX:active,html[data-a2]:not(#_):not(#__) body button#tqX:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"]:active,html[data-a2]:not(#_):not(#__) body button.pvPkX:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"]:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"]:active,html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn:active,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"]:active,html[data-a2]:not(#_):not(#__) body button.ib:active,html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"]:active,html[data-a2]:not(#_):not(#__) body button.wx:active{background:transparent!important;box-shadow:none!important;transform:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:disabled,html[data-a2]:not(#_):not(#__) body.a2t-alba button[data-delr]:disabled,html[data-a2]:not(#_):not(#__) body.a2t-auction button#mx:disabled,html[data-a2]:not(#_):not(#__) body button.cookClose:disabled,html[data-a2]:not(#_):not(#__) body button.rmGoal:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="dclose"]:disabled,html[data-a2]:not(#_):not(#__) body button#invX:disabled,html[data-a2]:not(#_):not(#__) body button#tqX:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-pv="del"]:disabled,html[data-a2]:not(#_):not(#__) body button.pvPkX:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="pick6"]:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="addChar"]:disabled,html[data-a2]:not(#_):not(#__) body button.ghost#undoBtn:disabled,html[data-a2]:not(#_):not(#__) body button.ghost[data-a="settings"]:disabled,html[data-a2]:not(#_):not(#__) body button.ib:disabled,html[data-a2]:not(#_):not(#__) body button.clr[data-act="rowClear"]:disabled,html[data-a2]:not(#_):not(#__) body button.wx:disabled{opacity:.4!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:22px!important;min-width:22px!important;height:20px!important;min-height:0!important;margin:0 4px 0 2px!important;padding:0!important;border-radius:0!important;font-size:18px!important;line-height:20px!important;vertical-align:middle!important;position:relative;top:-1px;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star{--a2-star:#e5b52e}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body.a2t-alba button.star{--a2-star:#f7c948}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on,html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover,html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:hover{color:var(--a2-star)!important;}
+html[data-a2]:not(#_):not(#__) body span.fs{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--a2-muted)!important;-webkit-text-fill-color:currentColor!important;transform:none!important;}
+html[data-a2]:not(#_):not(#__) body span.fs.on,html[data-a2]:not(#_):not(#__) body span.fs:hover{color:#c28f0a!important;}
+html[data-a2]:not(#_):not(#__):not([data-theme="light"]) body span.fs:is(.on,:hover){color:#f7c948!important}
+html[data-a2]:not(#_):not(#__) body span.fs:focus-visible{outline:2px solid var(--a2-accent)!important;outline-offset:2px;}
+
+/* 알바 완료 체크: 눌린 네모 칸, 체크하면 강조색 */
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:22px!important;min-width:22px!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;border:1px solid var(--a2-border-strong)!important;border-radius:5px!important;background:var(--a2-input)!important;box-shadow:var(--a2-inset)!important;color:#fff!important;font-size:14px!important;font-weight:700!important;line-height:1!important;vertical-align:middle!important;transform:none!important;filter:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba tr.thin button.chk{width:20px!important;height:20px!important;min-width:20px!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk:hover{border-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk.on,html[data-a2]:not(#_):not(#__) body.a2t-alba button.chk.on:hover{background:var(--a2-pri-bot)!important;border-color:var(--a2-pri-line)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba tr.grp .ga{color:var(--a2-muted)!important;}
+
+/* 스케줄: 이전 청록색을 A2 파랑으로 통일 */
+html[data-a2]:not(#_):not(#__) body.a2t-schedule{--ac:var(--a2-accent)!important;--gd:var(--a2-text-2)!important}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scNext{flex-wrap:wrap;min-height:40px;margin:0 0 12px!important;padding:9px 12px!important;background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-md)!important;box-shadow:none!important;color:var(--a2-text-2)!important;line-height:1.5;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scNext .mu{color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scNext b{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #scUp > li.em{display:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay{background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-md)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay.today,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay.today{border:1px solid var(--a2-accent)!important;background:linear-gradient(var(--a2-accent-soft),var(--a2-accent-soft)),var(--a2-surface)!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay:not(.today):hover{border-color:var(--a2-accent-line)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay h3{color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay h3 b{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay.today h3 b{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scDay.today h3 span{color:var(--a2-accent)!important;font-weight:700;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay.today .d{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay .badge{background:var(--a2-pri-bot)!important;color:#fff!important;}
+@media(max-width:560px){html[data-a2]:not(#_):not(#__) body.a2t-schedule .scMDay .badge{display:none!important}}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn:not(.pri):not(.on):not(.dan){background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border:1px solid var(--a2-btn-line)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn:not(.pri):not(.on):not(.dan):hover{border-color:var(--a2-accent)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.pri,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.on{background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;border-color:var(--a2-pri-line)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.25)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.pri:hover{filter:brightness(1.04);}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.dan,html[data-a2]:not(#_):not(#__) body.a2t-schedule .scBtn.on.no{background:var(--a2-danger-soft)!important;border:1px solid var(--a2-danger)!important;color:var(--a2-danger)!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scViewToggle{border:1px solid var(--a2-border)!important;background:var(--a2-surface-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scViewToggle .scBtn:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule select,html[data-a2]:not(#_):not(#__) body.a2t-schedule input:not([type=checkbox]):not([type=radio]),html[data-a2]:not(#_):not(#__) body.a2t-schedule textarea{background:var(--a2-input)!important;border-color:var(--a2-border-strong)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule select:focus,html[data-a2]:not(#_):not(#__) body.a2t-schedule input:focus,html[data-a2]:not(#_):not(#__) body.a2t-schedule textarea:focus{border-color:var(--a2-accent)!important;outline:2px solid var(--a2-accent);outline-offset:1px;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule input[type=checkbox],html[data-a2]:not(#_):not(#__) body.a2t-schedule input[type=radio]{accent-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scGrid fieldset{border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #fDays label{border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #fDays label:has(input:checked){border-color:var(--a2-accent)!important;background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scUp li:not(.em):not(.more),html[data-a2]:not(#_):not(#__) body.a2t-schedule .scAll li:not(.em){background:var(--a2-surface-2)!important;border:1px solid var(--a2-border)!important;border-radius:var(--a2-r-md)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scUp li .left{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .tag{background:var(--a2-surface)!important;border:1px solid var(--a2-border-strong)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .tag.fix{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important;color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv{background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-sm)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv i{color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv.one{background:var(--a2-surface)!important;border-color:var(--a2-border-strong)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule .scEv.skip{border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-schedule #scToast{background:var(--a2-text)!important;color:var(--a2-surface)!important;}
+
+/* 분배·레시피·경매장에 남은 이전 강조색: 일반 UI만 A2로 통일 */
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),html[data-a2]:not(#_):not(#__) body.a2t-bunbae select,html[data-a2]:not(#_):not(#__) body.a2t-bunbae textarea{background:var(--a2-input)!important;border-color:var(--a2-border-strong)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae input:focus,html[data-a2]:not(#_):not(#__) body.a2t-bunbae select:focus,html[data-a2]:not(#_):not(#__) body.a2t-bunbae textarea:focus{border-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn:not(.on):not(.gold):not(#delBtn){background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border:1px solid var(--a2-btn-line)!important;color:var(--a2-text-2)!important;box-shadow:inset 0 1px 0 var(--a2-btn-hi),0 2px 0 var(--a2-btn-edge),0 3px 5px var(--a2-btn-drop)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn:not(.on):not(.gold):not(#delBtn):hover{border-color:var(--a2-accent)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn.on,html[data-a2]:not(#_):not(#__) body.a2t-bunbae button.btn.gold{background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;border-color:var(--a2-pri-line)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 var(--a2-pri-edge),0 3px 5px rgba(35,67,159,.25)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .res div{background:var(--a2-surface-2)!important;border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .res .big{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .res .big b{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae #pick{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .cp td,html[data-a2]:not(#_):not(#__) body.a2t-bunbae .cp th{border-bottom-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae tr.best td{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae tr.sel td{background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .chip.sel{background:var(--a2-pri-bot)!important;border-color:var(--a2-pri-line)!important;color:#fff!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .chip.sel .x{color:#fff!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-bunbae .chip.it.on{border-color:var(--a2-accent)!important;color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .cookHd{border-bottom-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .cookHd b{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .chips button:not(.on){background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border-color:var(--a2-btn-line)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .chips button:not(.on):hover{border-color:var(--a2-accent)!important;color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .chips button.on{color:#fff!important;border-color:var(--a2-pri-line)!important;background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg{border-color:var(--a2-border-strong)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg button:not(:last-child){border-right-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg button:not(.on){color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .sortSeg button:not(.on):hover{background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .pCell.main{border-color:var(--a2-accent-line)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-recipe .feeBtn{color:var(--a2-accent)!important;border-color:var(--a2-accent-line)!important;background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction button.chip{background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot))!important;border-color:var(--a2-btn-line)!important;color:var(--a2-text-2)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction button.chip:hover{border-color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction button.chip.on{background:linear-gradient(180deg,var(--a2-pri-top),var(--a2-pri-bot))!important;border-color:var(--a2-pri-line)!important;color:#fff!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .blk h4{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction #info > b{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .full{color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .hotKind{background:var(--a2-accent-soft)!important;border-color:var(--a2-accent-line)!important;color:var(--a2-accent)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .lv button{background:var(--a2-surface-2)!important;color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .lv button:hover{background:var(--a2-surface-3)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .lv button.top{outline:1px solid var(--a2-accent)!important;background:var(--a2-accent-soft)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction #mod .box{background:var(--a2-surface)!important;border-color:var(--a2-border)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction #mod h5{color:var(--a2-text)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .eHot{padding:9px 12px!important;background:var(--a2-accent-soft)!important;border:1px solid var(--a2-accent-line)!important;border-radius:var(--a2-r-md)!important;color:var(--a2-text-2)!important;box-shadow:none!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-auction .eHot small{color:var(--a2-muted)!important;}
+html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:is(.on,:hover,:active),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star:hover:not(:disabled),html[data-a2]:not(#_):not(#__) body.a2t-alba button.star.on:not(:disabled){color:var(--a2-star)!important}
+
+/* 3단계: 숫자 폭을 고정(가격·골드·수량·개수·타이머·숫자 입력칸). 글꼴은 Pretendard 그대로 */
+html[data-a2]:not(#_) body{font-variant-numeric:tabular-nums}
+html[data-a2]:not(#_) body :is(input,select,textarea,button,table,svg text){font-variant-numeric:tabular-nums}
+
+/* step5b: 좁은 화면(≤420, 아이폰 미니 375 등)에서 헤더 첫 줄(이름·배지·디스코드·테마)이 한 줄에 들어가게 */
+@media (max-width:420px){html[data-a2]:not(#_) .kitBar{padding:0 8px!important}html[data-a2]:not(#_) .kitBar>nav.siteNav{gap:6px!important}html[data-a2]:not(#_) nav.siteNav button.navTheme{padding:5px 9px!important}html[data-a2]:not(#_) nav.siteNav a.navDiscord{padding:5px 8px!important}}

@@ -21,3 +21,14 @@ GitHub 스케줄은 10분 cron이어도 실제론 ~1시간 간격으로 밀림. 
 cron-job.org에서 10분마다 POST
 `https://api.github.com/repos/mabi-life/mabi-life.github.io/actions/workflows/horn.yml/dispatches`
 헤더 `Authorization: Bearer <fine-grained PAT, 이 repo Actions: write>`, `Accept: application/vnd.github+json`, 바디 `{"ref":"main"}`.
+
+## 매달 물교 6티어 갱신 (매달 첫 목요일 07:00 KST)
+
+1. `docs/barter/index.html`의 `<script id="data">`에서 `season.start`·`season.end`(+09:00, 07:00), `seasonLabel`, `default6`(교역소별 6티어 품목 id), `version`(예: `2027-01`)을 바꿉니다. `version`을 올려야 기존 방문자 브라우저에도 새 품목이 들어갑니다.
+2. `python3 tools/sync_excerpts.py`를 돌립니다. 맨 먼저 `tools/season6.py`가 같은 데이터로 다음을 다시 만듭니다.
+   - 물교 가이드 질문 「마비노기 물교 6티어 품목은 무엇인가요?」 (기간·품목을 날짜와 07:00까지 적은 합쇼체 답)
+   - 물교 페이지 「이번 시즌 6티어」 박스 안 정적 카드(JS 실행 전에도 HTML에 품목이 있음)
+   - 가이드 최종 수정일·Article dateModified·sitemap lastmod
+   이어서 가이드 발췌가 물교 페이지 「자주 묻는 질문」과 FAQPage 구조화 데이터로 복사됩니다.
+3. `python3 tools/sync_excerpts.py --check`가 0으로 끝나는지 확인합니다. 데이터와 가이드·물교 페이지 문구가 어긋나면 1로 끝납니다.
+4. 커밋·배포합니다.
