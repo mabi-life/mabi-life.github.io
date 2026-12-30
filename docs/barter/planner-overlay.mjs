@@ -21,7 +21,16 @@ const minTierNow = () => pv().mode === 'high_tier' ? (+pv().minTier || 0) : 0; /
 const parkOf = id => parkedMap((pv().plans[id] || {}).parked);
 const qtyMapOf = r => { const pk = parkOf(r.id); return Object.fromEntries(routeGoods(r).map(g => [g.id, Math.max(0, qtyOf(g) - (pk[g.id] || 0))])); };
 // app.js 재료 체크(matNeed·matsLeft)용 훅: 지금 보이는 범위(루트별 = 두 루트, 전체 순회 = all)의 방치 수량
-parkedOf = g => { const ids = pv().scope === 'all' ? ['all'] : ROUTE_IDS; let s = 0; for (const id of ids) s += parkOf(id)[g.id] || 0; return s; };
+/* 자동 방치: 「담을 등급」(고등급 우선의 minTier)보다 낮은 품목 중 회차에 안 담긴 수량. 저장하지 않고 지금 설정에서 매번 계산
+   → 등급을 바꾸면 자동분만 돌아오고(손으로 방치한 건 그대로), 손으로 회차에 넣은 수량은 실은 것으로 셈 */
+const autoOf = id => {
+  const mt = minTierNow(), r = routeById(id); if (!r || mt <= 1) return {};
+  const P = pv().plans[id], qm = qtyMapOf(r);
+  const left = P && P.trips ? Object.fromEntries(unassigned(P.trips, routeGoods(r), qm).map(x => [+x.goodsId, x.left])) : qm;
+  const o = {}; for (const g of routeGoods(r)) if (g.tier && g.tier < mt && (left[g.id] || 0) > 0) o[g.id] = left[g.id];
+  return o;
+};
+parkedOf = g => { const ids = pv().scope === 'all' ? ['all'] : ROUTE_IDS; let s = 0; for (const id of ids) s += (parkOf(id)[g.id] || 0) + (autoOf(id)[g.id] || 0); return s; };
 const fpOf = r => { const c = cap(); return JSON.stringify({ c: [c.slots, c.weight], m: pv().mode, t: minTierNow(), g: routeGoods(r).map(g => [g.id, qtyOf(g)]) }); };
 const copyItems = items => (items || []).map(x => ({ goodsId: +x.goodsId, qty: +x.qty }));
 
@@ -90,7 +99,8 @@ let VIEW = null;
 const PRESETS = [
   { id: 'base', name: '고등급 먼저', who: '1티어까지 전부 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'high_tier', minTier: 0, scope: 'route' } },
   { id: 'two', name: '두 번만 돌기', who: '3티어 이상만, 덮개로 루트당 한 번에', cfg: { carrierId: 'alpaca', gm: true, cover: true, mode: 'high_tier', minTier: 3, scope: 'route' } },
-  { id: 'sweep', name: '덜 돌아다니기', who: '1티어까지 전부 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'min_travel', minTier: 0, scope: 'route' } }
+  { id: 'sweep', name: '덜 돌아다니기', who: '1티어까지 전부 실어요', cfg: { carrierId: 'alpaca', gm: true, cover: false, mode: 'min_travel', minTier: 0, scope: 'route' } },
+  { id: 'all4', name: '4개 교역소 다 돌기', who: '두 루트를 이어서 한 번에, 3티어 이상', cfg: { carrierId: 'alpaca', gm: true, cover: true, mode: 'high_tier', minTier: 3, scope: 'all' } }
 ];
 const UPK = 'mabiBarter.presets.v1', UP_MAX = 3;
 let UP = []; try { UP = JSON.parse(localStorage.getItem(UPK)) || []; if (!Array.isArray(UP)) UP = []; } catch (e) { UP = []; }
@@ -176,10 +186,6 @@ function cfgHtml() {
     <label class="pvRad"><input type="radio" name="pvMode" data-pv="mode" value="high_tier" ${p.mode === 'high_tier' ? 'checked' : ''}> 고등급 우선 <small>여러 교역소를 돌며 고티어만 섞어 싣기</small></label>
     <label class="pvRad"><input type="radio" name="pvMode" data-pv="mode" value="high_then_low" ${p.mode === 'high_then_low' ? 'checked' : ''}> 고등급 먼저 · 저티어 모아서 <small>앞 회차 T3+ · 남은 T2 이하는 최소 회차로</small></label>
     ${tierSel}
-  </div>
-  <div class="pvRow"><b class="pvH">범위</b>
-    <label class="pvRad"><input type="radio" name="pvScope" data-pv="scope" value="route" ${p.scope !== 'all' ? 'checked' : ''}> 루트별</label>
-    <label class="pvRad"><input type="radio" name="pvScope" data-pv="scope" value="all" ${p.scope === 'all' ? 'checked' : ''}> 4개 교역소 전체 순회</label>
     <span class="sp"></span><button class="sm" data-pv="regenAll" title="현재 설정으로 회차 추천을 새로 만듭니다">추천 다시 만들기</button>
   </div>
   <div class="pvMeta mut">시세: ${priceLine} · 추천 루트는 참고용이에요. 루트 카드의 「편집」으로 직접 다듬을 수 있어요.</div>
@@ -202,9 +208,14 @@ function tripStates(P) {
 }
 const curTrip = (r, P) => Math.min(Math.max(1, +UI['pvRound_' + r.id] || 1), Math.max(1, P.trips.length));
 function routeTitle(r) { const port = r.id === 'all' ? '셀라·콘누스' : r.name.split('→').pop().trim().replace(/\s*항구$/, ''); return r.posts.join(' → ') + ' → ' + port; }
-function parkHtml(r, pk, ed) {
+function parkHtml(r, pk, ed, au) {
   const chips = pk.sort((a, b) => (b.g.tier || 0) - (a.g.tier || 0)).map(({ g, q }) => `<span class="pvChip pvPk" data-r="${r.id}" data-g="${g.id}" title="${ed ? '끌어서 회차 탭에 놓으면 다시 담겨요' : ''}"><span class="t t${g.tier || 0}">${g.tier ? 'T' + g.tier : '—'}</span>${iconHtml(g.name)}${esc(g.name)} <b>×${q}</b><button class="pvPkX ghost" data-pv="unpark" data-r="${r.id}" data-g="${g.id}" title="방치 해제" aria-label="${esc(g.name)} 방치 해제">✕</button></span>`).join('');
-  return `<div class="pvPark" data-r="${r.id}" aria-label="방치물품"><span class="pvPkH">방치물품</span>${chips || `<span class="pvPkE mut">${ed ? '이번 주 안 할 품목을 여기로 끌어다 놓으세요' : '없음'}</span>`}</div>`;
+  au = (au || []).sort((a, b) => (b.g.tier || 0) - (a.g.tier || 0) || b.q - a.q);
+  const mt = minTierNow(), MAX = 6, all = !!UI['pvAutoAll_' + r.id], shown = all || au.length <= MAX ? au : au.slice(0, MAX - 1);
+  const achips = shown.map(({ g, q }) => `<span class="pvChip pvLf pvAuto" data-r="${r.id}" data-g="${g.id}" data-q="${q}" title="${ed ? '끌어서 회차 탭에 놓으면 다시 담겨요' : '담을 등급 설정으로 자동으로 빠졌어요'}"><span class="t t${g.tier || 0}">T${g.tier}</span>${iconHtml(g.name)}${esc(g.name)} <b>×${q}</b></span>`).join('')
+    + (au.length > shown.length ? `<button type="button" class="pvMore ghost sm" data-pv="autoMore" data-r="${r.id}" aria-label="자동 방치 품목 모두 보기">+${au.length - shown.length}</button>` : (all && au.length > MAX ? `<button type="button" class="pvMore ghost sm" data-pv="autoMore" data-r="${r.id}">접기</button>` : ''));
+  const agrp = au.length ? `<span class="pvAutoG" title="담을 등급이 ${mt}티어 이상이라 자동으로 빠진 품목이에요. 등급을 바꾸면 돌아오고, 편집에서 회차로 끌어 넣으면 실은 것으로 셈해요."><span class="pvAutoH">T${mt - 1} 이하 자동</span>${achips}</span>` : '';
+  return `<div class="pvPark" data-r="${r.id}" aria-label="방치물품"><span class="pvPkH">방치물품</span>${chips}${agrp}${chips || agrp ? '' : `<span class="pvPkE mut">${ed ? '이번 주 안 할 품목을 여기로 끌어다 놓으세요' : '없음'}</span>`}</div>`;
 }
 function routeCard(r, label) {
   const P = ensurePlan(r), c = cap(), ed = !!UI['pvEd_' + r.id], ST = tripStates(P);
@@ -222,10 +233,11 @@ function routeCard(r, label) {
   const ww = weeklyWarnings(P.trips, G), warns = [];
   if (ow > 0) warns.push(`무게 초과 +${fmt(ow)}`); if (os > 0) warns.push(`슬롯 초과 +${os}칸`);
   const pk = Object.entries(parkOf(r.id)).map(([id, q]) => ({ g: G[id], q })).filter(x => x.g);
+  const AU = autoOf(r.id), au = Object.entries(AU).map(([id, q]) => ({ g: G[id], q })).filter(x => x.g);
   let edit = '';
   if (ed) {
     const inTrip = new Set(t.items.map(x => +x.goodsId));
-    const un = unassigned(P.trips, routeGoods(r), qtyMapOf(r)), left = Object.fromEntries(un.map(x => [x.goodsId, x.left]));
+    const unAll = unassigned(P.trips, routeGoods(r), qtyMapOf(r)), left = Object.fromEntries(unAll.map(x => [x.goodsId, x.left])), un = unAll.filter(x => !AU[+x.goodsId]);
     const cands = routeGoods(r).filter(g => !inTrip.has(g.id)).sort((a, b) => (left[b.id] ? 1 : 0) - (left[a.id] ? 1 : 0) || (b.tier || 0) - (a.tier || 0));
     const hasRec = !!P.rec[i];
     edit = `<div class="pvAdd">${P.trips.length ? (cands.length ? `<select id="pvAdd_${r.id}_${i}" aria-label="추가할 교역품">${cands.map(g => `<option value="${g.id}">T${g.tier || '—'} ${esc(g.post)} · ${esc(g.name)}${left[g.id] ? ` (남음 ${left[g.id]})` : ''}</option>`).join('')}</select><input class="n" id="pvAddQ_${r.id}_${i}" placeholder="수량" inputmode="numeric" aria-label="추가 수량"><button class="sm" data-pv="add" data-r="${r.id}" data-i="${i}">추가</button>` : '<span class="mut">추가할 품목 없음</span>') : ''}<span class="sp"></span>${t.customized && hasRec ? `<button class="sm" data-pv="reset" data-r="${r.id}" data-i="${i}">추천으로 되돌리기</button>` : ''}${P.trips.length && !hasRec ? `<button class="sm" data-pv="dropTrip" data-r="${r.id}" data-i="${i}">이 회차 삭제</button>` : ''}</div>
@@ -245,7 +257,7 @@ function routeCard(r, label) {
   <div class="pvTrip rcBody" data-trip="${i}" data-r="${r.id}">${body}</div>
   <div class="esum"><span>무게 <b class="${ow > 0 ? 'neg' : ''}">${fmt(tot.weight)} / ${fmt(c.weight)}</b></span><span>슬롯 <b class="${os > 0 ? 'neg' : ''}">${tot.slots} / ${c.slots}</b></span><span>재료비 <b>${gk(cost)}</b>${unk ? '<span class="warn">+?</span>' : ''}</span>${sale ? `<span>예상 <b class="${rv - cost >= 0 ? 'pos' : 'neg'}">${rv - cost >= 0 ? '+' : ''}${gk(rv - cost)}</b></span>` : ''}</div>
   ${notes}${edit}
-  <div class="rcF">${st.rows.length ? `<button class="sm${st.fin ? ' on' : ''}" data-pv="tripDone" data-r="${r.id}" data-i="${i}" title="${st.fin ? '이 회차 완료를 풀고 재료를 복원해요' : '이 회차 품목을 모두 교환 완료로 표시하고 재료를 차감해요'}">${st.fin ? '완료 취소' : '이 회차 완료'}</button>` : ''}${parkHtml(r, pk, ed)}</div>
+  <div class="rcF">${st.rows.length ? `<button class="sm${st.fin ? ' on' : ''}" data-pv="tripDone" data-r="${r.id}" data-i="${i}" title="${st.fin ? '이 회차 완료를 풀고 재료를 복원해요' : '이 회차 품목을 모두 교환 완료로 표시하고 재료를 차감해요'}">${st.fin ? '완료 취소' : '이 회차 완료'}</button>` : ''}${parkHtml(r, pk, ed, au)}</div>
 </article>`;
 }
 function rerenderCard(rid) { const el = document.querySelector(`.rcard[data-r="${rid}"]`); if (!el) return renderDash(); const rs = scopeRoutes(), j = rs.findIndex(x => x.id === rid); el.outerHTML = routeCard(routeById(rid), rs.length < 2 ? '전체 순회' : '루트 ' + 'AB'[j]); }
@@ -292,7 +304,10 @@ renderDash = function () {
 const curRound = (r, pl) => { const n = Math.max(1, +UI['pvRound_' + r.id] || 1); return Math.min(n, Math.max(1, pl.runs.length)); };
 cardHtml = function (r) { return routeCard(r, ''); };
 const _detailHtml = detailHtml;
-detailHtml = function (r) {
+tqRoutes = function () { return pv().scope === 'all' ? [ALLR] : D.routes.filter(x => x.id !== 'sk'); };
+const withSell = (r, n, html) => { const ru = plan(r).runs[n - 1]; const sh = ru ? tqSellHtml(r.id, n, ru.L.filter(x => x.q > 0)) : ''; return sh ? html.replace('</h2>', '</h2>' + sh) : html; };
+detailHtml = function (r) { const n = curRound(r, plan(r)); return withSell(r, n, detailBase(r)); };
+const detailBase = function (r) {
   const n = curRound(r, plan(r));
   if (n === 1) { const k = 'flip_' + r.id, o = UI[k]; UI[k] = false; try { return _detailHtml(r); } finally { UI[k] = o; } }
   const k = 'flip_' + r.id, o = UI[k]; UI[k] = false; VIEW = { id: r.id, n };
@@ -344,6 +359,7 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-pv]'); if (!b || /INPUT|SELECT|TEXTAREA/.test(b.tagName)) return;
   const k = b.dataset.pv, rid = b.dataset.r, i = +b.dataset.i;
+  if (k === 'autoMore') { UI['pvAutoAll_' + rid] = !UI['pvAutoAll_' + rid]; try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (x) {} return rerenderCard(rid); }
   if (k === 'round') { UI['pvRound_' + rid] = +b.dataset.n; try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (x) {} rerenderCard(rid); if (dOpen === rid) renderDetail(); return; }
   if (k === 'edit') { UI['pvEd_' + rid] = !UI['pvEd_' + rid]; try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (x) {} return rerenderCard(rid); }
   if (k === 'pdel') { e.stopPropagation(); const x = UP.find(y => y.id === b.dataset.k); if (!x) return; return pvConfirm('', { title: `「${x.name}」 카드를 지울까요?`, ok: '지우기', danger: true }).then(y => { if (!y) return; UP = UP.filter(z => z.id !== x.id); saveUP(); renderDash(); toast('내 설정을 지웠어요'); }); }
