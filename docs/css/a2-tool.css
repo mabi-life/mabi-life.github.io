@@ -321,3 +321,12 @@ html[data-a2]:not(#_) body.a2t-alba #pCombo .presetLink:hover{text-decoration:un
 @media (max-width:800px){
   html[data-a2]:not(#_) body.a2t-alba #pCombo{top:164px!important;z-index:1001!important;max-height:calc(100vh - 176px)!important}
 }
+
+/* step4d: 모바일 설정·등급·시세 팝업이 왼쪽으로 잘리고 상단 메뉴 밑에 깔림 → 프리셋 팝업과 같이 화면 너비에 맞추고 메뉴 아래로 */
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2t-alba :is(#pSet,#pGrade,#pPrice){left:12px!important;right:12px!important;width:auto!important;max-width:none!important;top:164px!important;z-index:1001!important;max-height:calc(100vh - 176px)!important}
+}
+/* step4d: PC 프리셋 팝업은 제목 상자(버튼 줄) 아래에서 열림 */
+@media (min-width:801px){
+  html[data-a2]:not(#_) body.a2t-alba #pCombo{top:176px!important}
+}

@@ -152,10 +152,10 @@ function render(){const B=budget(),c=ch(),ids=expandedSet(B),f=focus(c,ids);
  if(!$('#pSet').classList.contains('hid'))renderSet();if(!$('#pPrice').classList.contains('hid'))renderPrice();if(!$('#pCombo').classList.contains('hid'))renderCombo()}
 /*step4c: 조합 계산 → 루트 프리셋. 블로그 글의 루트 순서대로 ★와 수동 순서를 맞춤 (공유 링크 적용과 같은 change() 경로, 안 함·완료·등급은 그대로)*/
 const PRESETS=[
- {id:'r13',name:'13개 마을 루트',desc:'13곳 · 기본 알바 루트',url:'https://blog.naver.com/forgetwulf/224508464009',ids:['Deian','Ferghus','Dilys','Hans','Del','Eavan','Simon','Glenis','Aeira','Nerys','Eabha','Sion','Ascon']},
- {id:'r9',name:'9개 루트 (물교 재료용)',desc:'9곳 · 물교 재료 보상 위주',url:'https://blog.naver.com/forgetwulf/224534726527',ids:['Tracy','Dilys','Ferghus','Simon','Glenis','Aeira','Lery','Eabha','Sion']}];
+ {id:'r13',name:'13개 마을 루트',desc:'13곳 · 기본 알바 루트',url:'/guide/alba/#route-13',ids:['Deian','Ferghus','Dilys','Hans','Del','Eavan','Simon','Glenis','Aeira','Nerys','Eabha','Sion','Ascon']},
+ {id:'r9',name:'9개 루트 (물교 재료용)',desc:'9곳 · 물교 재료 보상 위주',url:'/guide/alba/#route-9',ids:['Tracy','Dilys','Ferghus','Simon','Glenis','Aeira','Lery','Eabha','Sion']}];
 function renderCombo(){const cur=S.jobs.filter(j=>j.fav);
- $('#pCombo').innerHTML=`<b>루트 프리셋</b><div class="mu" style="font-size:13.5px;margin:4px 0 10px">고르면 ★ 즐겨찾기가 그 루트의 알바로 바뀌고, 목록도 루트 순서로 정렬돼요.</div><div class="presetList">${PRESETS.map(p=>`<div class="presetRow"><button type="button" class="presetBtn" data-preset="${p.id}"><b>${p.name}</b><span>${p.desc}</span></button><a class="presetLink" href="${p.url}" target="_blank" rel="noopener">루트 설명 보기</a></div>`).join('')}</div><div class="mu presetCur" style="font-size:13px;margin-top:10px">지금 ★ ${cur.length}개${S.manualSeq&&S.manualSeq.length?' · 수동 순서 사용 중':' · 자동 순서'} · 바꾼 뒤 Ctrl+Z로 되돌릴 수 있어요.</div>`}
+ $('#pCombo').innerHTML=`<b>루트 프리셋</b><div class="mu" style="font-size:13.5px;margin:4px 0 10px">고르면 ★ 즐겨찾기가 그 루트의 알바로 바뀌고, 목록도 루트 순서로 정렬돼요.</div><div class="presetList">${PRESETS.map(p=>`<div class="presetRow"><button type="button" class="presetBtn" data-preset="${p.id}"><b>${p.name}</b><span>${p.desc}</span></button><a class="presetLink" href="${p.url}">루트 설명 보기</a></div>`).join('')}</div><div class="mu presetCur" style="font-size:13px;margin-top:10px">지금 ★ ${cur.length}개${S.manualSeq&&S.manualSeq.length?' · 수동 순서 사용 중':' · 자동 순서'} · 바꾼 뒤 Ctrl+Z로 되돌릴 수 있어요.</div>`}
 function presetApply(id){const p=PRESETS.find(x=>x.id===id);if(!p)return;const ids=p.ids.filter(i=>S.jobs.some(j=>j.id===i));
  if(ids.length!==p.ids.length)console.warn('preset missing',p.id,p.ids.filter(i=>!ids.includes(i)));
  const cur=S.jobs.filter(j=>j.fav);

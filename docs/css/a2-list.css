@@ -94,9 +94,9 @@ html[data-a2]:not(#_) body.a2l-dungeon .wrap>nav.siteNav{order:0}
 html[data-a2]:not(#_) body.a2l-dungeon .wrap>.a2Title{order:1}
 html[data-a2]:not(#_) body.a2l-dungeon .wrap>#banner{order:2}
 html[data-a2]:not(#_) body.a2l-dungeon .wrap>#keys{order:3}
-html[data-a2]:not(#_) body.a2l-dungeon .wrap>#grid{order:4}
-html[data-a2]:not(#_) body.a2l-dungeon .wrap>.legend{order:5}
-html[data-a2]:not(#_) body.a2l-dungeon .wrap>#foot{order:6}
+html[data-a2]:not(#_) body.a2l-dungeon .wrap>#grid{order:6}
+html[data-a2]:not(#_) body.a2l-dungeon .wrap>.legend{order:7}
+html[data-a2]:not(#_) body.a2l-dungeon .wrap>#foot{order:8}
 html[data-a2]:not(#_) body.a2l-dungeon .wrap>#pcCard{order:7}
 html[data-a2]:not(#_) body.a2l-dungeon .wrap>#halo4{order:8}
 html[data-a2]:not(#_) body.a2l-dungeon .wrap>details.settings{order:9}
@@ -412,4 +412,49 @@ html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank .sg{white-space:no
 html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank .it{display:none!important}
 @media (max-width:359px){
   html[data-a2]:not(#_):not(#__) body.a2l-home .fortune .ftRank li{padding:3px 6px!important;gap:4px!important;font-size:12px}
+}
+
+/* ================= step4d: 던전 편린 시세·헤일로 위치, 편린 그래프 접기, 토스트, 그래프·슬라이더 색 ================= */
+/* 편린 시세(얇은 한 줄, 기본 접힘) → 헤일로(전체 너비) → 남은 무료 키·보유 키 */
+html[data-a2]:not(#_) body.a2l-dungeon .wrap>#pcCard{order:3;grid-column:1/-1}
+html[data-a2]:not(#_) body.a2l-dungeon .wrap>#halo4{order:4;grid-column:1/-1}
+html[data-a2]:not(#_) body.a2l-dungeon .wrap>#keys{order:5}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard{margin:0 0 12px!important;padding:8px 16px!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcHd{align-items:center;gap:6px 14px;min-height:32px}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcHd h3{font-size:15px!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcHd .cur{font-size:16px!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcFoldBtn{margin-left:auto;padding:4px 12px;min-height:30px;border-radius:var(--a2-r-md);border:1px solid var(--a2-btn-line);background:linear-gradient(180deg,var(--a2-btn-top),var(--a2-btn-bot));color:var(--a2-text-2);font:inherit;font-size:13.5px;cursor:pointer}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcFoldBtn:hover{color:var(--a2-text)}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcFoldBtn::after{content:" ▾";color:var(--a2-muted)}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcFoldBtn[aria-expanded=true]::after{content:" ▴"}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcBody{margin-top:6px}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcBody .pcTg{display:inline-flex;margin:4px 0 2px}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcBody .pcTg button{padding:3px 12px}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard:not(.pcFolded){padding-bottom:14px!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcCard #pcSvg{max-height:340px}
+/* 그래프 색: 선·채움·마지막 점 = A2 파랑, 축 = 보조 글자색, 골짜기 날짜 = 보조 글자색. 골짜기(초록)·급변동(빨강) 표시는 구분되게 그대로 */
+html[data-a2]:not(#_) body.a2l-dungeon #pcSvg path[stroke="#f7d98b"]{stroke:var(--a2-accent)!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcSvg path[fill="rgba(247,217,139,.1)"]{fill:var(--a2-accent)!important;fill-opacity:.12!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcSvg circle[fill="#f7d98b"]{fill:var(--a2-accent)!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcSvg text{fill:var(--a2-text-2)!important;font-family:var(--a2-font)!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcSvg line[stroke="rgba(255,255,255,.08)"]{stroke:var(--a2-border)!important}
+html[data-a2]:not(#_) body.a2l-dungeon #pcSvg line[stroke="rgba(255,255,255,.14)"]{stroke:var(--a2-border-strong)!important}
+html[data-a2]:not(#_) body.a2l-dungeon #halo4{margin:0 0 20px!important}
+html[data-a2]:not(#_) body.a2l-dungeon #halo4 input[type=range]{accent-color:var(--a2-accent)!important}
+/* 헤일로: 넓은 폭에서는 왼쪽에 시계·버튼, 오른쪽에 등장 시각표·설정 */
+@media (min-width:1001px){
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:28px;align-items:start}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4>.hd{grid-column:1;grid-row:1}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4>.bar{grid-column:1;grid-row:2}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4>.row{grid-column:1;grid-row:3;align-self:start}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4>details{grid-column:2;grid-row:1/span 3}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4>details>summary{margin-top:0}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4 .tbl{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+}
+/* 토스트: 헤더 아래 위쪽 가운데, A2 상자, 사라질 때 천천히 투명해짐 */
+html[data-a2]:not(#_) body.a2l-dungeon .toast{background:var(--a2-surface)!important;border:1px solid var(--a2-accent-line)!important;border-left:4px solid var(--a2-accent)!important;color:var(--a2-text)!important;border-radius:var(--a2-r-box)!important;box-shadow:0 8px 28px rgba(0,0,0,.28)!important;z-index:1100!important}
+@media (max-width:800px){
+  html[data-a2]:not(#_) body.a2l-dungeon #pcCard{margin-bottom:10px!important;padding:8px 12px!important}
+  html[data-a2]:not(#_) body.a2l-dungeon #halo4{margin-bottom:14px!important}
+  html[data-a2]:not(#_) body.a2l-dungeon #pcCard .pcHd .sub{font-size:12.5px}
 }
