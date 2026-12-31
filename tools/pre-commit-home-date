@@ -1,0 +1,8 @@
+#!/bin/sh
+root=$(git rev-parse --show-toplevel) || exit 1
+[ -f "$root/tools/sync_home_date.py" ] || exit 0
+if git -C "$root" diff --cached --quiet -- docs/index.html; then
+    exit 0
+fi
+git -C "$root" cat-file -e :tools/sync_home_date.py 2>/dev/null || exit 0
+exec python3 "$root/tools/sync_home_date.py" --staged "$root"

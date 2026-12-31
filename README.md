@@ -32,3 +32,14 @@ cron-job.org에서 10분마다 POST
    이어서 가이드 발췌가 물교 페이지 「자주 묻는 질문」과 FAQPage 구조화 데이터로 복사됩니다.
 3. `python3 tools/sync_excerpts.py --check`가 0으로 끝나는지 확인합니다. 데이터와 가이드·물교 페이지 문구가 어긋나면 1로 끝납니다.
 4. 커밋·배포합니다.
+
+## 홈 수정일 자동 갱신
+
+홈 JSON-LD의 `dateModified`는 홈 「업데이트 내역」의 가장 최근 날짜를 따릅니다.
+`python3 tools/sync_excerpts.py` 또는 `python3 tools/sync_home_date.py`를 실행하면 갱신됩니다.
+다음 명령으로 pre-commit 훅을 설치하면 홈을 커밋할 때마다 자동으로 갱신됩니다.
+
+```sh
+cp tools/pre-commit-home-date "$(git rev-parse --git-path hooks/pre-commit)"
+chmod +x "$(git rev-parse --git-path hooks/pre-commit)"
+```

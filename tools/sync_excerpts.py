@@ -12,6 +12,8 @@
 맨 먼저 tools/season6.py 로 「이번 시즌 6티어」 질문·정적 카드를 물교 데이터(season·default6)에서 다시 만든다.
 매달 6티어를 바꾼 뒤에는 이 스크립트만 돌리면 가이드·물교 FAQ·FAQPage·정적 카드가 함께 바뀐다.
 
+홈 dateModified도 업데이트 내역의 가장 최근 날짜로 맞춘다.
+
 사용: python3 tools/sync_excerpts.py [저장소 경로]     (기본: 이 파일이 있는 저장소)
       --check  바뀔 게 있으면 1로 끝냄(파일은 안 고침, 6티어 문구 불일치 포함)
 """
@@ -68,4 +70,6 @@ for tool in ['recipe']:
         changed+=1
         if not CHECK: open(tp,'w',encoding='utf-8').write(n)
     print('%-9s ← (가이드 없음, 페이지 안 질문) %d개 %s'%(tool,len(items),'갱신' if n!=t else '그대로'))
+import sync_home_date
+changed+=sync_home_date.run(REPO,check=CHECK)
 if CHECK and changed: sys.exit(1)
